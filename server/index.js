@@ -312,11 +312,16 @@ function createApp({ db, dev = false, trial = false, log = console }) {
       const c = body.company || {};
       const category = dbm.getCategory(db, c.categoryId);
       if (!category) throw bad('اختار قسم صحيح');
-      const activity = category.types.includes(c.activityType) ? c.activityType : category.types[0];
+      /* 'both' means the company works in installation and maintenance: it holds
+         both licence sets and receives both request types */
+      const both = c.activityType === 'both';
+      const activity = both ? category.types[0] : (category.types.includes(c.activityType) ? c.activityType : category.types[0]);
+      const activityTypes = both ? category.types.slice() : [activity];
       companyDraft = {
         name: str(c.name || name, { field: 'اسم الشركة', max: 160 }),
         categoryId: category.id,
         activityType: activity,
+        activityTypes,
         cr: str(c.cr, { field: 'السجل التجاري', max: 40, required: false }),
         district: str(c.district, { field: 'الحي', max: 80, required: false }) || 'العليا',
       };
@@ -332,7 +337,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
       const pt = districtPoint(companyDraft.district);
       db.prepare('INSERT INTO companies (id, user_id, name, category_id, cr, district, types, x, y, jobs, rating, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
         .run(companyId, userId, companyDraft.name, companyDraft.categoryId, companyDraft.cr, companyDraft.district,
-          JSON.stringify([companyDraft.activityType]), pt.x, pt.y, 0, null, dbm.nowIso());
+          JSON.stringify(companyDraft.activityTypes || [companyDraft.activityType]), pt.x, pt.y, 0, null, dbm.nowIso());
     }
 
     const token = auth.issueEmailToken(db, userId, 'verify');
