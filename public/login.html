@@ -92,7 +92,7 @@
           <div class="field"><label for="coDistrict">الحي</label><select class="input" id="coDistrict"></select></div>
           <div class="field"><label for="coCr">السجل التجاري</label><input class="input" id="coCr" type="text" dir="ltr" placeholder="1010xxxxxx"></div>
         </div>
-        <div class="field"><label for="coContact">اسم المسؤول</label><input class="input" id="coContact" type="text" placeholder="اسم المسؤول عن الحساب"></div>
+        <div class="field"><label for="coContact">اسم المدير</label><input class="input" id="coContact" type="text" placeholder="اسم المسؤول عن الحساب"></div>
         <div class="field"><label for="coEmail">البريد الإلكتروني</label><input class="input" id="coEmail" type="email" dir="ltr" placeholder="name@example.com"></div>
         <div class="field"><label for="coPhone">جوال التواصل</label><input class="input" id="coPhone" type="tel" dir="ltr" placeholder="05XXXXXXXX"></div>
         <div class="field"><label for="coPassword">كلمة المرور</label><input class="input" id="coPassword" type="password" placeholder="٨ أحرف على الأقل" autocomplete="new-password"></div>
@@ -144,15 +144,23 @@
   function fillTypes() {
     const cat = categories.find((c) => c.id === document.getElementById('coCat').value);
     const types = (cat && cat.types) || ['installation'];
-    document.getElementById('coType').innerHTML = types.map((t) =>
-      `<option value="${t}">${t === 'installation' ? 'تركيب' : 'صيانة'}</option>`).join('');
+    const options = types.map((t) => `<option value="${t}">${t === 'installation' ? 'تركيب' : 'صيانة'}</option>`);
+    /* a company can work in both: it then needs both licence sets and receives both request types */
+    if (types.includes('installation') && types.includes('maintenance')) {
+      options.push('<option value="both">تركيب وصيانة</option>');
+    }
+    document.getElementById('coType').innerHTML = options.join('');
     renderReqs();
   }
 
   function renderReqs() {
     const cat = categories.find((c) => c.id === document.getElementById('coCat').value);
     const type = document.getElementById('coType').value;
-    const reqs = (cat && cat.requirements && (cat.requirements[type] || cat.requirements.installation)) || [];
+    let reqs = (cat && cat.requirements && (cat.requirements[type] || cat.requirements.installation)) || [];
+    if (type === 'both' && cat && cat.requirements) {
+      const all = [...(cat.requirements.installation || []), ...(cat.requirements.maintenance || [])];
+      reqs = all.filter((r, i) => all.findIndex((x) => x.key === r.key) === i);
+    }
     document.getElementById('coReqs').innerHTML = cat
       ? `<b>المطلوب رفعه بعد التسجيل (قسم ${UI.esc(cat.ar)}):</b><br>` +
         reqs.map((r) => '• ' + UI.esc(r.ar)).join('<br>') +
