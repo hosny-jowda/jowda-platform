@@ -1,0 +1,6 @@
+data/
+shots/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
