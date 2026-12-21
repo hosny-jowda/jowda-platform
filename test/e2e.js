@@ -220,6 +220,24 @@ function client(base) {
       company: { name: 'ألمنيوم الرياض', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '7010111222' },
     });
     check('a company can register in the new section', aluSignup.status === 200 && aluSignup.data.company.category === newCat.id, aluSignup.data && aluSignup.data.error);
+    const badVat = await client(base).post('/api/auth/signup', {
+      role: 'company', name: 'تست', email: 'badvat@example.com', phone: '0559999998', password: 'strongpass1',
+      company: { name: 'شركة رقم ضريبي غلط', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '7010111223', vat: '31012239350000' },
+    });
+    check('a VAT number that is not 15 digits ending in 3 is rejected', badVat.status === 400, badVat.data && badVat.data.error);
+    const badShort = await client(base).post('/api/auth/signup', {
+      role: 'company', name: 'تست', email: 'badshort@example.com', phone: '0559999997', password: 'strongpass1',
+      company: { name: 'شركة عنوان غلط', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '7010111224', shortAddress: 'RRRD292' },
+    });
+    check('a short address that is not 4 letters + 4 digits is rejected', badShort.status === 400, badShort.data && badShort.data.error);
+    const goodIds = await client(base).post('/api/auth/signup', {
+      role: 'company', name: 'تست', email: 'goodids@example.com', phone: '0559999996', password: 'strongpass1',
+      company: { name: 'شركة هوية سليمة', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '7010111225', vat: '310122393500003', shortAddress: 'rrrd2929' },
+    });
+    check('valid VAT + short address are accepted and stored', goodIds.status === 200 &&
+      goodIds.data.company.vat === '310122393500003' && goodIds.data.company.shortAddress === 'RRRD2929',
+      goodIds.data && goodIds.data.company && [goodIds.data.company.vat, goodIds.data.company.shortAddress]);
+
     const comps2 = await anon.get('/api/companies');
     check('a brand-new company with no licences stays off the public map',
       !comps2.data.companies.some((c) => c.name === 'ألمنيوم الرياض'));
