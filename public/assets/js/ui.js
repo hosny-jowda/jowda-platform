@@ -71,6 +71,20 @@ window.UI = (function () {
     return status.ar;
   }
 
+  /* «أقرب ترخيص ينتهي بعد ٥٢ يوم» — printed beside the company badge so the
+     remaining time is visible even when every licence is still valid */
+  function nearestText(badge) {
+    const n = badge && badge.nearest;
+    if (!n || n.days == null) return '';
+    if (n.days < 0) return 'أقرب ترخيص منتهي من ' + remaining(n.days);
+    return 'أقرب ترخيص ينتهي ' + (n.expires ? fmtDate(n.expires) + ' — ' : '') + 'باقي ' + remaining(n.days);
+  }
+
+  function nearestLine(badge, cls = 'tiny muted') {
+    const text = nearestText(badge);
+    return text ? `<div class="${cls}" style="margin-top:6px">${esc(text)}</div>` : '';
+  }
+
   function badge(status, extra = '') {
     const tone = toneOf(status);
     return `<span class="badge badge--${tone}${extra}" title="${esc(status && status.ar)}"><span class="dot"></span>${esc(statusText(status))}</span>`;
@@ -91,5 +105,5 @@ window.UI = (function () {
     el._t = setTimeout(() => el.classList.remove('on'), 3200);
   }
 
-  return { esc, fmtDate, money, initials, typesLabel, toneOf, badge, statusText, remaining, arNum, ratingNum, toast, ACTIVITY };
+  return { esc, fmtDate, money, initials, typesLabel, toneOf, badge, statusText, remaining, arNum, ratingNum, nearestText, nearestLine, toast, ACTIVITY };
 })();
