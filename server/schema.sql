@@ -135,6 +135,18 @@ CREATE TABLE IF NOT EXISTS quotes (
   UNIQUE (request_id, company_id)
 );
 
+-- customer ratings: one per completed request, editable by its author
+CREATE TABLE IF NOT EXISTS ratings (
+  id         TEXT PRIMARY KEY,
+  company_id TEXT NOT NULL REFERENCES companies(id),
+  request_id TEXT NOT NULL UNIQUE REFERENCES requests(id) ON DELETE CASCADE,
+  user_id    TEXT NOT NULL REFERENCES users(id),
+  stars      INTEGER NOT NULL,
+  note       TEXT,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS audit (
   id        INTEGER PRIMARY KEY AUTOINCREMENT,
   at        TEXT NOT NULL,
@@ -148,6 +160,7 @@ CREATE TABLE IF NOT EXISTS audit (
 CREATE INDEX IF NOT EXISTS idx_companies_category ON companies(category_id);
 CREATE INDEX IF NOT EXISTS idx_licences_company ON licences(company_id);
 CREATE INDEX IF NOT EXISTS idx_requests_user ON requests(user_id);
+CREATE INDEX IF NOT EXISTS idx_ratings_company ON ratings(company_id);
 CREATE INDEX IF NOT EXISTS idx_requests_map ON requests(on_map, status);
 CREATE INDEX IF NOT EXISTS idx_targets_company ON request_targets(company_id);
 CREATE INDEX IF NOT EXISTS idx_quotes_request ON quotes(request_id);
