@@ -82,6 +82,14 @@
       </div>`;
     }).join('');
 
+    const short = company.shortAddress || '';
+    el('locShort').textContent = short || 'مش مسجّل';
+    el('locShort2').textContent = short || 'الشركة ما سجّلتش عنوانها المختصر';
+    el('locDistrict').textContent = company.district || '—';
+    el('locMap').href = 'https://www.google.com/maps/search/?api=1&query=' +
+      encodeURIComponent([company.name, short, company.district, 'الرياض'].filter(Boolean).join(' '));
+    el('locMap').style.display = short ? '' : 'none';
+
     el('licCount').textContent = company.licences.length + ' تراخيص';
     el('licRows').innerHTML = company.licences.map((l) => `<tr>
       <td><b style="font-weight:600">${UI.esc(l.label)}</b></td>
