@@ -287,6 +287,64 @@ function client(base) {
       try { fs.unlinkSync(prodDb); } catch (e) { /* ignore */ }
     }
 
+    section('a company can work in installation and maintenance');
+    const both = client(base);
+    const bothSignup = await both.post('/api/auth/signup', {
+      role: 'company', name: 'مدير الشركة', email: 'both@example.com', password: 'strongpass1',
+      company: { name: 'شركة التركيب والصيانة', categoryId: 'elevators', activityType: 'both', district: 'العليا', cr: '1010999888' },
+    });
+    check('signup with «both» creates both activity types',
+      bothSignup.status === 200 && bothSignup.data.company.types.sort().join(',') === 'installation,maintenance',
+      bothSignup.data.company && bothSignup.data.company.types);
+    const bothId = bothSignup.data.company.id;
+    const bothToken = (await anon.get('/api/dev/outbox?to=both@example.com')).data.messages[0].link.split('token=')[1];
+    await both.post('/api/auth/verify', { token: bothToken });
+    for (const kind of ['cr', 'baladi', 'industrial', 'safety']) {
+      await both.post('/api/company/licences', { kind, no: 'B-' + kind, issuer: 'جهة', expires: '2028-01-01', source: 'manual' });
+    }
+    const bothQueue = await admin.get('/api/admin/licences?review=pending');
+    for (const item of bothQueue.data.items.filter((i) => i.company && i.company.id === bothId)) {
+      await admin.post(`/api/admin/licences/${item.id}/review`, { decision: 'approved' });
+    }
+    const bothProfile = await anon.get('/api/companies/' + bothId);
+    check('approved on both sets → eligible for installation and maintenance',
+      bothProfile.data.company.eligibility.installation === true && bothProfile.data.company.eligibility.maintenance === true,
+      bothProfile.data.company.eligibility);
+
+    section('trial hardening: owner login, demo logins locked, no public outbox');
+    const hardDb = path.join(os.tmpdir(), 'jowda-hard-' + Date.now() + '.db');
+    const hard = await boot({
+      dbPath: hardDb, port: 0, host: '127.0.0.1', dev: false, trial: true,
+      ownerEmail: 'owner@example.com', ownerPassword: 'OwnerPass!2345', lockDemo: true,
+      log: { log() {}, error: console.error },
+    });
+    const hardBase = 'http://127.0.0.1:' + hard.server.address().port;
+    const hardClient = client(hardBase);
+    try {
+      const demo = await hardClient.post('/api/auth/login', { email: 'admin@jowda.test', password: 'Demo!2026' });
+      check('the published demo password no longer works', demo.status === 401, demo.status);
+      const demoCo = await hardClient.post('/api/auth/login', { email: 'c1@jowda.test', password: 'Demo!2026' });
+      check('seeded company logins are locked too', demoCo.status === 401);
+      const owner = await hardClient.post('/api/auth/login', { email: 'owner@example.com', password: 'OwnerPass!2345' });
+      check('the owner account signs in as admin', owner.status === 200 && owner.data.user.role === 'admin', owner.data);
+      const outbox = await fetch(hardBase + '/api/dev/outbox');
+      check('no public outbox endpoint in the trial build', outbox.status === 404);
+      const su = await hardClient.post('/api/auth/signup', {
+        role: 'customer', name: 'زائر التجربة', email: 'visitor@example.com', password: 'visitorpass1',
+      });
+      check('a visitor can still sign up and gets his own verification link', su.status === 200 && !!su.data.devVerifyLink);
+      const vToken = su.data.devVerifyLink.split('token=')[1];
+      const vOk = await hardClient.post('/api/auth/verify', { token: vToken });
+      check('that link verifies the new account', vOk.status === 200 && vOk.data.user.emailVerified === true);
+      const others = await fetch(hardBase + '/api/companies');
+      check('demo data is still there for the walkthrough', others.status === 200 &&
+        (await others.json()).total === 12);
+    } finally {
+      hard.server.close();
+      try { hard.db.close(); } catch (e) { /* ignore */ }
+      try { fs.unlinkSync(hardDb); } catch (e) { /* ignore */ }
+    }
+
     section('sessions and storage');
     await customer.post('/api/auth/logout', {});
     const afterLogout = await customer.get('/api/me');
