@@ -15,11 +15,15 @@
   companies.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
   const ico = (n) => n.replace(/^ال/, '').charAt(0);
 
-  document.getElementById('heroCats').innerHTML = categories.map((c) =>
-    `<a class="hero-cat" href="map.html?cat=${encodeURIComponent(c.id)}">${UI.esc(c.ar)}</a>`).join('');
+  /* the flow he set: register first, then the sections, then the request.
+     A visitor without an account is sent to registration with the section kept. */
+  const me = await API.me();
+  const sectionHref = (id) => (me.user && me.user.role !== 'company'
+    ? 'map.html?cat=' + encodeURIComponent(id)
+    : 'login.html?next=' + encodeURIComponent('map.html?cat=' + id) + (me.user ? '' : '#customer'));
 
   document.getElementById('catCards').innerHTML = categories.map((c) =>
-    `<a class="cat-card" href="map.html?cat=${encodeURIComponent(c.id)}">
+    `<a class="cat-card" href="${sectionHref(c.id)}">
       <div class="ico">${UI.esc(ico(c.ar))}</div>
       <h3>${UI.esc(c.ar)}</h3>
       <p>${UI.esc(c.blurb || 'شركات مرخّصة في القسم ده')}</p>
