@@ -190,6 +190,8 @@ function companyToApi(db, company, { now = new Date(), includePrivate = false } 
     category: company.category_id,
     categoryName: category ? category.ar : company.category_id,
     cr: company.cr,
+    vat: company.vat || null,
+    shortAddress: company.short_address || null,
     district: company.district,
     types,
     x: company.x,
