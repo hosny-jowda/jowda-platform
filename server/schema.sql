@@ -65,7 +65,9 @@ CREATE TABLE IF NOT EXISTS companies (
   user_id     TEXT UNIQUE REFERENCES users(id) ON DELETE CASCADE,
   name        TEXT NOT NULL,
   category_id TEXT NOT NULL REFERENCES categories(id),
-  cr          TEXT,
+  cr          TEXT,                             -- الرقم الموحد للمنشأة (١٠ أرقام تبدأ بـ ٧)
+  vat         TEXT,                             -- الرقم الضريبي (ZATCA، ١٥ خانة تبدأ وتنتهي بـ ٣)
+  short_address TEXT,                           -- العنوان الوطني المختصر (٤ حروف + ٤ أرقام)
   district    TEXT,
   types       TEXT NOT NULL,                    -- json array of activity types
   x           REAL,                             -- map position (percent of the map width)
