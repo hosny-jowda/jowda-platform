@@ -226,7 +226,7 @@
           <div class="kv">
             <div><div class="k">رقم الرخصة</div><div class="v mono">${UI.esc(parsed.fields.no || '—')}</div></div>
             <div><div class="k">الجهة المُصدِرة</div><div class="v">${UI.esc(parsed.fields.issuer || '—')}</div></div>
-            <div><div class="k">السجل التجاري</div><div class="v mono">${UI.esc(parsed.fields.cr || '—')}</div></div>
+            <div><div class="k">الرقم الموحد</div><div class="v mono">${UI.esc(parsed.fields.cr || '—')}</div></div>
             <div><div class="k">تاريخ الإصدار</div><div class="v">${parsed.dates.issued && parsed.dates.issued.iso ? UI.fmtDate(parsed.dates.issued.iso) : '—'}</div></div>
             <div><div class="k">تاريخ الانتهاء</div><div class="v">${ev.date && ev.date.iso ? UI.fmtDate(ev.date.iso) : '—'}</div></div>
           </div>
