@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جودة — منصة خدمات البناء والمصاعد</title>
+<title>جودة — منصة خدمات البناء</title>
 <link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
 <link rel="icon" href="assets/img/jowda-appicon-ink-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
@@ -29,7 +29,7 @@
   .strip-item p{font-size:13px;color:var(--ink-70);margin-top:2px}
   .section{padding:66px 0}
   .section--paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
   .step .num{font-family:var(--font-head);font-size:13px;color:var(--brass);border:1px solid rgba(181,139,78,.45);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
   .step h3{margin-top:16px;font-size:17px}
@@ -74,7 +74,7 @@
     <a class="brand-lockup" href="index.html"><img src="assets/img/jowda-lockup-horizontal.svg" alt="جودة — JOWDA"></a>
     <nav class="nav">
       <a href="index.html" class="on">الرئيسية</a>
-      <a href="map.html">اطلب عرض سعر</a>
+      <a href="#sections">الأقسام</a>
       <a href="requests.html" data-need-role="customer">طلباتي</a>
       <a href="company.html" data-need-role="company">لوحة الشركة</a>
       <a href="admin.html" data-need-role="admin">اعتماد المستندات</a>
@@ -86,17 +86,21 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow eyebrow--ar">منصة خدمات البناء — كل الأقسام في مكان واحد</div>
-        <h1 style="margin-top:14px;max-width:640px">اطلب من شركة نعرف<br>تراخيصها قبل ما تكلّمها</h1>
-        <p class="lead">مصاعد، مكيفات، مطابخ، وأبواب — تنشر طلبك مرة واحدة، وشركات القسم اللي اخترته والمرخّصة في مدينتك تشوفه على الخريطة وتبعته عرضها. وكل شركة بتظهر بتراخيصها وحالتها: سارية ولا منتهية.</p>
+        <div class="eyebrow eyebrow--ar">منصة خدمات البناء</div>
+        <h1 style="margin-top:14px;max-width:640px">جودة —<br>منصة خدمات البناء</h1>
+        <p class="lead">
+          جودة بتجمع عملاء محتاجين شغل في المباني — مصاعد، تكييفات، أبواب، ومطابخ — مع شركات مرخّصة
+          بتقدم الخدمة. العميل يسجّل، يختار القسم اللي محتاجه، وينشر طلبه مرة واحدة؛ والشركات
+          المرخّصة في القسم ده هي اللي توصله وتقدم عروضها. وكل شركة على المنصة ملفها بيبيّن
+          تراخيصها وحالتها: سارية، منتهية، ولا لسه مستنية اعتماد.
+        </p>
         <div class="hero-cta">
-          <a class="btn btn--brass" href="map.html">اطلب عرض سعر</a>
-          <a class="btn btn--ghost" href="map.html">شوف الشركات على الخريطة</a>
+          <a class="btn btn--brass" href="login.html#customer">تسجيل العملاء</a>
+          <a class="btn btn--ghost" href="login.html#company">تسجيل الشركات</a>
         </div>
-        <div class="hero-cats" id="heroCats"></div>
         <div class="hero-note">
           <span style="width:7px;height:7px;border-radius:50%;background:var(--brass);display:inline-block"></span>
-          الشركة اللي تراخيصها ناقصة أو منتهية ما توصلها طلبات.
+          التسجيل مجاني. عندك حساب بالفعل؟ <a href="login.html" style="color:var(--ink);border-bottom:1px solid var(--brass)">سجّل دخولك</a>
         </div>
       </div>
 
@@ -147,18 +151,17 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:38px">
+  <section class="section" id="sections" style="padding-top:38px">
     <div class="wrap">
       <div class="row between" style="align-items:flex-end;gap:16px;flex-wrap:wrap">
         <div>
           <div class="eyebrow eyebrow--ar">أقسام المنصة</div>
-          <h2 style="margin-top:12px">اختار القسم اللي محتاجه</h2>
-          <p class="muted" style="margin-top:10px;max-width:540px">كل الأقسام متاحة على نفس المستوى: مصاعد، مكيفات، مطابخ، وأبواب. اختار القسم اللي محتاجه وادخل عليه، وأي قسم جديد يتضاف من صفحة الإدارة ويظهر هنا على طول.</p>
+          <h2 style="margin-top:12px">أربعة أقسام، وكلها على نفس المستوى</h2>
+          <p class="muted" style="margin-top:10px;max-width:600px">مصاعد، تكييفات، أبواب، ومطابخ. بعد ما تسجّل حساب عميل، بتدخل القسم اللي محتاجه وتشوف الشركات المرخّصة فيه، وبعدها تنشر طلبك وتستلم عروضها. أي قسم جديد بيتضاف من صفحة الإدارة ويظهر هنا على طول.</p>
         </div>
-        <a class="btn btn--ghost btn--sm" href="map.html">شوف كل الشركات</a>
       </div>
       <div class="cats" id="catCards"></div>
-      <p class="tiny muted" style="margin-top:14px">عندك نشاط تاني؟ القسم الجديد بيتضاف من صفحة اعتماد المستندات ← الأقسام، من غير أي تعديل في المنصة.</p>
+      <p class="tiny muted" style="margin-top:14px">الشركة اللي تراخيصها ناقصة أو منتهية بتظهر بحالتها، وطلبات العملاء ما توصلها.</p>
     </div>
   </section>
 
@@ -175,25 +178,30 @@
       <div class="row between" style="align-items:flex-end">
         <div>
           <div class="eyebrow eyebrow--ar">كيف تشتغل</div>
-          <h2 style="margin-top:12px">من الطلب للتنفيذ في ٣ خطوات</h2>
+          <h2 style="margin-top:12px">أربع خطوات، بالترتيب</h2>
         </div>
-        <a class="btn btn--ghost btn--sm" href="map.html">شوف الخريطة</a>
+        <a class="btn btn--ghost btn--sm" href="login.html#customer">ابدأ بتسجيل حساب</a>
       </div>
       <div class="steps">
         <div class="step">
           <div class="num">١</div>
-          <h3>انشر طلبك</h3>
-          <p>اختار القسم (مصاعد، مكيفات، مطابخ، أبواب)، نوع العمل، والحي. دقيقتين وخلاص.</p>
+          <h3>سجّل حسابك</h3>
+          <p>حساب عميل لو محتاج شغل، أو حساب شركة لو عندك نشاط مرخّص وعايز توصلك طلبات.</p>
         </div>
         <div class="step">
           <div class="num">٢</div>
-          <h3>الشركات المرخّصة تشوفه</h3>
-          <p>الطلب يظهر لشركات القسم ده في نطاقك، والمؤهّلة فقط تبعته عرضها.</p>
+          <h3>اختار القسم</h3>
+          <p>بعد الدخول بتشوف الأقسام كلها: مصاعد، تكييفات، أبواب، مطابخ. ادخل القسم اللي محتاجه.</p>
         </div>
         <div class="step">
           <div class="num">٣</div>
-          <h3>قارن واختار</h3>
-          <p>تقارن السعر والمدة وتراخيص كل شركة، وتتواصل مع اللي يناسبك.</p>
+          <h3>انشر طلبك</h3>
+          <p>اكتب المطلوب والحي، واختار مين يشوف الطلب: كل الشركات المؤهّلة أو شركات تحددها.</p>
+        </div>
+        <div class="step">
+          <div class="num">٤</div>
+          <h3>قارن العروض واختار</h3>
+          <p>تشوف عروض الشركات مع تراخيص كل واحدة، وتقبل العرض اللي يناسبك.</p>
         </div>
       </div>
     </div>
@@ -228,7 +236,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section" id="reqs">
     <div class="wrap">
       <div class="eyebrow eyebrow--ar">شروط التسجيل</div>
       <h2 style="margin-top:12px">التراخيص المطلوبة في كل قسم</h2>
@@ -241,7 +249,7 @@
   <section class="wrap" style="padding-bottom:20px">
     <div class="cta-band">
       <div>
-        <h2 style="font-size:26px">عندك شركة خدمات بناء؟</h2>
+        <h2 style="font-size:26px">جاهز تبدأ؟</h2>
         <p class="muted" style="margin-top:8px">سجّل شركتك وارفع تراخيصها مرة واحدة، وطلبات العملاء توصلك على الخريطة.</p>
       </div>
       <div class="row gap12">
@@ -256,19 +264,19 @@
   <div class="wrap footer-in">
     <div>
       <img src="assets/img/jowda-lockup-vertical.svg" alt="جودة — JOWDA" style="height:118px;width:auto">
-      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة خدمات البناء — تبدأ بالمصاعد، وتتوسع لكل بنود البناء.</p>
+      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة خدمات البناء — مصاعد، تكييفات، أبواب، ومطابخ، وأي قسم جديد يتضاف بعدين.</p>
     </div>
     <div class="stack gap8">
       <b class="small" style="font-family:var(--font-head)">المنصة</b>
-      <a class="small" href="map.html">اطلب عرض سعر</a>
-      <a class="small" href="company.html">لوحة الشركة</a>
-      <a class="small" href="map.html">الشركات على الخريطة</a>
+      <a class="small" href="login.html#customer">تسجيل العملاء</a>
+      <a class="small" href="#sections">الأقسام</a>
+      <a class="small" href="map.html">الخريطة</a>
       <a class="small" href="admin.html">اعتماد المستندات</a>
     </div>
     <div class="stack gap8">
       <b class="small" style="font-family:var(--font-head)">الشركات</b>
-      <a class="small" href="login.html">تسجيل شركة</a>
-      <a class="small" href="index.html">التراخيص المطلوبة</a>
+      <a class="small" href="login.html#company">تسجيل الشركات</a>
+      <a class="small" href="index.html#reqs">التراخيص المطلوبة</a>
     </div>
     <div class="stack gap8">
       <b class="small" style="font-family:var(--font-head)">الرياض</b>
