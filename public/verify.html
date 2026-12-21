@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تأكيد البريد — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .box{max-width:560px;margin:80px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:34px}
+  .box h1{font-size:24px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand-lockup" href="index.html"><img src="assets/img/jowda-lockup-horizontal.svg" alt="جودة — JOWDA"></a>
+    <nav class="nav"><a href="map.html">الخريطة</a><a href="index.html">الرئيسية</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="box">
+    <h1 id="title">بنأكّد بريدك…</h1>
+    <div id="body" class="small muted">لحظة واحدة.</div>
+    <div id="actions" style="margin-top:22px"></div>
+  </div>
+</main>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+  (async () => {
+    const token = new URLSearchParams(location.search).get('token');
+    const title = document.getElementById('title');
+    const body = document.getElementById('body');
+    const actions = document.getElementById('actions');
+    if (!token) {
+      title.textContent = 'الرابط ناقص';
+      body.textContent = 'افتح الرابط اللي وصلك في الإيميل كامل.';
+      actions.innerHTML = '<a class="btn btn--sm" href="login.html">دخول</a>';
+      return;
+    }
+    try {
+      const r = await API.post('/api/auth/verify', { token });
+      title.textContent = 'تم تأكيد البريد';
+      body.textContent = 'حسابك جاهز. تقدر تنشر طلباتك أو ترفع تراخيص شركتك.';
+      actions.innerHTML = '<a class="btn btn--sm" href="map.html">افتح الخريطة</a> <a class="btn btn--sm btn--ghost" href="login.html">دخول</a>';
+    } catch (e) {
+      title.textContent = 'الرابط مش صالح';
+      body.textContent = e.message;
+      actions.innerHTML = '<a class="btn btn--sm" href="login.html">دخول</a>';
+    }
+  })();
+</script>
+</body>
+</html>
