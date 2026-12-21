@@ -901,7 +901,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
       res.writeHead(200, {
         'Content-Type': MIME[ext] || 'application/octet-stream',
         'Content-Length': data.length,
-        'Cache-Control': ext === '.html' ? 'no-store' : 'public, max-age=300',
+        'Cache-Control': ext === '.html' || ext === '.js' ? 'no-store' : 'public, max-age=300',
         'X-Content-Type-Options': 'nosniff',
         'X-Frame-Options': 'SAMEORIGIN',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
