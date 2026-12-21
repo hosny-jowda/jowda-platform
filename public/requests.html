@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلباتي — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .appbar{border-bottom:1px solid var(--line);background:var(--paper)}
+  .appbar-in{display:flex;align-items:center;gap:26px;height:76px}
+  .appbar .mark img{height:48px;width:auto}
+  .appbar .nav{margin-inline-start:auto}
+  .page{padding-top:30px;padding-bottom:40px}
+  .req-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px 20px;margin-bottom:14px}
+  .req-h{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .req-title{font-family:var(--font-head);font-size:17px;font-weight:600}
+  .req-meta{font-size:12.5px;color:var(--ink-55);margin-top:4px}
+  .quote{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+  .quote:first-child{border-top:0}
+  .amount{font-family:var(--font-head);font-size:16px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+</style>
+</head>
+<body>
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="mark" href="index.html"><img src="assets/img/jowda-mark.svg" alt="جودة"></a>
+    <nav class="nav">
+      <a href="map.html">الخريطة</a>
+      <a href="requests.html" class="on">طلباتي</a>
+      <a href="company.html" data-need-role="company">لوحة الشركة</a>
+      <a href="admin.html" data-need-role="admin">اعتماد المستندات</a>
+      <span class="sep"></span>
+      <a href="index.html">الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:20px">
+    <div>
+      <div class="eyebrow eyebrow--ar">طلباتي</div>
+      <h1 style="font-size:28px;margin-top:8px">طلباتك والعروض اللي وصلت</h1>
+      <p class="muted small" style="margin-top:6px">كل طلب بيتبعت للشركات المؤهّلة في القسم بتاعه، والعروض بتظهر هنا.</p>
+    </div>
+    <a class="btn btn--brass btn--sm" href="map.html">طلب جديد</a>
+  </div>
+  <div id="list"></div>
+</main>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+  (async function () {
+    const el = (id) => document.getElementById(id);
+    const state = await API.boot({ roles: ['customer', 'admin'] });
+    let requests = [];
+
+    function render() {
+      if (!requests.length) {
+        el('list').innerHTML = '<div class="card empty">مافيش طلبات لسه. <a href="map.html" style="color:var(--brass)">انشر طلبك الأول</a>.</div>';
+        return;
+      }
+      el('list').innerHTML = requests.map((r) => `
+        <div class="req-card">
+          <div class="req-h">
+            <div>
+              <div class="req-title">${UI.esc(r.title)}</div>
+              <div class="req-meta">${UI.esc(r.ref)} · ${UI.esc(r.categoryName)} · ${r.activity === 'installation' ? 'تركيب' : 'صيانة'} · ${UI.esc(r.district)} · ${UI.fmtDate(r.createdAt)}</div>
+              <div class="chips">
+                <span class="chip ${r.onMap ? 'chip--ok' : 'chip--miss'}">${r.onMap ? 'ظاهر على الخريطة' : 'مخفي من الخريطة'}</span>
+                <span class="chip">${r.deliveredCount} شركة وصلها الطلب</span>
+                <span class="chip ${r.quotes.length ? 'chip--ok' : 'chip--warn'}">${r.quotes.length} عرض</span>
+                <span class="chip">${r.status === 'open' ? 'مفتوح' : 'مقفول'}</span>
+              </div>
+            </div>
+            ${r.status === 'open' ? `<button class="btn btn--sm btn--ghost" data-close="${r.id}">اقفل الطلب</button>` : ''}
+          </div>
+          <div style="margin-top:14px">
+            ${r.quotes.length ? r.quotes.map((q) => `
+              <div class="quote">
+                <div>
+                  <b style="font-weight:600">${UI.esc(q.companyName)}</b>
+                  ${q.status === 'accepted' ? '<span class="chip chip--ok" style="margin-inline-start:8px">العرض المقبول</span>' : ''}
+                  ${q.status === 'declined' ? '<span class="chip chip--miss" style="margin-inline-start:8px">مرفوض</span>' : ''}
+                  <div class="tiny muted">${UI.esc(q.note || '')}</div>
+                </div>
+                <div class="row gap12" style="align-items:center">
+                  <span class="amount">${UI.money(q.amount)}</span>
+                  <a class="tiny" style="color:var(--brass)" href="profile.html?c=${encodeURIComponent(q.companyId)}">ملف الشركة</a>
+                  ${r.status === 'open' && q.status === 'sent' ? `<button class="btn btn--sm btn--brass" data-accept="${q.id}" data-req="${r.id}">اقبل العرض</button>` : ''}
+                </div>
+              </div>`).join('')
+              : '<div class="tiny muted">لسه مفيش عروض. الشركات بتشوف الطلب وتبعته عرضها هنا.</div>'}
+          </div>
+        </div>`).join('');
+
+      el('list').querySelectorAll('[data-accept]').forEach((b) => {
+        b.onclick = async () => {
+          b.disabled = true;
+          try {
+            await API.post(`/api/requests/${b.dataset.req}/quotes/${b.dataset.accept}/accept`, {});
+            UI.toast('تم قبول العرض — الطلب اتقفل وباقي العروض اترفضت');
+            await load();
+          } catch (e) { UI.toast(e.message, 'bad'); b.disabled = false; }
+        };
+      });
+
+      el('list').querySelectorAll('[data-close]').forEach((b) => {
+        b.onclick = async () => {
+          b.disabled = true;
+          try {
+            await API.post(`/api/requests/${b.dataset.close}/close`, {});
+            UI.toast('اتقفل الطلب — مبقاش بيظهر للشركات');
+            await load();
+          } catch (e) { UI.toast(e.message, 'bad'); b.disabled = false; }
+        };
+      });
+    }
+
+    async function load() {
+      requests = (await API.get('/api/requests')).requests;
+      render();
+    }
+
+    try {
+      await load();
+    } catch (e) {
+      el('list').innerHTML = `<div class="card empty">${UI.esc(e.message)}</div>`;
+      return;
+    }
+
+    const main = document.querySelector('main.wrap');
+    const holder = document.createElement('div');
+    holder.innerHTML = API.verifyBanner(state);
+    if (holder.firstElementChild) {
+      main.insertBefore(holder.firstElementChild, main.firstElementChild);
+      API.wireVerifyBanner(state);
+    }
+  })();
+</script>
+</body>
+</html>
