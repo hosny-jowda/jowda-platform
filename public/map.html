@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخريطة — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .appbar{border-bottom:1px solid var(--line);background:var(--paper)}
+  .appbar-in{display:flex;align-items:center;gap:26px;height:76px}
+  .appbar .mark img{height:48px;width:auto}
+  .appbar .nav{margin-inline-start:auto}
+  .page{padding-top:30px;padding-bottom:10px}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+  .req-chip{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+  .req-chip .ico{width:34px;height:34px;border-radius:9px;background:var(--brass-soft);border:1px solid rgba(181,139,78,.4);display:flex;align-items:center;justify-content:center;color:var(--brass);font-family:var(--font-head);font-size:14px}
+  .layout{display:grid;grid-template-columns:1.62fr 1fr;gap:24px;align-items:start}
+  .map-shell{height:600px}
+  .pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;
+        background:var(--card);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;
+        font-family:var(--font-head);font-size:13px;color:var(--ink);box-shadow:0 2px 6px rgba(16,26,43,.16);padding:0}
+  .pin .halo{position:absolute;inset:-9px;border-radius:50%;border:2px solid var(--brass);opacity:0;transition:opacity .15s}
+  .pin.on .halo{opacity:1}
+  .pin.on{background:var(--ink);color:var(--cream)}
+  .pin--bad{border-color:var(--bad);color:var(--bad)}
+  .pin--warn{border-color:var(--warn)}
+  .pin--ok{border-color:var(--ok);color:var(--ok)}
+  .pin.on.pin--ok,.pin.on.pin--bad,.pin.on.pin--warn{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .map-tools{position:absolute;inset-inline-end:16px;top:16px;display:flex;flex-direction:column;gap:8px}
+  .map-tool{width:36px;height:36px;border-radius:9px;background:rgba(251,247,239,.96);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--ink-70)}
+  .list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .co-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px;margin-bottom:12px;cursor:pointer;transition:border-color .15s, box-shadow .15s}
+  .co-card:hover{border-color:var(--line-strong)}
+  .co-card.on{border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-soft)}
+  .co-card--off{opacity:.72}
+  .co-top{display:flex;gap:12px;align-items:flex-start}
+  .co-ava{width:40px;height:40px;border-radius:11px;background:var(--ink);color:var(--cream);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:15px;flex:0 0 auto}
+  .co-ava--off{background:rgba(16,26,43,.14);color:var(--ink-70)}
+  .co-name{font-family:var(--font-head);font-size:15.5px;font-weight:600}
+  .co-meta{font-size:12.5px;color:var(--ink-55);margin-top:2px}
+  .co-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .lic-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+  .note-strip{margin-top:16px;padding:13px 15px;border-radius:11px;background:rgba(16,26,43,.045);border:1px solid var(--line);font-size:12.5px;color:var(--ink-70)}
+  .pin--req{background:var(--brass);border-color:#8E6A2E;color:#1A1206;box-shadow:0 0 0 6px rgba(181,139,78,.22);z-index:6}
+  .pin--req .tag{position:absolute;top:-24px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--cream);
+    font-family:var(--font-body);font-size:10.5px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .aud-seg{display:flex;gap:6px;background:rgba(16,26,43,.05);padding:5px;border-radius:10px}
+  .aud-seg button{flex:1;height:34px;border:0;border-radius:7px;background:transparent;font-family:var(--font-head);font-size:12px;color:var(--ink-70);cursor:pointer}
+  .aud-seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(16,26,43,.14)}
+  .pick-list{max-height:94px;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+  .pick-row{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .pick-row:last-child{border-bottom:0}
+  .pick-row .nm{flex:1}
+  .pick-row .sub{font-size:11px;color:var(--ink-55);display:block;margin-top:2px}
+  .pick-row.off{opacity:.55}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:var(--paper)}
+  .switch .txt{font-size:12.5px}
+  .switch .txt b{display:block;font-family:var(--font-head);font-size:12.5px;margin-bottom:2px}
+  .switch .txt span{font-size:11.5px;color:var(--ink-55)}
+  .sw{position:relative;width:44px;height:24px;border-radius:999px;background:rgba(16,26,43,.18);border:0;cursor:pointer;flex:0 0 auto;transition:background .15s}
+  .sw::after{content:'';position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:var(--card);transition:inset-inline-start .15s}
+  .sw.on{background:var(--ok)}
+  .sw.on::after{inset-inline-start:23px}
+  .req-note{background:rgba(16,26,43,.045);border:1px solid var(--line);border-radius:11px;padding:12px 14px;font-size:12.5px;line-height:1.65;color:var(--ink-70);margin-bottom:12px}
+  .req-note b{color:var(--ink)}
+  .cat-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border:1px solid var(--line);background:var(--card);border-radius:999px;font-family:var(--font-head);font-size:13px;color:var(--ink-70);cursor:pointer}
+  .cat-chip .n{font-size:11px;color:var(--ink-55)}
+  .cat-chip.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  .cat-chip.on .n{color:rgba(244,237,224,.7)}
+  dialog.dlg{border:0;border-radius:16px;padding:0;width:min(520px,calc(100vw - 32px));box-shadow:0 24px 60px rgba(16,26,43,.28);background:var(--card);max-height:calc(100vh - 40px)}
+  dialog.dlg[open]{display:flex;flex-direction:column}
+  dialog.dlg form{display:flex;flex-direction:column;min-height:0;flex:1 1 auto}
+  .dlg-h,.dlg-f{flex:0 0 auto}
+  .dlg-b{flex:1 1 auto;overflow-y:auto;min-height:0}
+  dialog.dlg::backdrop{background:rgba(16,26,43,.45)}
+  .dlg-h{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--line)}
+  .dlg-b{padding:16px 20px}
+  .dlg-f{display:flex;gap:10px;justify-content:flex-start;padding:12px 20px;border-top:1px solid var(--line)}
+  .dlg .field{margin-bottom:11px}
+  .dlg label{display:block;font-size:12px;color:var(--ink-70);margin-bottom:6px}
+  .dlg .field > select,.dlg .field > input{width:100%}
+  .pick-row input{width:auto;flex:0 0 auto;margin:0}
+  .pick-row .nm{min-width:0}
+  @media (max-width:1000px){.layout{grid-template-columns:1fr}.map-shell{height:420px}}
+  @media (max-width:760px){.nav .role{display:none}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="mark" href="index.html"><img src="assets/img/jowda-mark.svg" alt="جودة"></a>
+    <nav class="nav">
+      <a href="map.html" class="on">الخريطة</a>
+      <a href="requests.html" data-need-role="customer">طلباتي</a>
+      <a href="company.html" data-need-role="company">لوحة الشركة</a>
+      <a href="admin.html" data-need-role="admin">اعتماد المستندات</a>
+      <span class="sep"></span>
+      <a href="index.html">الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="page-head">
+    <div>
+      <div class="eyebrow eyebrow--ar">طلباتي</div>
+      <h1 style="font-size:30px;margin-top:8px">شركات في نطاق طلبك</h1>
+      <p class="muted small" style="margin-top:6px">الرياض — نطاق ١٥ كم حول العليا</p>
+    </div>
+    <div class="row gap12">
+      <div class="req-chip" id="reqChip" hidden>
+        <div class="ico">R</div>
+        <div>
+          <div class="small" style="font-weight:600" id="reqTitle">تركيب مصعد ٦ أدوار — العليا</div>
+          <div class="tiny muted" id="reqSub">طلب رقم R-1042 · ٤ عروض وصلت</div>
+        </div>
+      </div>
+      <button class="btn btn--brass btn--sm" id="newReq">طلب جديد</button>
+    </div>
+  </div>
+
+  <div class="row between" style="margin-bottom:12px;gap:10px;flex-wrap:wrap">
+    <div class="row gap8" id="cats" style="flex-wrap:wrap"></div>
+    <div class="small muted" id="count">—</div>
+  </div>
+
+  <div class="row between" style="margin-bottom:14px">
+    <div class="seg" id="filter">
+      <button class="on" data-type="all">كل الأنشطة</button>
+      <button data-type="installation">تركيب</button>
+      <button data-type="maintenance">صيانة</button>
+    </div>
+    <div class="small muted" id="sectionNote">—</div>
+  </div>
+
+  <div class="layout">
+    <div class="map-shell" id="map">
+      <svg class="map-svg" viewBox="0 0 900 600" preserveAspectRatio="none">
+        <rect width="900" height="600" fill="#EFE7D7"/>
+        <g stroke="#E3D7BF" stroke-width="26">
+          <path d="M-20 150 L920 110"/><path d="M-20 430 L920 400"/>
+          <path d="M170 -20 L215 620"/><path d="M560 -20 L610 620"/>
+        </g>
+        <g stroke="#DACBAF" stroke-width="9">
+          <path d="M-20 285 L920 265"/><path d="M-20 530 L920 520"/>
+          <path d="M370 -20 L400 620"/><path d="M740 -20 L770 620"/><path d="M40 -20 L70 620"/>
+        </g>
+        <g stroke="#E8DDC8" stroke-width="3">
+          <path d="M-20 205 L920 195"/><path d="M-20 355 L920 340"/><path d="M-20 475 L920 460"/>
+          <path d="M270 -20 L295 620"/><path d="M480 -20 L500 620"/><path d="M660 -20 L680 620"/>
+        </g>
+        <g font-family="Noto Sans Arabic" font-size="13" fill="#9A8D6E">
+          <text x="600" y="80">الملقا</text><text x="330" y="80">العليا</text>
+          <text x="120" y="250">حطين</text><text x="640" y="250">الياسمين</text>
+          <text x="400" y="500">النخيل</text><text x="90" y="500">الصحافة</text>
+        </g>
+        <g fill="#C9BBA0">
+          <circle cx="760" cy="180" r="3"/><circle cx="150" cy="180" r="3"/><circle cx="520" cy="470" r="3"/>
+        </g>
+      </svg>
+      <div id="pins"></div>
+      <div class="map-tools">
+        <div class="map-tool">＋</div><div class="map-tool">－</div><div class="map-tool">◎</div>
+      </div>
+      <div class="map-legend">
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--ok)"></span>مرخّصة</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--warn)"></span>ترخيص ينتهي قريبًا</span>
+        <span class="legend-item"><span class="legend-swatch" style="background:var(--bad)"></span>ترخيص منتهي / ناقص</span>
+      </div>
+    </div>
+
+    <div>
+      <div id="reqNote" hidden></div>
+      <div class="list-head">
+        <b class="small" style="font-family:var(--font-head)">الشركات</b>
+        <span class="tiny muted" id="stats">—</span>
+      </div>
+      <div id="list"></div>
+      <div class="note-strip">الشركة اللي تراخيصها ناقصة أو منتهية بتظهر بحالتها، وطلبات العملاء ما توصلها.</div>
+    </div>
+  </div>
+</main>
+
+<dialog class="dlg" id="reqDlg">
+  <form method="dialog" id="reqForm">
+    <div class="dlg-h">
+      <b style="font-family:var(--font-head)">طلب جديد</b>
+      <button class="btn btn--ghost btn--sm" value="cancel" type="submit">إغلاق</button>
+    </div>
+    <div class="dlg-b">
+      <div class="field">
+        <label for="reqCat">القسم</label>
+        <select class="input" id="reqCat"></select>
+      </div>
+      <div class="field">
+        <label for="reqType">نوع العمل</label>
+        <select class="input" id="reqType"></select>
+      </div>
+      <div class="field">
+        <label for="reqWhat">تفاصيل الطلب</label>
+        <input class="input" id="reqWhat" type="text" placeholder="مثال: تركيب مكيف سبليت ٢٤ وحدة">
+      </div>
+      <div class="field">
+        <label for="reqDistrict">الحي</label>
+        <input class="input" id="reqDistrict" type="text" placeholder="العليا">
+      </div>
+
+      <div class="field">
+        <label>مين يشوف الطلب؟</label>
+        <div class="aud-seg" id="audSeg">
+          <button type="button" class="on" data-aud="all">كل الشركات</button>
+          <button type="button" data-aud="picked">شركات أحددها</button>
+          <button type="button" data-aud="both">الاتنين</button>
+        </div>
+        <div id="pickWrap" hidden style="margin-top:10px">
+          <div class="tiny muted" id="pickHint">اختار الشركات اللي تطلب منها عرض سعر</div>
+          <div class="pick-list" id="pickList"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="switch">
+          <div class="txt">
+            <b>طلبك يظهر على الخريطة</b>
+            <span id="privacySub">الشركات في نطاقك تشوف الطلب على الخريطة وتقدم عروضها.</span>
+          </div>
+          <button type="button" class="sw on" id="mapSw" aria-pressed="true" title="إظهار/إخفاء الطلب على الخريطة"></button>
+        </div>
+      </div>
+
+      <div class="tiny muted" id="reqSummary">—</div>
+      <div class="form-err" id="reqErr"></div>
+    </div>
+    <div class="dlg-f">
+      <button class="btn btn--brass btn--sm" id="reqSend" value="send" type="submit">انشر الطلب</button>
+      <button class="btn btn--ghost btn--sm" value="cancel" type="submit">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<footer class="footer" style="margin-top:40px">
+  <div class="wrap footer-in">
+    <div class="row gap12">
+      <img src="assets/img/jowda-mark-small.svg" alt="" style="height:32px;width:auto">
+      <span class="tiny muted">جودة — نسخة تجريبية غير منشورة</span>
+    </div>
+    <span class="tiny muted">الأسماء والتراخيص هنا بيانات تجريبية للعرض</span>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/pages/map.js"></script>
+</body>
+</html>
