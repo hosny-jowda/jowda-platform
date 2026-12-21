@@ -260,6 +260,23 @@ function client(base) {
     const secondAccept = await customer.post(`/api/requests/${r1039.id}/quotes/${loser.id}/accept`, {});
     check('a closed request cannot be re-awarded', secondAccept.status === 400);
 
+    section('customer rates the company');
+    const companyId = winner.companyId || winner.company_id;
+    const beforeRate = await anon.get(`/api/companies/${companyId}`);
+    check('a company starts with no real ratings', beforeRate.data.company.ratingCount === 0, beforeRate.data.company.ratingCount);
+    const foreignRate = await customer2.post('/api/ratings', { requestId: r1039.id, stars: 5 });
+    check('another customer cannot rate this request', foreignRate.status === 403);
+    const badStars = await customer.post('/api/ratings', { requestId: r1039.id, stars: 9 });
+    check('stars outside 1..5 are rejected', badStars.status === 400);
+    const rate = await customer.post('/api/ratings', { requestId: r1039.id, stars: 5, note: 'شغل نظيف' });
+    check('the customer can rate the company that won the job', rate.status === 200, rate.data && rate.data.error);
+    check('the rating lands on the company', rate.data.company.ratingCount === 1 && rate.data.company.ratingAvg === 5, rate.data.company.ratingAvg);
+    check('the review text is kept', rate.data.reviews.length === 1 && rate.data.reviews[0].note === 'شغل نظيف');
+    const rateAgain = await customer.post('/api/ratings', { requestId: r1039.id, stars: 3, note: 'اتأخر شوية' });
+    check('re-rating edits the same rating', rateAgain.data.company.ratingCount === 1 && rateAgain.data.company.ratingAvg === 3, rateAgain.data.company.ratingAvg);
+    const afterRate = await anon.get(`/api/companies/${companyId}`);
+    check('the public company page carries the rating', afterRate.data.company.ratingAvg === 3 && afterRate.data.reviews.length === 1);
+
     section('guards and production mode');
     const customerOnCompany = await customer2.get('/api/company');
     check('a customer cannot open the company API', customerOnCompany.status === 403);
