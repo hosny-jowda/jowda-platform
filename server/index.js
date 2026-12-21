@@ -127,7 +127,7 @@ function districtPoint(name) {
 
 /* ---------- app ---------- */
 
-function createApp({ db, dev = false, log = console }) {
+function createApp({ db, dev = false, trial = false, log = console }) {
   const loginAttempts = new Map();   // ip -> {count, resetAt}
 
   function setSessionCookie(res, session) {
@@ -351,7 +351,7 @@ function createApp({ db, dev = false, log = console }) {
     return {
       user: auth.publicUser(user),
       company: companyId ? dbm.companyToApi(db, db.prepare('SELECT * FROM companies WHERE id = ?').get(companyId), { now: new Date(), includePrivate: true }) : null,
-      devVerifyLink: dev ? link : undefined,
+      devVerifyLink: dev || trial ? link : undefined,
     };
   });
 
@@ -404,7 +404,7 @@ function createApp({ db, dev = false, log = console }) {
     const token = auth.issueEmailToken(db, user.id, 'verify');
     const link = `/verify.html?token=${token}`;
     auth.queueEmail(db, { to: user.email, subject: 'تأكيد البريد — جودة', body: 'رابط تأكيد جديد.', link });
-    return { ok: true, devVerifyLink: dev ? link : undefined };
+    return { ok: true, devVerifyLink: dev || trial ? link : undefined };
   });
 
   /* -- dev only: read the outbox instead of a mail provider -- */
@@ -846,12 +846,51 @@ function createApp({ db, dev = false, log = console }) {
   return http.createServer((req, res) => { handle(req, res); });
 }
 
+/* ---------- boot helpers ---------- */
+
+/* One owner account with a password only the owner holds (the trial build keeps
+   no shared demo password). */
+function ensureOwner(db, email, password) {
+  const mail = String(email).trim().toLowerCase();
+  const hash = auth.hashPassword(password);
+  const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(mail);
+  if (existing) {
+    db.prepare("UPDATE users SET pass_hash = ?, role = 'admin', email_verified = 1 WHERE id = ?").run(hash, existing.id);
+    dbm.audit(db, { actorId: existing.id, action: 'owner_password_set', entity: 'user', entityId: existing.id });
+    return { created: false, id: existing.id };
+  }
+  const id = dbm.uid('usr');
+  db.prepare('INSERT INTO users (id, email, pass_hash, role, name, phone, email_verified, created_at) VALUES (?,?,?,?,?,?,?,?)')
+    .run(id, mail, hash, 'admin', 'مالك المنصة', null, 1, dbm.nowIso());
+  dbm.audit(db, { actorId: id, action: 'owner_created', entity: 'user', entityId: id });
+  return { created: true, id };
+}
+
+/* The seeded demo accounts keep their data (companies, licences, requests) but
+   nobody can sign in with the published demo password any more. */
+function lockDemoLogins(db) {
+  const scramble = auth.hashPassword(require('node:crypto').randomBytes(32).toString('hex'));
+  const rows = db.prepare("SELECT id FROM users WHERE email LIKE '%@jowda.test'").all();
+  const stmt = db.prepare('UPDATE users SET pass_hash = ? WHERE id = ?');
+  rows.forEach((row) => stmt.run(scramble, row.id));
+  dbm.audit(db, { action: 'demo_logins_locked', entity: 'users', detail: { count: rows.length } });
+  return rows.length;
+}
+
 /* ---------- boot ---------- */
 
-function boot({ dbPath, port, host, dev, log = console }) {
+function boot({ dbPath, port, host, dev, trial, ownerEmail, ownerPassword, lockDemo, log = console }) {
   const db = dbm.open(dbPath);
   const seeded = seed(db);
-  const server = createApp({ db, dev, log });
+  if (ownerEmail && ownerPassword) {
+    const result = ensureOwner(db, ownerEmail, ownerPassword);
+    log.log(`owner account ${result.created ? 'created' : 'updated'}: ${ownerEmail}`);
+  }
+  if (lockDemo) {
+    const locked = lockDemoLogins(db);
+    log.log(`demo logins locked: ${locked}`);
+  }
+  const server = createApp({ db, dev, trial, log });
   return new Promise((resolve) => {
     server.listen(port, host, () => {
       const addr = server.address();
@@ -868,6 +907,12 @@ if (require.main === module) {
   const port = Number(process.env.PORT || 8080);
   const host = process.env.HOST || '127.0.0.1';
   const dbPath = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'jowda.db');
-  const dev = process.env.JOWDA_DEV !== '0';
-  boot({ dbPath, port, host, dev }).catch((err) => { console.error(err); process.exit(1); });
+  const dev = process.env.JOWDA_DEV === '1';
+  const trial = process.env.JOWDA_TRIAL === '1';
+  boot({
+    dbPath, port, host, dev, trial,
+    ownerEmail: process.env.JOWDA_OWNER_EMAIL || null,
+    ownerPassword: process.env.JOWDA_OWNER_PASSWORD || null,
+    lockDemo: process.env.JOWDA_LOCK_DEMO === '1',
+  }).catch((err) => { console.error(err); process.exit(1); });
 }
