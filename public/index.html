@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جودة — منصة خدمات البناء والمصاعد</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="icon" href="assets/img/jowda-appicon-ink-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .hero{padding:64px 0 40px}
+  .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
+  .hero h1{font-size:40px; line-height:1.34; letter-spacing:-.2px}
+  .hero p.lead{font-size:17.5px; color:var(--ink-70); margin-top:18px; max-width:520px}
+  .hero-cta{display:flex; gap:12px; margin-top:28px; flex-wrap:wrap}
+  .hero-note{display:flex; gap:8px; align-items:center; margin-top:18px; color:var(--ink-55); font-size:13px}
+  .proof{background:var(--card); border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; position:relative}
+  .proof-head{display:flex; align-items:center; justify-content:space-between; gap:12px}
+  .proof-mark{height:56px;width:56px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .proof-map{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#EFE7D7;position:relative;height:196px}
+  .proof-rows{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+  .proof-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--paper);font-size:13px}
+  .strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;margin-top:26px}
+  .strip-in{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .strip-item{display:flex;gap:12px;align-items:flex-start}
+  .strip-item .n{font-family:var(--font-head);color:var(--brass);font-size:13px;min-width:22px}
+  .strip-item b{font-family:var(--font-head);font-size:14.5px;font-weight:600}
+  .strip-item p{font-size:13px;color:var(--ink-70);margin-top:2px}
+  .section{padding:66px 0}
+  .section--paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
+  .step .num{font-family:var(--font-head);font-size:13px;color:var(--brass);border:1px solid rgba(181,139,78,.45);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .step h3{margin-top:16px;font-size:17px}
+  .step p{margin-top:8px;color:var(--ink-70);font-size:14px}
+  .verify-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
+  .cat-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:20px;transition:border-color .15s,box-shadow .15s,transform .15s}
+  .cat-card:hover{border-color:var(--brass);box-shadow:0 8px 22px rgba(16,26,43,.08);transform:translateY(-2px)}
+  .cat-card .ico{width:40px;height:40px;border-radius:11px;background:var(--brass-soft);border:1px solid rgba(181,139,78,.4);display:flex;align-items:center;justify-content:center;color:var(--brass);font-family:var(--font-head);font-size:16px}
+  .cat-card h3{font-size:17px;margin-top:14px}
+  .cat-card p{font-size:12.5px;color:var(--ink-70);margin-top:6px}
+  .cat-card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink-55)}
+  .hero-cats{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .hero-cat{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5);font-size:12.5px;color:var(--ink-70)}
+  .hero-cat:hover{border-color:var(--brass);color:var(--ink)}
+  .hero-cat.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+  @media (max-width:1000px){.cats{grid-template-columns:1fr 1fr}}
+  @media (max-width:560px){.cats{grid-template-columns:1fr}}
+  .qr-card{background:var(--ink);border-radius:var(--r-lg);padding:30px;color:var(--cream);position:relative;overflow:hidden}
+  .qr-card .qr-box{background:var(--cream);border-radius:12px;padding:14px;width:186px;margin:0 auto}
+  .qr-rows{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+  .qr-row{display:flex;justify-content:space-between;font-size:13px;padding:9px 12px;border:1px solid rgba(244,237,224,.18);border-radius:8px}
+  .qr-row span:first-child{color:rgba(244,237,224,.62)}
+  .type-cards{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:32px}
+  .type-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:26px}
+  .type-card h3{font-size:18px}
+  .type-card ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
+  .type-card li{display:flex;gap:10px;align-items:center;font-size:14px}
+  .tick{width:18px;height:18px;border-radius:5px;background:var(--brass-soft);border:1px solid rgba(181,139,78,.4);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--brass)}
+  .cta-band{background:var(--ink);color:var(--cream);border-radius:var(--r-lg);padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+  @media (max-width:900px){
+    .hero-grid,.verify-grid{grid-template-columns:1fr;gap:34px}
+    .hero h1{font-size:34px}
+    .steps,.strip-in,.type-cards{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand-lockup" href="index.html"><img src="assets/img/jowda-lockup-horizontal.svg" alt="جودة — JOWDA"></a>
+    <nav class="nav">
+      <a href="index.html" class="on">الرئيسية</a>
+      <a href="map.html">اطلب عرض سعر</a>
+      <a href="requests.html" data-need-role="customer">طلباتي</a>
+      <a href="company.html" data-need-role="company">لوحة الشركة</a>
+      <a href="admin.html" data-need-role="admin">اعتماد المستندات</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow eyebrow--ar">منصة خدمات البناء — كل الأقسام في مكان واحد</div>
+        <h1 style="margin-top:14px;max-width:640px">اطلب من شركة نعرف<br>تراخيصها قبل ما تكلّمها</h1>
+        <p class="lead">مصاعد، مكيفات، مطابخ، وأبواب — تنشر طلبك مرة واحدة، وشركات القسم اللي اخترته والمرخّصة في مدينتك تشوفه على الخريطة وتبعته عرضها. وكل شركة بتظهر بتراخيصها وحالتها: سارية ولا منتهية.</p>
+        <div class="hero-cta">
+          <a class="btn btn--brass" href="map.html">اطلب عرض سعر</a>
+          <a class="btn btn--ghost" href="map.html">شوف الشركات على الخريطة</a>
+        </div>
+        <div class="hero-cats" id="heroCats"></div>
+        <div class="hero-note">
+          <span style="width:7px;height:7px;border-radius:50%;background:var(--brass);display:inline-block"></span>
+          الشركة اللي تراخيصها ناقصة أو منتهية ما توصلها طلبات.
+        </div>
+      </div>
+
+      <div class="proof">
+        <div class="proof-head">
+          <div>
+            <div class="tiny muted">شركة معروضة على الخريطة</div>
+            <h3 style="font-size:18px;margin-top:2px">مصاعد الأفق</h3>
+            <div class="tiny muted">العليا — تركيب وصيانة</div>
+          </div>
+          <div class="proof-mark"><img src="assets/img/jowda-appicon-cream-1024.png" alt="جودة" style="width:100%;height:100%;object-fit:cover"></div>
+        </div>
+
+        <div class="proof-map">
+          <svg viewBox="0 0 520 200" style="width:100%;height:100%">
+            <rect width="520" height="200" fill="#EFE7D7"/>
+            <g stroke="#E2D6BE" stroke-width="14">
+              <path d="M-10 60 L530 40"/><path d="M-10 150 L530 130"/>
+              <path d="M90 -10 L120 210"/><path d="M300 -10 L330 210"/><path d="M430 -10 L455 210"/>
+            </g>
+            <g stroke="#D9CBB0" stroke-width="4">
+              <path d="M-10 100 L530 90"/><path d="M210 -10 L235 210"/>
+            </g>
+            <g font-family="Noto Sans Arabic" font-size="11" fill="#8B8065">
+              <text x="150" y="35">العليا</text><text x="350" y="35">الملقا</text><text x="60" y="175">حطين</text>
+            </g>
+            <g transform="translate(250,105)">
+              <circle r="26" fill="rgba(181,139,78,.18)"/>
+              <circle r="13" fill="#101A2B"/><circle r="5" fill="#F4EDE0"/>
+            </g>
+            <g transform="translate(120,70)"><circle r="9" fill="#2F6B4F" opacity=".85"/></g>
+            <g transform="translate(390,145)"><circle r="9" fill="#2F6B4F" opacity=".85"/></g>
+            <g transform="translate(430,60)"><circle r="9" fill="#8E3A2E" opacity=".85"/></g>
+          </svg>
+        </div>
+
+        <div class="proof-rows">
+          <div class="proof-row"><span>السجل التجاري</span><span class="badge badge--ok"><span class="dot"></span>ساري</span></div>
+          <div class="proof-row"><span>رخصة البلدية</span><span class="badge badge--ok"><span class="dot"></span>ساري</span></div>
+          <div class="proof-row"><span>رخصة الأمن الصناعي — تركيب</span><span class="badge badge--warn"><span class="dot"></span>تنتهي قريبًا</span></div>
+          <div class="proof-row"><span>رخصة السلامة</span><span class="badge badge--ok"><span class="dot"></span>ساري</span></div>
+        </div>
+        <div class="row between" style="margin-top:14px">
+          <span class="tiny muted">التراخيص دي معتمدة من إدارة جودة</span>
+          <a class="tiny" href="map.html" style="color:var(--brass)">شوف الصفحة</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:38px">
+    <div class="wrap">
+      <div class="row between" style="align-items:flex-end;gap:16px;flex-wrap:wrap">
+        <div>
+          <div class="eyebrow eyebrow--ar">أقسام المنصة</div>
+          <h2 style="margin-top:12px">اختار القسم اللي محتاجه</h2>
+          <p class="muted" style="margin-top:10px;max-width:540px">كل الأقسام متاحة على نفس المستوى: مصاعد، مكيفات، مطابخ، وأبواب. اختار القسم اللي محتاجه وادخل عليه، وأي قسم جديد يتضاف من صفحة الإدارة ويظهر هنا على طول.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="map.html">شوف كل الشركات</a>
+      </div>
+      <div class="cats" id="catCards"></div>
+      <p class="tiny muted" style="margin-top:14px">عندك نشاط تاني؟ القسم الجديد بيتضاف من صفحة اعتماد المستندات ← الأقسام، من غير أي تعديل في المنصة.</p>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap strip-in">
+      <div class="strip-item"><span class="n">٠١</span><div><b>تراخيص معتمدة</b><p>كل مستند ترخيص بيراجعه فريق جودة ويتعتمد، وتاريخ انتهائه بيتسجل ويتابع لوحده.</p></div></div>
+      <div class="strip-item"><span class="n">٠٢</span><div><b>عروض في مكان واحد</b><p>تنشر طلبك مرة واحدة وتقارن العروض جنب بعض بدل ما تلف على الشركات.</p></div></div>
+      <div class="strip-item"><span class="n">٠٣</span><div><b>مافيش شركة بدون ترخيص</b><p>الشركة اللي تراخيصها ناقصة أو منتهية تظهر بحالتها وما توصلها طلبات.</p></div></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="row between" style="align-items:flex-end">
+        <div>
+          <div class="eyebrow eyebrow--ar">كيف تشتغل</div>
+          <h2 style="margin-top:12px">من الطلب للتنفيذ في ٣ خطوات</h2>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="map.html">شوف الخريطة</a>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="num">١</div>
+          <h3>انشر طلبك</h3>
+          <p>اختار القسم (مصاعد، مكيفات، مطابخ، أبواب)، نوع العمل، والحي. دقيقتين وخلاص.</p>
+        </div>
+        <div class="step">
+          <div class="num">٢</div>
+          <h3>الشركات المرخّصة تشوفه</h3>
+          <p>الطلب يظهر لشركات القسم ده في نطاقك، والمؤهّلة فقط تبعته عرضها.</p>
+        </div>
+        <div class="step">
+          <div class="num">٣</div>
+          <h3>قارن واختار</h3>
+          <p>تقارن السعر والمدة وتراخيص كل شركة، وتتواصل مع اللي يناسبك.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper">
+    <div class="wrap verify-grid">
+      <div>
+        <div class="eyebrow eyebrow--ar">حالة التراخيص</div>
+        <h2 style="margin-top:12px">تشوف حالة تراخيص أي شركة قبل ما تتعامل معاها</h2>
+        <p class="muted" style="margin-top:16px;max-width:480px">كل شركة على جودة ليها صفحة بتراخيصها: سارية، تنتهي قريبًا، منتهية، أو مستند لسه مستني اعتماد الإدارة. الحالة دي بتتحدّث مع الوقت، ومش كلام الشركة عن نفسها.</p>
+        <div class="stack gap12" style="margin-top:24px">
+          <div class="row gap12"><span class="tick">✓</span><span class="small">حالة كل ترخيص ظاهرة جنب اسم الشركة قبل ما تطلب</span></div>
+          <div class="row gap12"><span class="tick">✓</span><span class="small">المستند ما بيتحسبش للشركة غير بعد اعتماد الإدارة</span></div>
+          <div class="row gap12"><span class="tick">✓</span><span class="small">تنبيه قبل الانتهاء بـ٣٠ يوم عشان الشركة تجدد في وقتها</span></div>
+        </div>
+        <a class="btn" href="map.html" style="margin-top:26px">شوف الشركات على الخريطة</a>
+      </div>
+
+      <div class="qr-card">
+        <div class="tiny" style="color:rgba(244,237,224,.6);text-align:center">نموذج صفحة شركة — مصاعد الأفق</div>
+        <div class="qr-rows" style="margin-top:16px">
+          <div class="qr-row"><span>السجل التجاري</span><span>ساري</span></div>
+          <div class="qr-row"><span>رخصة البلدية</span><span>سارية</span></div>
+          <div class="qr-row"><span>رخصة الأمن الصناعي — تركيب</span><span>تنتهي قريبًا</span></div>
+          <div class="qr-row"><span>رخصة السلامة</span><span>سارية</span></div>
+        </div>
+        <div style="margin-top:16px;display:flex;justify-content:center">
+          <span class="badge badge--ok" style="background:rgba(47,107,79,.18);border-color:rgba(47,107,79,.4)"><span class="dot"></span>مرخّصة — بتوصلها طلبات</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="eyebrow eyebrow--ar">شروط التسجيل</div>
+      <h2 style="margin-top:12px">التراخيص المطلوبة في كل قسم</h2>
+      <p class="muted" style="margin-top:10px;max-width:620px">الشركة تختار قسمها ونشاطها وقت التسجيل، والمنصة تطلب التراخيص الخاصة بيه.</p>
+      <div class="type-cards" id="reqCards"></div>
+      <p class="tiny muted" style="margin-top:16px;max-width:640px">كل الأقسام ماشية على نفس إطار التراخيص دلوقتي: سجل تجاري، رخصة بلدية، رخصة أمن صناعي، ورخصة سلامة — والفرق بين التركيب والصيانة في صيغة الأمن الصناعي. شروط أي قسم ممكن تتخصّص بعدين من صفحة الإدارة.</p>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:20px">
+    <div class="cta-band">
+      <div>
+        <h2 style="font-size:26px">عندك شركة خدمات بناء؟</h2>
+        <p class="muted" style="margin-top:8px">سجّل شركتك وارفع تراخيصها مرة واحدة، وطلبات العملاء توصلك على الخريطة.</p>
+      </div>
+      <div class="row gap12">
+        <a class="btn btn--cream" href="login.html">سجّل شركتك</a>
+        <a class="btn btn--brass" href="company.html">لوحة الشركة</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div>
+      <img src="assets/img/jowda-lockup-vertical.svg" alt="جودة — JOWDA" style="height:118px;width:auto">
+      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة خدمات البناء — تبدأ بالمصاعد، وتتوسع لكل بنود البناء.</p>
+    </div>
+    <div class="stack gap8">
+      <b class="small" style="font-family:var(--font-head)">المنصة</b>
+      <a class="small" href="map.html">اطلب عرض سعر</a>
+      <a class="small" href="company.html">لوحة الشركة</a>
+      <a class="small" href="map.html">الشركات على الخريطة</a>
+      <a class="small" href="admin.html">اعتماد المستندات</a>
+    </div>
+    <div class="stack gap8">
+      <b class="small" style="font-family:var(--font-head)">الشركات</b>
+      <a class="small" href="login.html">تسجيل شركة</a>
+      <a class="small" href="index.html">التراخيص المطلوبة</a>
+    </div>
+    <div class="stack gap8">
+      <b class="small" style="font-family:var(--font-head)">الرياض</b>
+      <span class="small muted">jowda.net</span>
+      <span class="tiny muted">نسخة تجريبية — غير منشورة بعد</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/pages/index.js"></script>
+</body>
+</html>
