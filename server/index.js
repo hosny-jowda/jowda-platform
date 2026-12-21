@@ -94,6 +94,22 @@ function unifiedNumber(value) {
   return raw;
 }
 
+/* الرقم الضريبي: ١٥ خانة تبدأ وتنتهي بـ ٣ (دليل الفوترة الإلكترونية — هيئة الزكاة والضريبة والجمارك) */
+function vatNumber(value) {
+  const raw = String(value == null ? '' : value).replace(/[\s-]/g, '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  if (!raw) return null;
+  if (!/^3\d{13}3$/.test(raw)) throw bad('الرقم الضريبي لازم يكون ١٥ رقم ويبدأ وينتهي بـ ٣');
+  return raw;
+}
+
+/* العنوان الوطني المختصر: ٤ حروف إنجليزية + ٤ أرقام (البريد السعودي — سبل) */
+function shortAddress(value) {
+  const raw = String(value == null ? '' : value).replace(/\s/g, '').toUpperCase();
+  if (!raw) return null;
+  if (!/^[A-Z]{4}\d{4}$/.test(raw)) throw bad('العنوان المختصر ٤ حروف إنجليزية بعدها ٤ أرقام — زي RRRD2929');
+  return raw;
+}
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -334,6 +350,8 @@ function createApp({ db, dev = false, trial = false, log = console }) {
         activityType: activity,
         activityTypes,
         cr: unifiedNumber(c.cr),
+        vat: vatNumber(c.vat),
+        shortAddress: shortAddress(c.shortAddress),
         district: str(c.district, { field: 'الحي', max: 80, required: false }) || 'العليا',
       };
     }
@@ -346,8 +364,8 @@ function createApp({ db, dev = false, trial = false, log = console }) {
     if (companyDraft) {
       companyId = dbm.uid('cmp');
       const pt = districtPoint(companyDraft.district);
-      db.prepare('INSERT INTO companies (id, user_id, name, category_id, cr, district, types, x, y, jobs, rating, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
-        .run(companyId, userId, companyDraft.name, companyDraft.categoryId, companyDraft.cr, companyDraft.district,
+      db.prepare('INSERT INTO companies (id, user_id, name, category_id, cr, vat, short_address, district, types, x, y, jobs, rating, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+        .run(companyId, userId, companyDraft.name, companyDraft.categoryId, companyDraft.cr, companyDraft.vat, companyDraft.shortAddress, companyDraft.district,
           JSON.stringify(companyDraft.activityTypes || [companyDraft.activityType]), pt.x, pt.y, 0, null, dbm.nowIso());
     }
 
@@ -591,6 +609,8 @@ function createApp({ db, dev = false, trial = false, log = console }) {
     const values = [];
     if (body.name !== undefined) { fields.push('name = ?'); values.push(str(body.name, { field: 'اسم الشركة', max: 160 })); }
     if (body.cr !== undefined) { fields.push('cr = ?'); values.push(unifiedNumber(body.cr)); }
+    if (body.vat !== undefined) { fields.push('vat = ?'); values.push(vatNumber(body.vat)); }
+    if (body.shortAddress !== undefined) { fields.push('short_address = ?'); values.push(shortAddress(body.shortAddress)); }
     if (body.district !== undefined) {
       const district = str(body.district, { field: 'الحي', max: 80, required: false }) || company.district;
       const pt = districtPoint(district);
