@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اعتماد المستندات — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .appbar{border-bottom:1px solid var(--line);background:var(--paper)}
+  .appbar-in{display:flex;align-items:center;gap:26px;height:76px}
+  .appbar .mark img{height:48px;width:auto}
+  .appbar .nav{margin-inline-start:auto}
+  .page{padding-top:28px;padding-bottom:40px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:16px 18px;flex:1}
+  .stat .n{font-family:var(--font-head);font-size:24px}
+  .stat .l{font-size:12.5px;color:var(--ink-70);margin-top:2px}
+  .q-item{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;margin-bottom:14px}
+  .q-top{display:flex;gap:16px;align-items:flex-start}
+  .q-doc{width:118px;height:118px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:var(--paper);flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+  .q-doc img{width:100%;height:100%;object-fit:cover;object-position:top center}
+  .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 16px;margin-top:14px}
+  .kv .k{font-size:11px;color:var(--ink-55)}
+  .kv .v{font-size:13px;margin-top:2px}
+  .q-actions{display:flex;gap:8px;align-items:center;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+  .cat-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--line);background:var(--paper);border-radius:999px;font-size:13px;font-family:var(--font-head)}
+  .cat-pill .n{font-size:11px;color:var(--ink-55);font-family:var(--font-body)}
+  .cat-pill .x{border:0;background:transparent;color:var(--bad);font-size:12px;cursor:pointer;padding:0 2px}
+  #catForm label{font-size:12.5px;color:var(--ink-70)}
+  #catForm .field{margin-bottom:12px}
+  .lic-checks{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+  .empty{padding:44px 20px;text-align:center;color:var(--ink-70);font-size:14px}
+  .toast{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:26px;background:var(--ink);color:var(--cream);
+         padding:12px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+  .toast.on{opacity:1}
+  @media (max-width:760px){.kv{grid-template-columns:1fr 1fr}.q-top{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="mark" href="index.html"><img src="assets/img/jowda-mark.svg" alt="جودة"></a>
+    <nav class="nav">
+      <a href="admin.html" class="on">اعتماد المستندات</a>
+      <a href="#companiesPanel">الشركات</a>
+      <a href="#requestsPanel">الطلبات</a>
+      <a href="map.html">الخريطة</a>
+      <span class="sep"></span>
+      <a href="index.html">الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="row between" style="align-items:flex-end;flex-wrap:wrap;gap:16px">
+    <div>
+      <div class="eyebrow eyebrow--ar">الإدارة</div>
+      <h1 style="font-size:30px;margin-top:10px">اعتماد مستندات الشركات</h1>
+      <p class="muted" style="margin-top:8px;max-width:600px">المستند الممسوح ما يتحسبش على الشركة غير بعد الاعتماد هنا. لحد ما تعتمد، الشركة بتبقى «بانتظار الاعتماد» وما بتوصلها طلبات.</p>
+    </div>
+    <a class="btn btn--ghost btn--sm" href="map.html">الخريطة</a>
+  </div>
+
+  <div class="row gap12" style="margin-top:24px;align-items:stretch;flex-wrap:wrap">
+    <div class="stat"><div class="n" id="sPending">—</div><div class="l">بانتظار الاعتماد</div></div>
+    <div class="stat"><div class="n" id="sApproved" style="color:var(--ok)">—</div><div class="l">معتمدة</div></div>
+    <div class="stat"><div class="n" id="sRejected" style="color:var(--bad)">—</div><div class="l">مرفوضة</div></div>
+    <div class="stat"><div class="n" id="sCompanies">—</div><div class="l">شركات متأثرة</div></div>
+  </div>
+
+  <section class="card" style="padding:20px 22px;margin-top:24px" id="sectionsPanel">
+    <div class="row between" style="align-items:flex-start;flex-wrap:wrap;gap:12px">
+      <div>
+        <b style="font-family:var(--font-head)">أقسام المنصة</b>
+        <div class="tiny muted" style="margin-top:4px">أي قسم تضيفه هنا بيظهر على طول في الرئيسية والخريطة وطلب جديد وتسجيل الشركات — من غير أي تعديل في المنصة.</div>
+      </div>
+      <button class="btn btn--sm" id="addCatBtn">إضافة قسم</button>
+    </div>
+    <div class="row gap8" id="catList" style="flex-wrap:wrap;margin-top:16px"></div>
+
+    <form id="catForm" hidden style="margin-top:18px;border-top:1px solid var(--line);padding-top:18px">
+      <div class="field">
+        <label for="catName">اسم القسم</label>
+        <input class="input" id="catName" type="text" placeholder="مثال: ألمنيوم وزجاج" required>
+      </div>
+      <div class="field">
+        <label>أنواع النشاط في القسم</label>
+        <div class="lic-checks">
+          <label class="row gap8"><input type="checkbox" id="catInst" checked> تركيب</label>
+          <label class="row gap8"><input type="checkbox" id="catMaint"> صيانة</label>
+        </div>
+      </div>
+      <div class="field">
+        <label>التراخيص المطلوبة من الشركات في القسم</label>
+        <div class="lic-checks">
+          <label class="row gap8"><input type="checkbox" data-lic="cr" checked> السجل التجاري</label>
+          <label class="row gap8"><input type="checkbox" data-lic="baladi" checked> رخصة البلدية</label>
+          <label class="row gap8"><input type="checkbox" data-lic="industrial" checked> رخصة الأمن الصناعي</label>
+          <label class="row gap8"><input type="checkbox" data-lic="safety" checked> رخصة السلامة</label>
+        </div>
+      </div>
+      <div class="field">
+        <label for="catExtraLic">رخصة إضافية (اختياري)</label>
+        <input class="input" id="catExtraLic" type="text" placeholder="مثال: رخصة الألمنيوم">
+      </div>
+      <div class="row gap8">
+        <button class="btn btn--sm" type="submit">أضف القسم</button>
+        <button class="btn btn--sm btn--ghost" type="button" id="catCancel">إلغاء</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="row between" style="margin:24px 0 14px">
+    <div class="seg" id="filter">
+      <button class="on" data-f="pending">بانتظار الاعتماد</button>
+      <button data-f="approved">معتمدة</button>
+      <button data-f="rejected">مرفوضة</button>
+    </div>
+    <span class="tiny muted" id="count"></span>
+  </div>
+
+  <div id="queue"></div>
+
+  <section class="card" style="padding:20px 22px;margin-top:26px" id="companiesPanel">
+    <div class="row between" style="align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+      <div>
+        <b style="font-family:var(--font-head)">الشركات المسجّلة</b>
+        <div class="tiny muted" style="margin-top:4px">الحالة هنا محسوبة من التراخيص المعتمدة فعليًا، مش من كلام الشركة.</div>
+      </div>
+    </div>
+    <div id="companies"></div>
+  </section>
+
+  <section class="card" style="padding:20px 22px;margin-top:22px" id="requestsPanel">
+    <div class="row between" style="align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px">
+      <div>
+        <b style="font-family:var(--font-head)">طلبات العملاء</b>
+        <div class="tiny muted" style="margin-top:4px">مين وصله الطلب، وهل ظاهر على الخريطة ولا لأ.</div>
+      </div>
+    </div>
+    <div id="requests"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/pages/admin.js"></script>
+</body>
+</html>
