@@ -77,7 +77,7 @@ window.UI = (function () {
     const n = badge && badge.nearest;
     if (!n || n.days == null) return '';
     if (n.days < 0) return 'أقرب ترخيص منتهي من ' + remaining(n.days);
-    return 'أقرب ترخيص ينتهي ' + (n.expires ? fmtDate(n.expires) + ' — ' : '') + 'باقي ' + remaining(n.days);
+    return 'أقرب ترخيص ينتهي ' + (n.expires ? arNum(fmtDate(n.expires)) + ' — ' : '') + 'باقي ' + remaining(n.days);
   }
 
   function nearestLine(badge, cls = 'tiny muted') {
