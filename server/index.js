@@ -267,7 +267,10 @@ function createApp({ db, dev = false, trial = false, log = console }) {
   route('GET', /^\/api\/companies\/([^/]+)$/, async (ctx, m) => {
     const row = db.prepare('SELECT * FROM companies WHERE id = ?').get(m[1]);
     if (!row) throw notFound('الشركة مش موجودة');
-    return { company: dbm.companyToApi(db, row, { now: new Date() }) };
+    return {
+      company: dbm.companyToApi(db, row, { now: new Date() }),
+      reviews: dbm.companyReviews(db, row.id),
+    };
   });
 
   /* -- map: public request pins (no customer data, no details) -- */
@@ -517,6 +520,37 @@ function createApp({ db, dev = false, trial = false, log = console }) {
       detail: { quoteId: quote.id, companyId: quote.company_id, amount: quote.amount },
     });
     return { request: requestSummary(db.prepare('SELECT * FROM requests WHERE id = ?').get(request.id)) };
+  });
+
+  /* a customer rates the company that did the job: only with a completed request
+     where that company's quote was accepted, one rating per request, editable. */
+  route('POST', /^\/api\/ratings$/, async (ctx) => {
+    const user = requireUser(ctx, ['customer', 'admin']);
+    const body = ctx.body;
+    const requestId = String(body.requestId || '');
+    const stars = Number(body.stars);
+    const note = String(body.note || '').trim().slice(0, 500);
+    if (!Number.isInteger(stars) || stars < 1 || stars > 5) throw bad('التقييم من ١ لـ ٥ نجوم');
+    const request = db.prepare('SELECT * FROM requests WHERE id = ?').get(requestId);
+    if (!request) throw notFound('الطلب مش موجود');
+    if (request.user_id !== user.id) throw forbidden('الطلب ده مش بتاعك');
+    if (request.status !== 'closed') throw bad('تقييم الشركة بيتاح بعد ما الطلب يخلص');
+    const quote = db.prepare("SELECT * FROM quotes WHERE request_id = ? AND status = 'accepted'").get(request.id);
+    if (!quote) throw bad('مفيش شركة معتمدة على الطلب ده');
+    const now = new Date().toISOString();
+    const existing = db.prepare('SELECT * FROM ratings WHERE request_id = ?').get(request.id);
+    if (existing) {
+      db.prepare('UPDATE ratings SET stars = ?, note = ?, updated_at = ? WHERE id = ?').run(stars, note, now, existing.id);
+    } else {
+      db.prepare('INSERT INTO ratings (id, company_id, request_id, user_id, stars, note, created_at, updated_at) VALUES (?,?,?,?,?,?,?,?)')
+        .run(dbm.uid('rat'), quote.company_id, request.id, user.id, stars, note, now, now);
+    }
+    dbm.audit(db, { actorId: user.id, action: existing ? 'rating_updated' : 'rating_created', entity: 'company', entityId: quote.company_id, detail: { requestId: request.id, stars } });
+    const company = db.prepare('SELECT * FROM companies WHERE id = ?').get(quote.company_id);
+    return {
+      company: company ? dbm.companyToApi(db, company, { now: new Date() }) : null,
+      reviews: dbm.companyReviews(db, quote.company_id),
+    };
   });
 
   route('POST', /^\/api\/requests\/([^/]+)\/close$/, async (ctx, m) => {
