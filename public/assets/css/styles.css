@@ -22,3 +22,8 @@
 .rate-pick { display:flex; gap:6px; }
 .rate-pick button { border:1px solid var(--line,#e8e0d2); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }
 .rate-pick button.on { background:var(--brass,#a9803f); border-color:var(--brass,#a9803f); color:#fff; }
+
+/* licence upload slots on company signup */
+.lic-slot { border:1px solid var(--line,#e8e0d2); border-radius:10px; padding:12px 14px; margin-bottom:10px; background:#fff; }
+.lic-slot__top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.lic-slot .row { align-items:center; }
