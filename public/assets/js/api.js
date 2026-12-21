@@ -101,7 +101,7 @@ window.API = (function () {
         const r = await post('/api/auth/resend', {});
         const hint = document.getElementById('verifyHint');
         if (r.devVerifyLink) {
-          hint.innerHTML = ` <a href="${r.devVerifyLink}" style="color:var(--brass)">رابط التأكيد (وضع التطوير)</a>`;
+          hint.innerHTML = ` <a href="${r.devVerifyLink}" style="color:var(--brass)">رابط تأكيد حسابك</a>`;
         } else {
           hint.textContent = ' اتبعت.';
         }
