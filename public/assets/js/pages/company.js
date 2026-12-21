@@ -67,7 +67,7 @@
         ${tile(rows.filter((l) => l.review === 'pending').length, 'بانتظار الاعتماد', 'var(--ink-70)')}
       </div>
       <div class="small" style="margin-top:12px">${next
-        ? 'أقرب ترخيص للانتهاء: <b>' + UI.esc(next.label) + '</b> — ' + UI.fmtDate(next.expires) + ' (متبقي ' + next.status.days + ' يوم)'
+        ? 'أقرب ترخيص للانتهاء: <b>' + UI.esc(next.label) + '</b> — ' + UI.fmtDate(next.expires) + ' (باقي ' + UI.remaining(next.status.days) + ')'
         : 'مافيش تراخيص سارية حاليًا.'}</div>
       <div class="tiny muted" style="margin-top:8px">التحقق من رمز QR على المستند، والاعتماد يدوي من الإدارة. الربط بالسجل الرسمي لسه مش مفعّل.</div>`;
   }
