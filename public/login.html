@@ -91,6 +91,8 @@
         <div class="grid2">
           <div class="field"><label for="coDistrict">الحي</label><select class="input" id="coDistrict"></select></div>
           <div class="field"><label for="coCr">الرقم الموحد</label><input class="input" id="coCr" type="text" dir="ltr" inputmode="numeric" maxlength="10" placeholder="7xxxxxxxxx"><div class="tiny muted" style="margin-top:4px">١٠ أرقام يبدأ بـ ٧ — زي ما هو في شهادة السجل التجاري</div></div>
+          <div class="field"><label for="coVat">الرقم الضريبي</label><input class="input" id="coVat" type="text" dir="ltr" inputmode="numeric" maxlength="15" placeholder="3xxxxxxxxxxxxx3"><div class="tiny muted" style="margin-top:4px">١٥ رقم يبدأ وينتهي بـ ٣ — سيبها فاضية لو الشركة مش مسجلة في ضريبة القيمة المضافة</div></div>
+          <div class="field"><label for="coShort">العنوان الوطني المختصر</label><input class="input" id="coShort" type="text" dir="ltr" maxlength="8" placeholder="RRRD2929"><div class="tiny muted" style="margin-top:4px">٤ حروف إنجليزية بعدها ٤ أرقام — من البريد السعودي</div></div>
         </div>
         <div class="field"><label for="coContact">اسم المدير</label><input class="input" id="coContact" type="text" placeholder="اسم المسؤول عن الحساب"></div>
         <div class="field"><label for="coEmail">البريد الإلكتروني</label><input class="input" id="coEmail" type="email" dir="ltr" placeholder="name@example.com"></div>
@@ -254,6 +256,8 @@
           activityType: document.getElementById('coType').value,
           district: document.getElementById('coDistrict').value,
           cr: document.getElementById('coCr').value,
+          vat: document.getElementById('coVat').value,
+          shortAddress: document.getElementById('coShort').value,
         },
       });
       done(state, 'تم تسجيل الشركة. الخطوة الجاية: ارفع تراخيصها من لوحة الشركة، والإدارة بتراجعها قبل ما توصلك طلبات.', state.devVerifyLink);
