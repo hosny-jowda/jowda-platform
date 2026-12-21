@@ -238,6 +238,17 @@ function client(base) {
       goodIds.data.company.vat === '310122393500003' && goodIds.data.company.shortAddress === 'RRRD2929',
       goodIds.data && goodIds.data.company && [goodIds.data.company.vat, goodIds.data.company.shortAddress]);
 
+    const withDoc = await client(base).post('/api/auth/signup', {
+      role: 'company', name: 'تست مستند', email: 'withdoc@example.com', phone: '0559999995', password: 'strongpass1',
+      company: {
+        name: 'شركة بمستند', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '7010111226',
+        documents: [{ kind: 'baladi', no: 'BL-999', docThumb: 'data:image/jpeg;base64,' + 'A'.repeat(200) }],
+      },
+    });
+    check('documents attached at signup are stored', withDoc.status === 200 &&
+      (withDoc.data.company.licences || []).some((l) => l.kind === 'baladi' && l.review === 'pending'),
+      withDoc.data && withDoc.data.company && withDoc.data.company.licences && withDoc.data.company.licences.length);
+
     const comps2 = await anon.get('/api/companies');
     check('a brand-new company with no licences stays off the public map',
       !comps2.data.companies.some((c) => c.name === 'ألمنيوم الرياض'));
