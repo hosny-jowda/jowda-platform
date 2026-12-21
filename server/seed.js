@@ -180,7 +180,7 @@ function seed(db) {
     'INSERT INTO categories (id, ar, blurb, types, requirements, builtin, active, sort, created_at) VALUES (?,?,?,?,?,?,?,?,?)'
   );
   const insertCompany = db.prepare(
-    'INSERT INTO companies (id, user_id, name, category_id, cr, district, types, x, y, jobs, rating, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
+    'INSERT INTO companies (id, user_id, name, category_id, cr, vat, short_address, district, types, x, y, jobs, rating, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)'
   );
   const insertLicence = db.prepare(
     `INSERT INTO licences (id, company_id, kind, label, no, issuer, issued, expires, source, payload, flags, doc_thumb, review, review_note, submitted_by, submitted_at, reviewed_by, reviewed_at)
@@ -200,7 +200,10 @@ function seed(db) {
   for (const co of COMPANIES) {
     const userId = uid('usr');
     insertUser.run(userId, co.id + '@jowda.test', pass, 'company', co.name, '0555000' + co.id.replace('c', '') + '0', 1, at);
-    insertCompany.run(co.id, userId, co.name, co.category, co.cr, co.district, JSON.stringify(co.types), co.x, co.y, co.jobs, co.rating, at);
+    const n = Number(co.id.replace('c', ''));
+    const vat = '3' + String(10122393500000 + n * 7).slice(0, 13) + '3';
+    const short = ['RRRD', 'JEDD', 'DMAM', 'MAKK'][n % 4] + String(2900 + n * 11);
+    insertCompany.run(co.id, userId, co.name, co.category, co.cr, vat, short, co.district, JSON.stringify(co.types), co.x, co.y, co.jobs, co.rating, at);
     for (const l of co.licences) {
       insertLicence.run(uid('lic'), co.id, l.kind, LIC[l.kind] || l.kind, l.no, l.issuer, l.issued, l.expires,
         'qr', null, '{}', null, l.review, null,
