@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>decode test</title></head>
+<body style="font-family:monospace;white-space:pre;font-size:13px">
+<div id="out">running…</div>
+<script src="../assets/vendor/jsqr.js"></script>
+<script src="../assets/js/qr-verify.js"></script>
+<script src="../assets/js/ui.js"></script>
+<script src="../assets/js/scan.js"></script>
+<script>
+const files = ['doc-baladi.png','doc-industrial.png','doc-safety.png','doc-registry.png','doc-safety.png','doc-hijri.png','doc-keyvalue.png'];
+const out = document.getElementById('out');
+(async () => {
+  let lines = [];
+  for (const f of files) {
+    try {
+      const blob = await (await fetch(f)).blob();
+      const r = await JOWDA.scan.readFile(new File([blob], f, {type:'image/png'}));
+      if (r.error) { lines.push(f + ' → NO QR'); continue; }
+      const p = r.parsed;
+      lines.push(f + ' → format=' + p.format + ' kind=' + r.kind + ' type=' + r.type +
+        ' no=' + p.fields.no + ' cr=' + p.fields.cr + ' issuer=' + p.fields.issuer +
+        ' exp=' + (p.dates.expiry && p.dates.expiry.iso) + ' status=' + r.ev.code + ' days=' + r.ev.days);
+    } catch (e) { lines.push(f + ' → ERR ' + e.message); }
+  }
+  out.textContent = lines.join('\n');
+})();
+</script></body></html>
