@@ -43,6 +43,12 @@
         ? ` · تقييم ${UI.ratingNum(company.ratingAvg)} (${UI.arNum(company.ratingCount)} ${company.ratingCount === 1 ? 'تقييم' : 'تقييمات'})`
         : (company.rating ? ` · تقييم ${UI.arNum(company.rating)}` : '')) +
       (company.jobs ? ` · ${UI.arNum(company.jobs)} عمل منجز` : '');
+    const idParts = [];
+    if (company.cr) idParts.push('الرقم الموحد ' + company.cr);
+    if (company.vat) idParts.push('الرقم الضريبي ' + company.vat);
+    if (company.shortAddress) idParts.push('العنوان المختصر ' + company.shortAddress);
+    const idLine = el('coIdentity');
+    if (idLine) { idLine.textContent = idParts.join(' · '); idLine.style.display = idParts.length ? '' : 'none'; }
 
     const badge = el('coBadge');
     badge.className = 'badge badge--' + toneCls(company.badge.tone);
