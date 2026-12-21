@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دخول — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  body{min-height:100vh}
+  .auth{display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+  .auth-panel{background:var(--ink);color:var(--cream);padding:56px 52px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .auth-panel .watermark{position:absolute;inset-inline-start:-90px;bottom:-90px;opacity:.07;width:420px}
+  .auth-panel h1{font-size:32px;line-height:1.45;margin-top:0}
+  .auth-panel p{color:rgba(244,237,224,.72);font-size:15px;margin-top:14px;max-width:380px}
+  .auth-points{display:flex;flex-direction:column;gap:14px;margin-top:34px}
+  .auth-point{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:rgba(244,237,224,.88)}
+  .auth-point .tick{background:rgba(181,139,78,.22);border-color:rgba(181,139,78,.5);color:var(--brass)}
+  .auth > *{min-width:0}
+  .auth-form-wrap{display:flex;align-items:center;justify-content:center;padding:48px 32px;background:var(--cream);min-width:0}
+  .auth-form select{max-width:100%}
+  .auth-form{width:100%;max-width:420px}
+  .auth-form h2{font-size:24px}
+  .auth-form .sub{color:var(--ink-70);font-size:14px;margin-top:6px}
+  .demo-note{margin-top:18px;padding:12px 14px;border:1px dashed var(--line-strong);border-radius:10px;font-size:12.5px;color:var(--ink-70);background:rgba(181,139,78,.07)}
+  .alt{margin-top:22px;font-size:13px;color:var(--ink-70);text-align:center}
+  .alt a{color:var(--ink);border-bottom:1px solid var(--brass)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:900px){.auth{grid-template-columns:1fr}.auth-panel{padding:36px 28px}}
+  @media (max-width:520px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="auth">
+  <section class="auth-panel">
+    <div>
+      <a href="index.html"><img src="assets/img/jowda-lockup-horizontal-reversed.svg" alt="جودة — JOWDA" style="width:150px;height:auto;border-radius:6px"></a>
+      <h1 style="margin-top:44px">كل شركة على المنصة<br>تراخيصها موثّقة.</h1>
+      <p>دخول العملاء وشركات التركيب والصيانة في مكان واحد.</p>
+      <div class="auth-points">
+        <div class="auth-point"><span class="tick">✓</span><span>حالة كل ترخيص ظاهرة قبل التعامل</span></div>
+        <div class="auth-point"><span class="tick">✓</span><span>مستندات الشركة ما تُحتسبش قبل اعتماد الإدارة</span></div>
+        <div class="auth-point"><span class="tick">✓</span><span>الطلبات توصل للشركات المؤهلة فقط</span></div>
+      </div>
+    </div>
+    <img class="watermark" src="assets/img/jowda-mark-reversed.svg" alt="">
+  </section>
+
+  <section class="auth-form-wrap">
+    <div class="auth-form">
+      <div class="seg" id="seg" style="margin-bottom:26px">
+        <button class="on" data-view="login" type="button">دخول</button>
+        <button data-view="customer" type="button">حساب عميل</button>
+        <button data-view="company" type="button">تسجيل شركة</button>
+      </div>
+      <h2 id="formTitle">أهلًا بيك تاني</h2>
+      <p class="sub" id="formSub">سجّل دخولك عشان تتابع طلباتك وعروض الشركات.</p>
+
+      <!-- login -->
+      <form id="loginForm" style="margin-top:26px" novalidate>
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input class="input" id="loginEmail" type="email" placeholder="name@example.com" autocomplete="username" dir="ltr">
+        </div>
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input class="input" id="loginPassword" type="password" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn btn--wide" type="submit" id="loginBtn">دخول</button>
+        <div class="form-err" id="loginErr"></div>
+      </form>
+
+      <!-- customer signup -->
+      <form id="customerForm" hidden style="margin-top:26px" novalidate>
+        <div class="field"><label for="cuName">الاسم</label><input class="input" id="cuName" type="text" placeholder="اسمك"></div>
+        <div class="field"><label for="cuEmail">البريد الإلكتروني</label><input class="input" id="cuEmail" type="email" dir="ltr" placeholder="name@example.com"></div>
+        <div class="field"><label for="cuPhone">الجوال</label><input class="input" id="cuPhone" type="tel" dir="ltr" placeholder="05XXXXXXXX"></div>
+        <div class="field"><label for="cuPassword">كلمة المرور</label><input class="input" id="cuPassword" type="password" placeholder="٨ أحرف على الأقل" autocomplete="new-password"></div>
+        <button class="btn btn--wide" type="submit" id="customerBtn">أنشئ حساب</button>
+        <div class="form-err" id="customerErr"></div>
+      </form>
+
+      <!-- company signup -->
+      <form id="companyForm" hidden style="margin-top:26px" novalidate>
+        <div class="field"><label for="coName">اسم الشركة</label><input class="input" id="coName" type="text" placeholder="مثال: تبريد الرياض"></div>
+        <div class="grid2">
+          <div class="field"><label for="coCat">القسم</label><select class="input" id="coCat"></select></div>
+          <div class="field"><label for="coType">نوع النشاط</label><select class="input" id="coType"></select></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="coDistrict">الحي</label><select class="input" id="coDistrict"></select></div>
+          <div class="field"><label for="coCr">السجل التجاري</label><input class="input" id="coCr" type="text" dir="ltr" placeholder="1010xxxxxx"></div>
+        </div>
+        <div class="field"><label for="coContact">اسم المسؤول</label><input class="input" id="coContact" type="text" placeholder="اسم المسؤول عن الحساب"></div>
+        <div class="field"><label for="coEmail">البريد الإلكتروني</label><input class="input" id="coEmail" type="email" dir="ltr" placeholder="name@example.com"></div>
+        <div class="field"><label for="coPhone">جوال التواصل</label><input class="input" id="coPhone" type="tel" dir="ltr" placeholder="05XXXXXXXX"></div>
+        <div class="field"><label for="coPassword">كلمة المرور</label><input class="input" id="coPassword" type="password" placeholder="٨ أحرف على الأقل" autocomplete="new-password"></div>
+        <div class="notice" id="coReqs" style="margin-bottom:14px">—</div>
+        <button class="btn btn--wide" type="submit" id="companyBtn">سجّل الشركة</button>
+        <div class="form-err" id="companyErr"></div>
+      </form>
+
+      <!-- signed up -->
+      <div id="done" hidden>
+        <div class="notice notice--ok" id="doneMsg" style="margin-top:22px"></div>
+        <a class="btn btn--wide" id="doneGo" style="margin-top:16px" href="map.html">يلا نكمّل</a>
+      </div>
+
+      <div class="demo-note">نسخة محلية للتجربة: الحسابات والبيانات محفوظة في قاعدة بيانات على الجهاز، ومفيش إيميلات بتخرج بره (رابط التأكيد بيظهر هنا في وضع التطوير).</div>
+    </div>
+  </section>
+</div>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+  const seg = document.getElementById('seg');
+  const views = { login: 'loginForm', customer: 'customerForm', company: 'companyForm' };
+  const titles = {
+    login: ['أهلًا بيك تاني', 'سجّل دخولك عشان تتابع طلباتك وعروض الشركات.'],
+    customer: ['حساب عميل جديد', 'تنشر طلبك مرة واحدة، والشركات المرخّصة في القسم بتاعك تبعته عرضها.'],
+    company: ['سجّل شركتك', 'اختار القسم اللي شركتك بتشتغل فيه، والمنصة هتطلب تراخيصه.'],
+  };
+  let categories = [];
+
+  function show(view) {
+    seg.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.view === view));
+    Object.entries(views).forEach(([k, id]) => { document.getElementById(id).hidden = k !== view; });
+    document.getElementById('done').hidden = true;
+    document.getElementById('formTitle').textContent = titles[view][0];
+    document.getElementById('formSub').textContent = titles[view][1];
+  }
+  seg.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    show(b.dataset.view);
+  });
+  if (location.hash === '#company') show('company');
+
+  const DISTRICTS = ['العليا', 'الملقا', 'حطين', 'الياسمين', 'النخيل', 'الصحافة'];
+  document.getElementById('coDistrict').innerHTML = DISTRICTS.map((d) => `<option>${d}</option>`).join('');
+
+  function fillTypes() {
+    const cat = categories.find((c) => c.id === document.getElementById('coCat').value);
+    const types = (cat && cat.types) || ['installation'];
+    document.getElementById('coType').innerHTML = types.map((t) =>
+      `<option value="${t}">${t === 'installation' ? 'تركيب' : 'صيانة'}</option>`).join('');
+    renderReqs();
+  }
+
+  function renderReqs() {
+    const cat = categories.find((c) => c.id === document.getElementById('coCat').value);
+    const type = document.getElementById('coType').value;
+    const reqs = (cat && cat.requirements && (cat.requirements[type] || cat.requirements.installation)) || [];
+    document.getElementById('coReqs').innerHTML = cat
+      ? `<b>المطلوب رفعه بعد التسجيل (قسم ${UI.esc(cat.ar)}):</b><br>` +
+        reqs.map((r) => '• ' + UI.esc(r.ar)).join('<br>') +
+        '<br><span class="tiny muted">المستندات بتتراجع من الإدارة قبل ما الشركة تبقى مؤهّلة لاستلام الطلبات.</span>'
+      : '—';
+  }
+
+  function setBusy(btn, busy) {
+    btn.disabled = busy;
+    btn.dataset.label = btn.dataset.label || btn.textContent;
+    btn.textContent = busy ? 'لحظة…' : btn.dataset.label;
+  }
+
+  function nextTarget(state) {
+    const next = new URLSearchParams(location.search).get('next');
+    if (next && !next.includes('://') && !next.startsWith('//')) return next;
+    if (!state.user) return 'map.html';
+    return state.user.role === 'company' ? 'company.html'
+      : state.user.role === 'admin' ? 'admin.html' : 'map.html';
+  }
+
+  function done(state, msg, devLink) {
+    Object.values(views).forEach((id) => { document.getElementById(id).hidden = true; });
+    document.getElementById('formTitle').textContent = 'تمام';
+    document.getElementById('formSub').textContent = 'حسابك جاهز.';
+    const box = document.getElementById('done');
+    box.hidden = false;
+    document.getElementById('doneMsg').innerHTML = msg + (devLink
+      ? `<br><br><b>وضع التطوير:</b> مفيش إيميل خارج، فده رابط التأكيد — <a href="${devLink}" style="color:var(--brass)">أكّد بريدك</a>.`
+      : '');
+    const go = document.getElementById('doneGo');
+    go.href = nextTarget(state);
+    go.textContent = state.user && state.user.role === 'company' ? 'افتح لوحة الشركة' : 'افتح الخريطة';
+  }
+
+  document.getElementById('loginForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('loginBtn');
+    const err = document.getElementById('loginErr');
+    err.textContent = '';
+    setBusy(btn, true);
+    try {
+      const state = await API.post('/api/auth/login', {
+        email: document.getElementById('loginEmail').value,
+        password: document.getElementById('loginPassword').value,
+      });
+      location.href = nextTarget(state);
+    } catch (ex) {
+      err.textContent = ex.message;
+      setBusy(btn, false);
+    }
+  });
+
+  document.getElementById('customerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('customerBtn');
+    const err = document.getElementById('customerErr');
+    err.textContent = '';
+    setBusy(btn, true);
+    try {
+      const state = await API.post('/api/auth/signup', {
+        role: 'customer',
+        name: document.getElementById('cuName').value,
+        email: document.getElementById('cuEmail').value,
+        phone: document.getElementById('cuPhone').value,
+        password: document.getElementById('cuPassword').value,
+      });
+      done(state, 'تم إنشاء حساب العميل. تقدر تدور على شركات وتنشر طلبك.', state.devVerifyLink);
+    } catch (ex) {
+      err.textContent = ex.message;
+      setBusy(btn, false);
+    }
+  });
+
+  document.getElementById('companyForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('companyBtn');
+    const err = document.getElementById('companyErr');
+    err.textContent = '';
+    setBusy(btn, true);
+    try {
+      const state = await API.post('/api/auth/signup', {
+        role: 'company',
+        name: document.getElementById('coContact').value || document.getElementById('coName').value,
+        email: document.getElementById('coEmail').value,
+        phone: document.getElementById('coPhone').value,
+        password: document.getElementById('coPassword').value,
+        company: {
+          name: document.getElementById('coName').value,
+          categoryId: document.getElementById('coCat').value,
+          activityType: document.getElementById('coType').value,
+          district: document.getElementById('coDistrict').value,
+          cr: document.getElementById('coCr').value,
+        },
+      });
+      done(state, 'تم تسجيل الشركة. الخطوة الجاية: ارفع تراخيصها من لوحة الشركة، والإدارة بتراجعها قبل ما توصلك طلبات.', state.devVerifyLink);
+    } catch (ex) {
+      err.textContent = ex.message;
+      setBusy(btn, false);
+    }
+  });
+
+  document.getElementById('coCat').addEventListener('change', fillTypes);
+  document.getElementById('coType').addEventListener('change', renderReqs);
+
+  (async () => {
+    try {
+      const data = await API.get('/api/categories');
+      categories = data.categories;
+      document.getElementById('coCat').innerHTML = categories.map((c) => `<option value="${c.id}">${UI.esc(c.ar)}</option>`).join('');
+      fillTypes();
+    } catch (e) { /* the form still works without the list; the server validates */ }
+  })();
+</script>
+</body>
+</html>
