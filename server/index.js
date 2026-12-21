@@ -924,8 +924,13 @@ function boot({ dbPath, port, host, dev, trial, hosted, ownerEmail, ownerPasswor
     const locked = lockDemoLogins(db);
     log.log(`demo logins locked: ${locked}`);
     const owner = ensureOwnerShell(db, ownerEmail || 'hosnyzeiadadl@gmail.com');
-    const token = auth.issueEmailToken(db, owner.id, 'owner-setup');
-    log.log(`OWNER SETUP LINK: /owner-setup.html?token=${token}`);
+    /* only until the owner has set a password once — after that a restart must not
+       hand out a fresh reset link on every boot */
+    const alreadySet = db.prepare("SELECT COUNT(*) AS n FROM email_tokens WHERE purpose = 'owner-setup' AND used_at IS NOT NULL").get().n;
+    if (!alreadySet) {
+      const token = auth.issueEmailToken(db, owner.id, 'owner-setup');
+      log.log(`OWNER SETUP LINK: /owner-setup.html?token=${token}`);
+    }
   }
   if (lockDemo) {
     const locked = lockDemoLogins(db);
