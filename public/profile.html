@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ملف الشركة — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .appbar{border-bottom:1px solid var(--line);background:var(--paper)}
+  .appbar-in{display:flex;align-items:center;gap:26px;height:76px}
+  .appbar .mark img{height:48px;width:auto}
+  .appbar .nav{margin-inline-start:auto}
+  .page{padding-top:28px;padding-bottom:40px}
+  .co-head{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+           background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px}
+  .co-head-l{display:flex;gap:16px;align-items:center}
+  .co-logo{width:56px;height:56px;border-radius:14px;background:var(--ink);color:var(--cream);display:flex;align-items:center;
+           justify-content:center;font-family:var(--font-head);font-size:22px}
+  .co-logo--off{background:rgba(16,26,43,.14);color:var(--ink-70)}
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start;margin-top:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md)}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line);gap:12px;flex-wrap:wrap}
+  .panel-b{padding:20px 22px}
+  .req-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .req-row:last-child{border-bottom:0}
+  .req-name{font-size:13.5px;font-weight:600}
+  .req-sub{font-size:11.5px;color:var(--ink-55);margin-top:3px}
+  .lic{width:100%;border-collapse:collapse;font-size:13px}
+  .lic th{text-align:right;font-size:11.5px;color:var(--ink-55);font-weight:500;padding:8px 6px;border-bottom:1px solid var(--line)}
+  .lic td{padding:12px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  .lic tr:last-child td{border-bottom:0}
+  .stat-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .stat-box{flex:1;min-width:88px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .stat-box .n{font-family:var(--font-head);font-size:22px;line-height:1}
+  .stat-box .l{font-size:11px;color:var(--ink-70);margin-top:5px}
+  .note-strip{margin-top:14px;padding:12px 14px;border-radius:10px;background:rgba(16,26,43,.045);border:1px solid var(--line);font-size:12.5px;line-height:1.7;color:var(--ink-70)}
+  .notice{padding:12px 14px;border-radius:10px;background:rgba(181,139,78,.1);border:1px solid rgba(181,139,78,.35);font-size:12.5px;line-height:1.7;color:#6B4E1C}
+  .how li{font-size:12.5px;line-height:1.75;color:var(--ink-70);margin-bottom:9px}
+  .grid2 > *{min-width:0}
+  .lic-wrap{overflow-x:auto;max-width:100%}
+  @media (max-width:1000px){.grid2{grid-template-columns:1fr}}
+  @media (max-width:760px){.nav .role{display:none}}
+  @media (max-width:560px){.stat-row{display:grid;grid-template-columns:1fr 1fr}.lic{min-width:520px}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="mark" href="index.html"><img src="assets/img/jowda-mark.svg" alt="جودة"></a>
+    <nav class="nav">
+      <a href="map.html">الخريطة</a>
+      <a href="requests.html" data-need-role="customer">طلباتي</a>
+      <a href="company.html" data-need-role="company">لوحة الشركة</a>
+      <a href="admin.html" data-need-role="admin">اعتماد المستندات</a>
+      <span class="sep"></span>
+      <a href="index.html">الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page" id="root">
+  <div class="co-head">
+    <div class="co-head-l">
+      <div class="co-logo" id="ava">—</div>
+      <div>
+        <div class="row gap12" style="align-items:center;flex-wrap:wrap">
+          <h1 style="font-size:24px" id="coName">—</h1>
+          <span id="coBadge" class="badge badge--ok"><span class="dot"></span>—</span>
+        </div>
+        <div class="small muted" style="margin-top:4px" id="coMeta">—</div>
+      </div>
+    </div>
+    <div class="row gap12">
+      <a class="btn btn--ghost btn--sm" href="map.html">رجوع للخريطة</a>
+      <a class="btn btn--brass btn--sm" id="cta" href="#">اطلب عرض سعر</a>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="stack gap16">
+      <section class="panel">
+        <div class="panel-h">
+          <div>
+            <b style="font-family:var(--font-head)">التراخيص المطلوبة للنشاط</b>
+            <div class="tiny muted" style="margin-top:2px">حسب نوع الشغل اللي هتطلبه من الشركة</div>
+          </div>
+          <div class="seg" id="typeTabs" style="font-size:12px"></div>
+        </div>
+        <div class="panel-b" style="padding-top:6px;padding-bottom:8px" id="reqRows"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h">
+          <b style="font-family:var(--font-head)">كل تراخيص الشركة</b>
+          <span class="chip" id="licCount">—</span>
+        </div>
+        <div class="panel-b" style="padding-top:6px">
+          <div class="lic-wrap">
+          <table class="lic">
+            <thead><tr><th>الترخيص</th><th>الرقم</th><th>الجهة</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr></thead>
+            <tbody id="licRows"></tbody>
+          </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack gap16">
+      <section class="panel">
+        <div class="panel-h" style="padding:16px 22px">
+          <b style="font-family:var(--font-head);font-size:14.5px">حالة الشركة</b>
+          <span class="tiny muted">محدّثة الآن</span>
+        </div>
+        <div class="panel-b" style="padding:16px 22px" id="summary"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-h" style="padding:16px 22px">
+          <b style="font-family:var(--font-head);font-size:14.5px">إزاي الحالة دي بتتحدد</b>
+        </div>
+        <div class="panel-b" style="padding:16px 22px">
+          <ul class="how" style="list-style:none">
+            <li>كل مستند ترخيص بيراجعه فريق جودة ويتعتمد قبل ما يتحسب للشركة.</li>
+            <li>الحالة بتتحدّث لوحدها لما الترخيص يقرّب من الانتهاء، وبتظهر هنا على طول.</li>
+            <li>الشركة اللي تراخيصها ناقصة أو منتهية ما توصلهاش طلبات من العملاء.</li>
+          </ul>
+          <div class="note-strip" style="margin-top:4px">الحالة اللي شايفها دي هي المعتمدة عند جودة، مش كلام الشركة عن نفسها.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top:40px">
+  <div class="wrap footer-in">
+    <div class="row gap12">
+      <img src="assets/img/jowda-mark-small.svg" alt="" style="height:32px;width:auto">
+      <span class="tiny muted">جودة — نسخة تجريبية غير منشورة</span>
+    </div>
+    <span class="tiny muted">الأسماء والتراخيص هنا بيانات تجريبية للعرض</span>
+  </div>
+</footer>
+
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/pages/profile.js"></script>
+</body>
+</html>
