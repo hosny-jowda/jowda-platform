@@ -1,0 +1,24 @@
+
+/* customer ratings */
+.rate-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.rate-avg { font-size:34px; font-weight:700; color:var(--ink); line-height:1; }
+.rate-stars { color:var(--brass,#a9803f); letter-spacing:2px; font-size:15px; }
+.rate-off { color:#d8cfc0; }
+.rate-row { padding:12px 0; border-top:1px solid var(--line,#e8e0d2); }
+.rate-row__top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px; }
+.rate-form { margin-top:16px; padding-top:16px; border-top:1px solid var(--line,#e8e0d2); display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+.rate-pick { display:flex; gap:6px; }
+.rate-pick button { border:1px solid var(--line,#e8e0d2); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }
+.rate-pick button.on { background:var(--brass,#a9803f); border-color:var(--brass,#a9803f); color:#fff; }
+
+/* customer ratings */
+.rate-head { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.rate-avg { font-size:34px; font-weight:700; color:var(--ink); line-height:1; }
+.rate-stars { color:var(--brass,#a9803f); letter-spacing:2px; font-size:15px; }
+.rate-off { color:#d8cfc0; }
+.rate-row { padding:12px 0; border-top:1px solid var(--line,#e8e0d2); }
+.rate-row__top { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:4px; }
+.rate-form { margin-top:16px; padding-top:16px; border-top:1px solid var(--line,#e8e0d2); display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+.rate-pick { display:flex; gap:6px; }
+.rate-pick button { border:1px solid var(--line,#e8e0d2); background:#fff; border-radius:8px; padding:6px 10px; cursor:pointer; font:inherit; }
+.rate-pick button.on { background:var(--brass,#a9803f); border-color:var(--brass,#a9803f); color:#fff; }
