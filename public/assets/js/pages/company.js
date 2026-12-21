@@ -101,7 +101,8 @@
     el('inboxCount').textContent = state.inbox.length + ' طلب';
     if (!state.eligible) {
       el('inbox').innerHTML = `<div class="empty">طلبات العملاء بتوصلك بعد ما كل تراخيص نشاطك تتعتمد.
-        <div class="tiny muted" style="margin-top:8px">حالتك دلوقتي: ${UI.esc(state.company.badge.ar)}</div></div>`;
+        <div class="tiny muted" style="margin-top:8px">حالتك دلوقتي: ${UI.esc(state.company.badge.ar)}</div>
+        ${UI.nearestLine(state.company.badge)}</div>`;
       return;
     }
     if (!state.inbox.length) {
