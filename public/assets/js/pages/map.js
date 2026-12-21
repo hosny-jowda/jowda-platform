@@ -85,7 +85,7 @@
         const code = r.status.code;
         const cls = code === 'valid' ? 'chip chip--ok' : (code === 'expiring' || code === 'pending') ? 'chip chip--warn' : 'chip chip--miss';
         const dot = code === 'valid' ? 'var(--ok)' : (code === 'expiring' || code === 'pending') ? 'var(--warn)' : 'var(--bad)';
-        let label = r.ar.replace('رخصة ', '').replace('السجل التجاري', 'سجل تجاري').replace(' — تركيب', '').replace(' — صيانة', '');
+        let label = r.ar.replace('رخصة ', '').replace('الرقم الموحد', 'رقم موحد').replace(' — تركيب', '').replace(' — صيانة', '');
         if (r.status.code === 'expiring' && r.status.days != null) label += ' · ' + UI.remaining(r.status.days);
         if (r.status.code === 'expired' && r.status.days != null) label += ' · منتهية';
         return `<span class="${cls}" title="${UI.esc(r.ar)} — ${UI.esc(UI.statusText(r.status))}"><span style="width:6px;height:6px;border-radius:50%;background:${dot};display:inline-block"></span>${UI.esc(label)}</span>`;
