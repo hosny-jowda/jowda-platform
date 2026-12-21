@@ -136,6 +136,7 @@
     show(b.dataset.view);
   });
   if (location.hash === '#company') show('company');
+  else if (location.hash === '#customer') show('customer');
 
   const DISTRICTS = ['العليا', 'الملقا', 'حطين', 'الياسمين', 'النخيل', 'الصحافة'];
   document.getElementById('coDistrict').innerHTML = DISTRICTS.map((d) => `<option>${d}</option>`).join('');
