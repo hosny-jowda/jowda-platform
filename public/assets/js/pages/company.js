@@ -20,7 +20,8 @@
     el('coLogo').textContent = UI.initials(c.name);
     el('coLogo').className = 'co-logo' + (c.badge.code === 'ok' ? '' : ' co-logo--off');
     el('coName').textContent = c.name;
-    el('coMeta').textContent = `قسم ${c.categoryName} · سجل تجاري ${c.cr || '—'} · ${c.district}، الرياض · ${UI.typesLabel(c.types)}`;
+    el('coMeta').textContent = `قسم ${c.categoryName} · الرقم الموحد ${c.cr || '—'} · ${c.district}، الرياض · ${UI.typesLabel(c.types)}` +
+      (c.vat ? ` · الرقم الضريبي ${c.vat}` : '') + (c.shortAddress ? ` · العنوان المختصر ${c.shortAddress}` : '');
     const badge = el('coBadge');
     badge.className = 'badge badge--' + (c.badge.tone === 'ok' ? 'ok' : c.badge.tone === 'warn' ? 'warn' : 'bad');
     badge.innerHTML = '<span class="dot"></span>' + UI.esc(c.badge.ar);
