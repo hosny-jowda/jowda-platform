@@ -44,6 +44,15 @@ window.UI = (function () {
     return String(n).replace(/[0-9]/g, (c) => '٠١٢٣٤٥٦٧٨٩'[Number(c)]);
   }
 
+  /* a rating average with the Arabic decimal separator, so RTL bidi keeps the digits in order */
+  function ratingNum(avg) {
+    const n = Number(avg);
+    if (!Number.isFinite(n)) return '';
+    if (Number.isInteger(n)) return arNum(n);
+    /* LRI/PDI: keep the digits in reading order inside right-to-left text */
+    return '\u2066' + arNum(n.toFixed(1)).replace('.', '\u066B') + '\u2069';
+  }
+
   /* remaining time reads better than the bare state: «تنتهي خلال ٤٥ يوم» */
   function remaining(days) {
     if (days == null || Number.isNaN(days)) return '';
@@ -82,5 +91,5 @@ window.UI = (function () {
     el._t = setTimeout(() => el.classList.remove('on'), 3200);
   }
 
-  return { esc, fmtDate, money, initials, typesLabel, toneOf, badge, statusText, remaining, arNum, toast, ACTIVITY };
+  return { esc, fmtDate, money, initials, typesLabel, toneOf, badge, statusText, remaining, arNum, ratingNum, toast, ACTIVITY };
 })();
