@@ -107,7 +107,7 @@
         <a class="btn btn--wide" id="doneGo" style="margin-top:16px" href="map.html">يلا نكمّل</a>
       </div>
 
-      <div class="demo-note">نسخة محلية للتجربة: الحسابات والبيانات محفوظة في قاعدة بيانات على الجهاز، ومفيش إيميلات بتخرج بره (رابط التأكيد بيظهر هنا في وضع التطوير).</div>
+      <div class="demo-note">نسخة تجربة: الحسابات والبيانات في قاعدة بيانات تجريبية، ومفيش إيميلات بتخرج بره — رابط تأكيد حسابك بيظهر لك هنا بعد التسجيل.</div>
     </div>
   </section>
 </div>
@@ -181,7 +181,7 @@
     const box = document.getElementById('done');
     box.hidden = false;
     document.getElementById('doneMsg').innerHTML = msg + (devLink
-      ? `<br><br><b>وضع التطوير:</b> مفيش إيميل خارج، فده رابط التأكيد — <a href="${devLink}" style="color:var(--brass)">أكّد بريدك</a>.`
+      ? `<br><br><b>نسخة تجربة:</b> مفيش إيميل خارج، فده رابط تأكيد حسابك — <a href="${devLink}" style="color:var(--brass)">أكّد بريدك</a>.`
       : '');
     const go = document.getElementById('doneGo');
     go.href = nextTarget(state);
