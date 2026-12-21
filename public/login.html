@@ -28,6 +28,10 @@
   .alt a{color:var(--ink);border-bottom:1px solid var(--brass)}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   @media (max-width:900px){.auth{grid-template-columns:1fr}.auth-panel{padding:36px 28px}}
+  /* one upload slot per required licence */
+  .lic-slot{border:1px solid #e8e0d2;border-radius:10px;padding:12px 14px;margin-bottom:10px;background:#fff}
+  .lic-slot__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .lic-slot .row{align-items:center}
   @media (max-width:520px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -155,6 +159,40 @@
     renderReqs();
   }
 
+  /* a licence photo is shrunk before upload so a signup stays a small request */
+  function makeThumb(blob) {
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(blob);
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, 900 / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL('image/jpeg', 0.72));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+
+  function collectDocuments() {
+    const out = [];
+    document.querySelectorAll('#coReqs .lic-slot').forEach((slot) => {
+      const thumb = slot.dataset.thumb || '';
+      if (!thumb) return;
+      out.push({
+        kind: slot.dataset.kind,
+        no: (slot.querySelector('[data-field=no]') || {}).value || '',
+        expires: (slot.querySelector('[data-field=expires]') || {}).value || '',
+        docThumb: thumb,
+      });
+    });
+    return out;
+  }
+
   function renderReqs() {
     const cat = categories.find((c) => c.id === document.getElementById('coCat').value);
     const type = document.getElementById('coType').value;
@@ -164,10 +202,30 @@
       reqs = all.filter((r, i) => all.findIndex((x) => x.key === r.key) === i);
     }
     document.getElementById('coReqs').innerHTML = cat
-      ? `<b>المطلوب رفعه بعد التسجيل (قسم ${UI.esc(cat.ar)}):</b><br>` +
-        reqs.map((r) => '• ' + UI.esc(r.ar)).join('<br>') +
-        '<br><span class="tiny muted">المستندات بتتراجع من الإدارة قبل ما الشركة تبقى مؤهّلة لاستلام الطلبات.</span>'
+      ? `<b>مستندات التراخيص المطلوبة (قسم ${UI.esc(cat.ar)}):</b>
+         <div class="tiny muted" style="margin:6px 0 10px">ارفع صورة لكل ترخيص في مكانه — كل مستند بيروح للإدارة لوحده للاعتماد. اللي مش جاهز دلوقتي تقدر ترفعه بعدين من لوحة الشركة.</div>` +
+        reqs.map((r) => `<div class="lic-slot" data-kind="${UI.esc(r.key)}">
+            <div class="lic-slot__top"><b>${UI.esc(r.ar)}</b><span class="tiny muted slot-state">مافيش مستند</span></div>
+            <div class="row gap8" style="margin-top:6px;flex-wrap:wrap">
+              <input class="input" style="max-width:220px" data-field="no" placeholder="رقم الترخيص (اختياري)">
+              <input class="input" style="max-width:200px" type="date" data-field="expires" title="تاريخ الانتهاء (اختياري)">
+              <input type="file" accept="image/*" data-field="file" style="font-size:12px">
+            </div>
+          </div>`).join('')
       : '—';
+    document.getElementById('coReqs').querySelectorAll('.lic-slot input[type=file]').forEach((inp) => {
+      inp.addEventListener('change', async () => {
+        const slot = inp.closest('.lic-slot');
+        const file = inp.files && inp.files[0];
+        const state = slot.querySelector('.slot-state');
+        if (!file) { slot.dataset.thumb = ''; state.textContent = 'مافيش مستند'; return; }
+        state.textContent = 'بيتحمّل…';
+        try {
+          slot.dataset.thumb = await makeThumb(file);
+          state.textContent = slot.dataset.thumb ? 'جاهز ✓' : 'الملف مش واضح';
+        } catch (e) { state.textContent = 'الملف مش واضح'; slot.dataset.thumb = ''; }
+      });
+    });
   }
 
   function setBusy(btn, busy) {
@@ -258,6 +316,7 @@
           cr: document.getElementById('coCr').value,
           vat: document.getElementById('coVat').value,
           shortAddress: document.getElementById('coShort').value,
+          documents: collectDocuments(),
         },
       });
       done(state, 'تم تسجيل الشركة. الخطوة الجاية: ارفع تراخيصها من لوحة الشركة، والإدارة بتراجعها قبل ما توصلك طلبات.', state.devVerifyLink);
