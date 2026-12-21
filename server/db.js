@@ -108,26 +108,44 @@ function compliance(company, category, activity, licences, now) {
   };
 }
 
+/* the soonest expiry among the licences this company's activity actually needs,
+   so every surface can print the remaining time next to the badge */
+function nearestExpiry(category, types, licences, now) {
+  const wanted = new Set();
+  const list = Array.isArray(types) ? types : parseJson(types, []);
+  const acts = list.includes('installation') || !list.includes('maintenance') ? ['installation'] : ['maintenance'];
+  (list.length ? list : acts).forEach((a) => ((category && category.requirements && category.requirements[a]) || []).forEach((r) => wanted.add(r.key)));
+  let best = null;
+  for (const lic of licences) {
+    if (!wanted.has(lic.kind)) continue;
+    const st = licenceStatus(lic, now);
+    if (st.days == null) continue;
+    if (!best || st.days < best.days) best = { label: lic.label || lic.kind, expires: lic.expires, days: st.days, code: st.code };
+  }
+  return best;
+}
+
 function overallBadge(company, category, licences, now) {
   const types = company.types || [];
+  const nearest = nearestExpiry(category, types, licences, now);
   const inst = compliance(company, category, 'installation', licences, now);
   const maint = compliance(company, category, 'maintenance', licences, now);
   const used = types.includes('installation') || !types.includes('maintenance') ? inst : maint;
   const other = used === inst ? maint : inst;
   const best = used.eligible ? used : other.eligible ? other : null;
   if (best) {
-    return { code: 'ok', ar: 'مرخّصة', tone: 'ok', detail: 'كل التراخيص المطلوبة سارية',
+    return { code: 'ok', ar: 'مرخّصة', tone: 'ok', detail: 'كل التراخيص المطلوبة سارية', nearest,
              installation: inst.eligible, maintenance: maint.eligible };
   }
   if (used.expired || other.expired) {
-    return { code: 'expired', ar: 'ترخيص منتهي', tone: 'bad', detail: 'يوجد ترخيص منتهي — لا تُعرض عليها الطلبات',
+    return { code: 'expired', ar: 'ترخيص منتهي', tone: 'bad', detail: 'يوجد ترخيص منتهي — لا تُعرض عليها الطلبات', nearest,
              installation: inst.eligible, maintenance: maint.eligible };
   }
   if (used.pending || other.pending) {
-    return { code: 'pending', ar: 'بانتظار الاعتماد', tone: 'warn', detail: 'فيه مستندات مستنية اعتماد الإدارة — مفيش طلبات لحد ما تُعتمد',
+    return { code: 'pending', ar: 'بانتظار الاعتماد', tone: 'warn', detail: 'فيه مستندات مستنية اعتماد الإدارة — مفيش طلبات لحد ما تُعتمد', nearest,
              installation: inst.eligible, maintenance: maint.eligible };
   }
-  return { code: 'incomplete', ar: 'تراخيص ناقصة', tone: 'bad', detail: 'لا تستوفي شروط النشاط',
+  return { code: 'incomplete', ar: 'تراخيص ناقصة', tone: 'bad', detail: 'لا تستوفي شروط النشاط', nearest,
            installation: inst.eligible, maintenance: maint.eligible };
 }
 
