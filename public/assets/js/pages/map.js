@@ -86,8 +86,8 @@
         const cls = code === 'valid' ? 'chip chip--ok' : (code === 'expiring' || code === 'pending') ? 'chip chip--warn' : 'chip chip--miss';
         const dot = code === 'valid' ? 'var(--ok)' : (code === 'expiring' || code === 'pending') ? 'var(--warn)' : 'var(--bad)';
         let label = r.ar.replace('رخصة ', '').replace('الرقم الموحد', 'رقم موحد').replace(' — تركيب', '').replace(' — صيانة', '');
-        if (r.status.code === 'expiring' && r.status.days != null) label += ' · ' + UI.remaining(r.status.days);
-        if (r.status.code === 'expired' && r.status.days != null) label += ' · منتهية';
+        if (r.status.days != null && r.status.days >= 0) label += ' · ' + UI.remaining(r.status.days);
+        else if (r.status.days != null) label += ' · منتهية';
         return `<span class="${cls}" title="${UI.esc(r.ar)} — ${UI.esc(UI.statusText(r.status))}"><span style="width:6px;height:6px;border-radius:50%;background:${dot};display:inline-block"></span>${UI.esc(label)}</span>`;
       }).join('');
 
@@ -103,6 +103,7 @@
           ${UI.badge(c.badge)}
         </div>
         <div class="lic-chips">${chips}</div>
+        ${UI.nearestLine(c.badge)}
         <div class="co-foot">
           <span class="tiny muted">${c.licenceCount} تراخيص على الملف${c.jobs ? ' · ' + c.jobs + ' عمل منجز' : ''}</span>
           <span class="row gap8" style="align-items:center;flex:0 0 auto">
