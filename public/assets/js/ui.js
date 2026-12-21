@@ -39,9 +39,32 @@ window.UI = (function () {
     return 'unknown';
   };
 
+  /* Arabic-Indic digits, matching the rest of the interface */
+  function arNum(n) {
+    return String(n).replace(/[0-9]/g, (c) => '٠١٢٣٤٥٦٧٨٩'[Number(c)]);
+  }
+
+  /* remaining time reads better than the bare state: «تنتهي خلال ٤٥ يوم» */
+  function remaining(days) {
+    if (days == null || Number.isNaN(days)) return '';
+    const d = Math.abs(Math.round(days));
+    if (d === 1) return 'يوم واحد';
+    if (d === 2) return 'يومين';
+    if (d <= 10) return arNum(d) + ' أيام';
+    return arNum(d) + ' يوم';
+  }
+
+  function statusText(status) {
+    if (!status) return '';
+    if (status.code === 'expiring' && status.days != null) return 'تنتهي خلال ' + remaining(status.days);
+    if (status.code === 'expired' && status.days != null) return 'منتهية من ' + remaining(status.days);
+    if (status.code === 'valid' && status.days != null && status.days <= 90) return 'سارية — باقي ' + remaining(status.days);
+    return status.ar;
+  }
+
   function badge(status, extra = '') {
     const tone = toneOf(status);
-    return `<span class="badge badge--${tone}${extra}"><span class="dot"></span>${esc(status && status.ar)}</span>`;
+    return `<span class="badge badge--${tone}${extra}" title="${esc(status && status.ar)}"><span class="dot"></span>${esc(statusText(status))}</span>`;
   }
 
   function toast(msg, tone = 'ok') {
@@ -59,5 +82,5 @@ window.UI = (function () {
     el._t = setTimeout(() => el.classList.remove('on'), 3200);
   }
 
-  return { esc, fmtDate, money, initials, typesLabel, toneOf, badge, toast, ACTIVITY };
+  return { esc, fmtDate, money, initials, typesLabel, toneOf, badge, statusText, remaining, arNum, toast, ACTIVITY };
 })();
