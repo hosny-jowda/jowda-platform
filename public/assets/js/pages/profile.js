@@ -42,7 +42,9 @@
       (company.ratingCount
         ? ` · تقييم ${UI.ratingNum(company.ratingAvg)} (${UI.arNum(company.ratingCount)} ${company.ratingCount === 1 ? 'تقييم' : 'تقييمات'})`
         : (company.rating ? ` · تقييم ${UI.arNum(company.rating)}` : '')) +
-      (company.jobs ? ` · ${UI.arNum(company.jobs)} عمل منجز` : '');
+      (company.jobs ? ` · ${UI.arNum(company.jobs)} عمل منجز` : '') +
+      (company.badge && company.badge.nearest && company.badge.nearest.days != null
+        ? ` · أقرب ترخيص ينتهي بعد ${UI.remaining(company.badge.nearest.days)}` : '');
     const idParts = [];
     if (company.cr) idParts.push('الرقم الموحد ' + company.cr);
     if (company.vat) idParts.push('الرقم الضريبي ' + company.vat);
@@ -103,6 +105,7 @@
     company.licences.forEach((l) => { if (counts[l.status.code] !== undefined) counts[l.status.code]++; });
     el('summary').innerHTML = `
       <div class="badge badge--${toneCls(company.badge.tone)}" style="font-size:13px"><span class="dot"></span>${UI.esc(company.badge.ar)}</div>
+      ${UI.nearestLine(company.badge, 'small')}
       <p class="small muted" style="margin-top:10px;line-height:1.7">${UI.esc(company.badge.detail)}</p>
       <div class="stat-row">
         <div class="stat-box"><div class="n" style="color:var(--ok)">${counts.valid}</div><div class="l">سارية</div></div>
