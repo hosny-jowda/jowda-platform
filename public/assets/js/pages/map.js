@@ -98,7 +98,7 @@
           <div class="co-ava ${tone === 'ok' ? '' : 'co-ava--off'}">${UI.esc(UI.initials(c.name))}</div>
           <div style="flex:1">
             <div class="co-name">${UI.esc(c.name)}</div>
-            <div class="co-meta">${UI.esc(c.categoryName)} · ${UI.esc(c.district)} · ${UI.esc(UI.typesLabel(c.types))}${c.rating ? ' · تقييم ' + c.rating : ''}</div>
+            <div class="co-meta">${UI.esc(c.categoryName)} · ${UI.esc(c.district)} · ${UI.esc(UI.typesLabel(c.types))}${c.ratingCount ? ' · تقييم ' + UI.ratingNum(c.ratingAvg) + ' (' + UI.arNum(c.ratingCount) + ')' : (c.rating ? ' · تقييم ' + UI.arNum(c.rating) : '')}</div>
           </div>
           ${UI.badge(c.badge)}
         </div>
