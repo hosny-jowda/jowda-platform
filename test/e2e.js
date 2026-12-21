@@ -217,7 +217,7 @@ function client(base) {
     const alu = client(base);
     const aluSignup = await alu.post('/api/auth/signup', {
       role: 'company', name: 'مسؤول الألمنيوم', email: 'alu@example.com', phone: '0559999999', password: 'strongpass1',
-      company: { name: 'ألمنيوم الرياض', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '1010111222' },
+      company: { name: 'ألمنيوم الرياض', categoryId: newCat.id, activityType: 'installation', district: 'العليا', cr: '7010111222' },
     });
     check('a company can register in the new section', aluSignup.status === 200 && aluSignup.data.company.category === newCat.id, aluSignup.data && aluSignup.data.error);
     const comps2 = await anon.get('/api/companies');
@@ -308,7 +308,7 @@ function client(base) {
     const both = client(base);
     const bothSignup = await both.post('/api/auth/signup', {
       role: 'company', name: 'مدير الشركة', email: 'both@example.com', password: 'strongpass1',
-      company: { name: 'شركة التركيب والصيانة', categoryId: 'elevators', activityType: 'both', district: 'العليا', cr: '1010999888' },
+      company: { name: 'شركة التركيب والصيانة', categoryId: 'elevators', activityType: 'both', district: 'العليا', cr: '7010999888' },
     });
     check('signup with «both» creates both activity types',
       bothSignup.status === 200 && bothSignup.data.company.types.sort().join(',') === 'installation,maintenance',
