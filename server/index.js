@@ -86,6 +86,14 @@ function parseCookies(header) {
   return out;
 }
 
+/* الرقم الموحد للمنشأة: عشرة أرقام تبدأ بـ ٧ (قرار مجلس الوزراء ٢٢٥، تعميم ساما 42007290) */
+function unifiedNumber(value) {
+  const raw = String(value == null ? '' : value).replace(/[\s-]/g, '').replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  if (!raw) return null;
+  if (!/^7\d{9}$/.test(raw)) throw bad('الرقم الموحد لازم يكون ١٠ أرقام ويبدأ بـ ٧');
+  return raw;
+}
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -325,7 +333,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
         categoryId: category.id,
         activityType: activity,
         activityTypes,
-        cr: str(c.cr, { field: 'السجل التجاري', max: 40, required: false }),
+        cr: unifiedNumber(c.cr),
         district: str(c.district, { field: 'الحي', max: 80, required: false }) || 'العليا',
       };
     }
@@ -582,7 +590,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
     const fields = [];
     const values = [];
     if (body.name !== undefined) { fields.push('name = ?'); values.push(str(body.name, { field: 'اسم الشركة', max: 160 })); }
-    if (body.cr !== undefined) { fields.push('cr = ?'); values.push(str(body.cr, { field: 'السجل التجاري', max: 40, required: false })); }
+    if (body.cr !== undefined) { fields.push('cr = ?'); values.push(unifiedNumber(body.cr)); }
     if (body.district !== undefined) {
       const district = str(body.district, { field: 'الحي', max: 80, required: false }) || company.district;
       const pt = districtPoint(district);
@@ -778,7 +786,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
     const blurb = str(body.blurb, { field: 'الوصف', max: 160, required: false }) || '';
     const types = (Array.isArray(body.types) ? body.types : []).filter((t) => ['installation', 'maintenance'].includes(t));
     if (!types.length) throw bad('اختار نوع نشاط واحد على الأقل');
-    const licenceNames = { cr: 'السجل التجاري', baladi: 'رخصة البلدية', industrial: 'رخصة الأمن الصناعي', safety: 'رخصة السلامة' };
+    const licenceNames = { cr: 'الرقم الموحد', baladi: 'رخصة البلدية', industrial: 'رخصة الأمن الصناعي', safety: 'رخصة السلامة' };
     const keys = (Array.isArray(body.requirementKeys) ? body.requirementKeys : []).filter((k) => licenceNames[k]);
     if (!keys.length) throw bad('اختار ترخيص واحد على الأقل');
     const extra = str(body.extraLicence, { field: 'ترخيص إضافي', max: 80, required: false });
