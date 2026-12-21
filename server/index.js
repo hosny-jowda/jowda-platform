@@ -771,6 +771,23 @@ function createApp({ db, dev = false, trial = false, log = console }) {
     return { category: dbm.getCategory(db, category.id) };
   });
 
+  /* the owner sets his own password once, through a one-time link from the server
+     log. Nothing here is a shared secret and nothing is sent by email. */
+  route('POST', /^\/api\/owner\/setup$/, async (ctx) => {
+    rateLimit(ctx.req, 'owner_setup', 10, 3600_000);
+    const token = str(ctx.body.token, { field: 'الرمز', max: 200 });
+    const password = String(ctx.body.password || '');
+    if (password.length < 10) throw bad('كلمة المرور لازم ١٠ أحرف على الأقل');
+    const user = auth.consumeEmailToken(db, token, 'owner-setup');
+    if (!user) throw bad('الرابط غير صحيح أو مستخدم قبل كده');
+    db.prepare("UPDATE users SET pass_hash = ?, role = 'admin', email_verified = 1 WHERE id = ?")
+      .run(auth.hashPassword(password), user.id);
+    dbm.audit(db, { actorId: user.id, action: 'owner_password_set', entity: 'user', entityId: user.id });
+    const session = auth.createSession(db, user.id);
+    setSessionCookie(ctx.res, session);
+    return { ok: true, user: auth.publicUser(db.prepare('SELECT * FROM users WHERE id = ?').get(user.id)) };
+  });
+
   route('GET', /^\/api\/admin\/audit$/, async (ctx) => {
     requireUser(ctx, ['admin']);
     const limit = Math.min(200, Number(ctx.query.get('limit')) || 50);
@@ -866,6 +883,21 @@ function ensureOwner(db, email, password) {
   return { created: true, id };
 }
 
+/* An owner account with an unusable password until the one-time setup link is used. */
+function ensureOwnerShell(db, email) {
+  const mail = String(email).trim().toLowerCase();
+  const existing = db.prepare('SELECT * FROM users WHERE email = ?').get(mail);
+  if (existing) {
+    db.prepare("UPDATE users SET role = 'admin', email_verified = 1 WHERE id = ?").run(existing.id);
+    return existing;
+  }
+  const id = dbm.uid('usr');
+  const unusable = auth.hashPassword(require('node:crypto').randomBytes(32).toString('hex'));
+  db.prepare('INSERT INTO users (id, email, pass_hash, role, name, phone, email_verified, created_at) VALUES (?,?,?,?,?,?,?,?)')
+    .run(id, mail, unusable, 'admin', 'مالك المنصة', null, 1, dbm.nowIso());
+  return { id, email: mail };
+}
+
 /* The seeded demo accounts keep their data (companies, licences, requests) but
    nobody can sign in with the published demo password any more. */
 function lockDemoLogins(db) {
@@ -879,12 +911,21 @@ function lockDemoLogins(db) {
 
 /* ---------- boot ---------- */
 
-function boot({ dbPath, port, host, dev, trial, ownerEmail, ownerPassword, lockDemo, log = console }) {
+function boot({ dbPath, port, host, dev, trial, hosted, ownerEmail, ownerPassword, lockDemo, log = console }) {
   const db = dbm.open(dbPath);
   const seeded = seed(db);
   if (ownerEmail && ownerPassword) {
     const result = ensureOwner(db, ownerEmail, ownerPassword);
     log.log(`owner account ${result.created ? 'created' : 'updated'}: ${ownerEmail}`);
+  }
+  if (hosted && !(ownerEmail && ownerPassword)) {
+    /* a hosted build never keeps a shared demo password: the seeded logins stop
+       working and one owner account gets a one-time setup link in this log. */
+    const locked = lockDemoLogins(db);
+    log.log(`demo logins locked: ${locked}`);
+    const owner = ensureOwnerShell(db, ownerEmail || 'hosnyzeiadadl@gmail.com');
+    const token = auth.issueEmailToken(db, owner.id, 'owner-setup');
+    log.log(`OWNER SETUP LINK: /owner-setup.html?token=${token}`);
   }
   if (lockDemo) {
     const locked = lockDemoLogins(db);
@@ -907,10 +948,11 @@ if (require.main === module) {
   const port = Number(process.env.PORT || 8080);
   const host = process.env.HOST || '127.0.0.1';
   const dbPath = process.env.DB_PATH || path.join(__dirname, '..', 'data', 'jowda.db');
-  const dev = process.env.JOWDA_DEV === '1';
-  const trial = process.env.JOWDA_TRIAL === '1';
+  const hosted = !!(process.env.RENDER || process.env.JOWDA_HOSTED === '1');
+  const dev = process.env.JOWDA_DEV === '1' && !hosted;   /* dev mode is local-only */
+  const trial = process.env.JOWDA_TRIAL === '1' || hosted;
   boot({
-    dbPath, port, host, dev, trial,
+    dbPath, port, host, dev, trial, hosted,
     ownerEmail: process.env.JOWDA_OWNER_EMAIL || null,
     ownerPassword: process.env.JOWDA_OWNER_PASSWORD || null,
     lockDemo: process.env.JOWDA_LOCK_DEMO === '1',
