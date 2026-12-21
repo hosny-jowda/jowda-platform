@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ضبط دخول المالك — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .box{max-width:520px;margin:70px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:32px}
+  .box h1{font-size:22px;margin-bottom:10px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand-lockup" href="index.html"><img src="assets/img/jowda-lockup-horizontal.svg" alt="جودة — JOWDA"></a>
+  </div>
+</header>
+<main class="wrap">
+  <div class="box">
+    <h1>ضبط دخول مالك المنصة</h1>
+    <p class="small muted">رابط لمرة واحدة. اختار كلمة مرور قوية لحساب المالك، وبعد كده تسجّل دخولك بيها من صفحة الدخول.</p>
+    <form id="form" style="margin-top:22px">
+      <div class="field">
+        <label for="pw">كلمة المرور الجديدة</label>
+        <input class="input" id="pw" type="password" autocomplete="new-password" placeholder="١٠ أحرف على الأقل">
+      </div>
+      <div class="field">
+        <label for="pw2">تأكيد كلمة المرور</label>
+        <input class="input" id="pw2" type="password" autocomplete="new-password">
+      </div>
+      <button class="btn btn--wide" type="submit" id="go">حفظ ودخول</button>
+      <div class="form-err" id="err"></div>
+    </form>
+    <div class="notice" id="done" hidden></div>
+  </div>
+</main>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script>
+  const token = new URLSearchParams(location.search).get('token') || '';
+  const err = document.getElementById('err');
+  document.getElementById('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.textContent = '';
+    const pw = document.getElementById('pw').value;
+    const pw2 = document.getElementById('pw2').value;
+    if (pw.length < 10) { err.textContent = 'كلمة المرور لازم ١٠ أحرف على الأقل'; return; }
+    if (pw !== pw2) { err.textContent = 'كلمتا المرور مش متطابقتين'; return; }
+    const btn = document.getElementById('go');
+    btn.disabled = true;
+    try {
+      await API.post('/api/owner/setup', { token, password: pw });
+      document.getElementById('form').hidden = true;
+      const done = document.getElementById('done');
+      done.hidden = false;
+      done.className = 'notice notice--ok';
+      done.innerHTML = 'تم. الحساب جاهز — <a href="admin.html" style="color:var(--brass)">افتح لوحة الإدارة</a>.';
+    } catch (ex) {
+      err.textContent = ex.message;
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
