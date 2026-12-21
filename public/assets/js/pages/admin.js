@@ -116,7 +116,7 @@
         <td class="tiny">${UI.esc(c.categoryName)}</td>
         <td class="tiny">${UI.esc(UI.typesLabel(c.types))}</td>
         <td class="tiny">${c.licenceCount}</td>
-        <td>${UI.badge(c.badge)}</td>
+        <td>${UI.badge(c.badge)}${UI.nearestLine(c.badge)}</td>
         <td><a class="tiny" style="color:var(--brass)" href="profile.html?c=${encodeURIComponent(c.id)}">الملف</a></td>
       </tr>`).join('')}</tbody></table></div>` : '<div class="empty">مافيش شركات مسجّلة.</div>';
   }
