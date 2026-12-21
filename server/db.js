@@ -158,12 +158,31 @@ function licenceToApi(lic, now, { includePrivate = false } = {}) {
   return out;
 }
 
+/* real customer ratings; the seeded `rating` stays as demo history only */
+function companyRatings(db, companyId) {
+  const row = db.prepare('SELECT COUNT(*) AS n, AVG(stars) AS a FROM ratings WHERE company_id = ?').get(companyId) || {};
+  return { count: row.n || 0, avg: row.a == null ? null : Math.round(row.a * 10) / 10 };
+}
+
+function companyReviews(db, companyId, limit = 20) {
+  return db.prepare(
+    `SELECT r.stars, r.note, r.created_at, r.updated_at, u.name AS customer, q.ref AS request_ref
+       FROM ratings r JOIN users u ON u.id = r.user_id
+       LEFT JOIN (SELECT id, ref FROM requests) q ON q.id = r.request_id
+      WHERE r.company_id = ? ORDER BY r.updated_at DESC LIMIT ?`
+  ).all(companyId, limit).map((r) => ({
+    stars: r.stars, note: r.note || '', customer: r.customer || 'عميل', requestRef: r.request_ref,
+    at: r.updated_at || r.created_at,
+  }));
+}
+
 function companyToApi(db, company, { now = new Date(), includePrivate = false } = {}) {
   const category = getCategory(db, company.category_id);
   const licences = companyLicences(db, company.id);
   const badge = overallBadge({ ...company, types: parseJson(company.types, []) }, category, licences, now);
   const types = parseJson(company.types, []);
   const type = types.includes('installation') ? 'installation' : 'maintenance';
+  const ratingSummary = companyRatings(db, company.id);
   const comp = compliance(company, category, type, licences, now);
   const out = {
     id: company.id,
@@ -177,6 +196,8 @@ function companyToApi(db, company, { now = new Date(), includePrivate = false } 
     y: company.y,
     jobs: company.jobs,
     rating: company.rating,
+    ratingAvg: ratingSummary.count ? ratingSummary.avg : null,
+    ratingCount: ratingSummary.count,
     badge,
     compliance: {
       activity: type,
@@ -229,5 +250,5 @@ module.exports = {
   DAY, uid, nowIso, open, parseJson,
   categoryToApi, listCategories, getCategory, requirementsFor,
   evalExpiry, licenceStatus, companyLicences, compliance, overallBadge,
-  licenceToApi, companyToApi, nextRequestRef, audit,
+  licenceToApi, companyToApi, companyRatings, companyReviews, nextRequestRef, audit,
 };
