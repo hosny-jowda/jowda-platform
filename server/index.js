@@ -352,6 +352,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
         cr: unifiedNumber(c.cr),
         vat: vatNumber(c.vat),
         shortAddress: shortAddress(c.shortAddress),
+        documents: Array.isArray(c.documents) ? c.documents.slice(0, 12) : [],
         district: str(c.district, { field: 'الحي', max: 80, required: false }) || 'العليا',
       };
     }
@@ -367,6 +368,28 @@ function createApp({ db, dev = false, trial = false, log = console }) {
       db.prepare('INSERT INTO companies (id, user_id, name, category_id, cr, vat, short_address, district, types, x, y, jobs, rating, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
         .run(companyId, userId, companyDraft.name, companyDraft.categoryId, companyDraft.cr, companyDraft.vat, companyDraft.shortAddress, companyDraft.district,
           JSON.stringify(companyDraft.activityTypes || [companyDraft.activityType]), pt.x, pt.y, 0, null, dbm.nowIso());
+
+      /* documents attached during signup: one slot per required licence, each lands in the
+         admin queue on its own, pending review, exactly like a later upload */
+      const allowedKinds = new Map();
+      const cat = dbm.getCategory(db, companyDraft.categoryId);
+      const acts = companyDraft.activityTypes || [companyDraft.activityType];
+      acts.forEach((a) => ((cat && cat.requirements && cat.requirements[a]) || []).forEach((r) => allowedKinds.set(r.key, r.ar)));
+      const docs = Array.isArray(companyDraft.documents) ? companyDraft.documents : [];
+      const at = dbm.nowIso();
+      for (const doc of docs) {
+        const kind = String((doc && doc.kind) || '');
+        if (!allowedKinds.has(kind)) continue;
+        const thumb = typeof doc.docThumb === 'string' && doc.docThumb.startsWith('data:image/') && doc.docThumb.length < 400_000 ? doc.docThumb : null;
+        if (!thumb) continue;
+        const expires = doc.expires && /^\d{4}-\d{2}-\d{2}$/.test(String(doc.expires).slice(0, 10)) ? String(doc.expires).slice(0, 10) : null;
+        db.prepare(`INSERT INTO licences (id, company_id, kind, label, no, issuer, issued, expires, source, payload, flags, doc_thumb, review, review_note, submitted_by, submitted_at, reviewed_by, reviewed_at)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`)
+          .run(dbm.uid('lic'), companyId, kind, allowedKinds.get(kind),
+            str(doc.no, { field: 'رقم الرخصة', max: 80, required: false }),
+            str(doc.issuer, { field: 'الجهة المُصدِرة', max: 120, required: false }),
+            null, expires, 'manual', null, '{}', thumb, 'pending', null, userId, at, null, null);
+      }
     }
 
     const token = auth.issueEmailToken(db, userId, 'verify');
