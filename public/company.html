@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الشركة — جودة</title>
+<link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
+<link rel="stylesheet" href="assets/css/brand.css">
+<style>
+  .appbar{border-bottom:1px solid var(--line);background:var(--paper)}
+  .appbar-in{display:flex;align-items:center;gap:26px;height:76px}
+  .appbar .mark img{height:48px;width:auto}
+  .appbar .nav{margin-inline-start:auto}
+  .page{padding-top:28px;padding-bottom:40px}
+  .co-head{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;
+           background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:22px 24px}
+  .co-head-l{display:flex;gap:16px;align-items:center}
+  .co-logo{width:56px;height:56px;border-radius:14px;background:var(--ink);color:var(--cream);display:flex;align-items:center;
+           justify-content:center;font-family:var(--font-head);font-size:22px}
+  .grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:22px;align-items:start;margin-top:22px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md)}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .panel-b{padding:20px 22px}
+  .scan-panel{border-color:rgba(181,139,78,.5)}
+  .scan-tabs{display:flex;gap:6px;padding:6px;background:rgba(16,26,43,.05);border-radius:10px;margin-bottom:16px}
+  .scan-tabs button{flex:1;height:34px;border:0;border-radius:7px;background:transparent;font-family:var(--font-head);font-size:12.5px;color:var(--ink-70)}
+  .scan-tabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(16,26,43,.12)}
+  .drop{display:block;border:1.5px dashed var(--line-strong);border-radius:12px;padding:26px 18px;text-align:center;background:var(--paper);cursor:pointer}
+  .drop:hover{border-color:var(--brass);background:rgba(181,139,78,.06)}
+  .drop .ic{width:46px;height:46px;border-radius:12px;background:var(--brass-soft);border:1px solid rgba(181,139,78,.4);
+            display:flex;align-items:center;justify-content:center;margin:0 auto 12px;color:var(--brass);font-size:20px}
+  .scan-body[hidden]{display:none}
+  .result{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+  .result-h{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(16,26,43,.03)}
+  .result-b{padding:16px}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+  .kv .k{font-size:11.5px;color:var(--ink-55)}
+  .kv .v{font-size:13.5px;margin-top:2px}
+  .warnbox{margin-top:12px;padding:11px 13px;border-radius:9px;font-size:12.5px;line-height:1.6}
+  .warnbox--unknown{background:rgba(181,139,78,.12);border:1px solid rgba(181,139,78,.4);color:#6B4E1C}
+  .samples{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .sample{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--paper);cursor:pointer;text-align:center}
+  .sample img{width:100%;height:66px;object-fit:cover;object-position:center 12%}
+  .sample span{display:block;font-size:11px;padding:6px 4px;color:var(--ink-70)}
+  .sample:hover{border-color:var(--brass)}
+  .req-tab{display:flex;gap:6px}
+  .req-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .req-row:last-child{border-bottom:0}
+  .toast{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:26px;background:var(--ink);color:var(--cream);
+         padding:12px 18px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:80}
+  .toast.on{opacity:1}
+  @media (max-width:1000px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="appbar">
+  <div class="wrap appbar-in">
+    <a class="mark" href="index.html"><img src="assets/img/jowda-mark.svg" alt="جودة"></a>
+    <nav class="nav">
+      <a href="company.html" class="on">لوحة الشركة</a>
+      <a href="#inboxPanel">الطلبات</a>
+      <a href="profile.html" id="profileLink">صفحة الشركة</a>
+      <a href="map.html">الخريطة</a>
+      <span class="sep"></span>
+      <a href="index.html">الرئيسية</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="co-head">
+    <div class="co-head-l">
+      <div class="co-logo" id="coLogo">—</div>
+      <div>
+        <div class="row gap12" style="align-items:center">
+          <h1 style="font-size:24px" id="coName">—</h1>
+          <span id="coBadge" class="badge badge--ok"><span class="dot"></span>—</span>
+        </div>
+        <div class="small muted" style="margin-top:4px" id="coMeta">—</div>
+      </div>
+    </div>
+    <div class="row gap12">
+      <div class="stack" style="align-items:flex-end">
+        <span class="tiny muted">آخر تحقق من المستندات</span>
+        <span class="small" style="font-weight:600" id="lastCheck">—</span>
+      </div>
+      <a class="btn btn--sm" href="#scan">أضف ترخيص</a>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <!-- licences table -->
+    <div class="stack gap16">
+    <section class="panel">
+      <div class="panel-h">
+        <div>
+          <b style="font-family:var(--font-head)">تراخيص الشركة</b>
+          <div class="tiny muted" style="margin-top:2px">كل ترخيص مربوط برمز QR المستند وتاريخ انتهائه</div>
+        </div>
+        <span class="chip" id="licCount">—</span>
+      </div>
+      <div class="panel-b" style="padding-top:6px">
+        <div class="lic-wrap">
+          <table class="lic">
+            <thead><tr><th>الترخيص</th><th>الرقم</th><th>الجهة</th><th>تاريخ الانتهاء</th><th>الحالة</th></tr></thead>
+            <tbody id="licRows"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-h" style="padding:16px 22px">
+        <b style="font-family:var(--font-head);font-size:14.5px">ملخص الحالة</b>
+        <span class="tiny muted">يُحدَّث مع كل مسح</span>
+      </div>
+      <div class="panel-b" style="padding:16px 22px" id="summary"></div>
+    </section>
+    </div>
+
+    <!-- scan panel -->
+    <section class="panel scan-panel" id="scan">
+      <div class="panel-h">
+        <div>
+          <b style="font-family:var(--font-head)">تحقق بمسح QR</b>
+          <div class="tiny muted" style="margin-top:2px">ارفع صورة المستند أو امسحه بالكاميرا</div>
+        </div>
+        <img src="assets/img/jowda-mark-small.svg" alt="" style="height:32px;width:auto">
+      </div>
+      <div class="panel-b">
+        <div class="scan-tabs" id="scanTabs">
+          <button class="on" data-mode="upload">صورة المستند</button>
+          <button data-mode="camera">الكاميرا</button>
+          <button data-mode="paste">لصق بيانات</button>
+        </div>
+
+        <div class="scan-body" id="mode-upload">
+          <label class="drop" for="fileInput">
+            <div class="ic">⌗</div>
+            <div class="small" style="font-weight:600">اسحب صورة المستند هنا</div>
+            <div class="tiny muted" style="margin-top:4px">أو اضغط لاختيار صورة — JPG أو PNG</div>
+          </label>
+          <input id="fileInput" type="file" accept="image/*" class="sr">
+        </div>
+
+        <div class="scan-body" id="mode-camera" hidden>
+          <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000;position:relative;min-height:170px;display:flex;align-items:center;justify-content:center">
+            <video id="video" style="width:100%;height:170px;object-fit:cover;display:block"></video>
+            <div id="camPlaceholder" class="tiny" style="position:absolute;color:rgba(244,237,224,.75);text-align:center;padding:0 20px">وجّه الكاميرا ناحية رمز QR على المستند</div>
+          </div>
+          <button class="btn btn--sm btn--wide" id="camBtn" style="margin-top:12px">تشغيل الكاميرا</button>
+          <div class="tiny muted" style="margin-top:8px;text-align:center">الكاميرا تطلب إذن المتصفح. الصورة ما تترفعش لأي مكان.</div>
+        </div>
+
+        <div class="scan-body" id="mode-paste" hidden>
+          <textarea class="input" id="pasteArea" rows="4" placeholder="الصق محتوى الرمز أو بيانات الرخصة، مثال:&#10;رقم الرخصة: IND-99214&#10;تاريخ الانتهاء: 2027/06/14"></textarea>
+          <button class="btn btn--sm btn--wide" id="pasteBtn" style="margin-top:10px">اقرأ البيانات</button>
+        </div>
+
+        <div id="scanOut"></div>
+
+        <div style="margin-top:18px;border-top:1px solid var(--line);padding-top:14px">
+          <div class="tiny muted" style="margin-bottom:8px">مستندات تجريبية — اضغط على واحد وجرّب المسح</div>
+          <div class="samples" id="samples"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- request inbox -->
+  <section class="panel" style="margin-top:22px" id="inboxPanel">
+    <div class="panel-h">
+      <div>
+        <b style="font-family:var(--font-head)">الطلبات اللي وصلتلك</b>
+        <div class="tiny muted" style="margin-top:2px">طلبات العملاء في قسمك اللي اتبعتت لشركتك — ابعت عرضك من هنا</div>
+      </div>
+      <span class="chip" id="inboxCount">—</span>
+    </div>
+    <div class="panel-b" id="inbox"></div>
+  </section>
+
+  <!-- requirements -->
+  <section class="panel" style="margin-top:22px">
+    <div class="panel-h">
+      <div>
+        <b style="font-family:var(--font-head)">التراخيص المطلوبة حسب النشاط</b>
+        <div class="tiny muted" style="margin-top:2px">الشركة ما توصلها طلبات إلا لو استوفت تراخيص النشاط</div>
+      </div>
+      <div class="seg req-tab" id="reqTabs">
+        <button class="on" data-type="installation">تركيب</button>
+        <button data-type="maintenance">صيانة</button>
+      </div>
+    </div>
+    <div class="panel-b" id="reqBody"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/vendor/jsqr.js"></script>
+<script src="assets/js/qr-verify.js"></script>
+<script src="assets/js/scan.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/pages/company.js"></script>
+</body>
+</html>
