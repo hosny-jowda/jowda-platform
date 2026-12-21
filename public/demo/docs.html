@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/css/brand.css">
+<style>
+  body{background:#DDD3BF;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0;padding:24px}
+  .doc{width:760px;background:#FBF7EF;border:1px solid #D9CBB0;padding:34px 38px;position:relative;
+       box-shadow:0 6px 24px rgba(16,26,43,.14)}
+  .doc:before{content:"";position:absolute;inset:12px;border:1px solid #D9CBB0;pointer-events:none}
+  .doc-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #101A2B;padding-bottom:14px}
+  .doc-head .auth{font-family:var(--font-head);font-size:15px;font-weight:600}
+  .doc-head .sub{font-size:11.5px;color:#6F6757;margin-top:3px}
+  .doc-head img{height:44px;width:auto}
+  .doc-title{font-family:var(--font-head);font-size:22px;margin-top:22px}
+  .doc-no{font-size:11.5px;color:#6F6757;margin-top:4px}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px;margin-top:22px}
+  .f{border-bottom:1px dotted #CFC2A8;padding-bottom:6px}
+  .f .k{font-size:11px;color:#6F6757}
+  .f .v{font-size:14px;margin-top:2px}
+  .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px}
+  .qrbox{text-align:center}
+  .qrbox img{width:132px;height:132px;border:6px solid #fff;outline:1px solid #D9CBB0}
+  .qrbox div{font-size:10.5px;color:#6F6757;margin-top:6px}
+  .seal{width:112px;height:112px;border:2px solid #B58B4E;border-radius:50%;display:flex;align-items:center;justify-content:center;
+        color:#B58B4E;font-family:var(--font-head);font-size:11px;text-align:center;line-height:1.5;transform:rotate(-8deg)}
+  .fine{margin-top:18px;font-size:10px;color:#8A8168;border-top:1px solid #E3D8C2;padding-top:10px}
+</style>
+</head>
+<body>
+<div class="doc" id="doc"></div>
+<script>
+const docs = {
+  baladi: {
+    auth: 'المملكة العربية السعودية — وزارة الشؤون البلدية والقروية والإسكان',
+    sub: 'منصة بلدي — رخصة نشاط تجاري',
+    title: 'رخصة بلدية — نشاط تركيب وصيانة المصاعد',
+    no: 'رقم الوثيقة: BL-4412-2025',
+    fields: [
+      ['اسم المنشأة', 'مصاعد الأفق'],
+      ['السجل التجاري', '1010456789'],
+      ['نوع الرخصة', 'تركيب مصاعد'],
+      ['رقم الرخصة', 'BL-4412-2025'],
+      ['تاريخ الإصدار', '٢ أبريل ٢٠٢٥'],
+      ['تاريخ الانتهاء', '١ أبريل ٢٠٢٧']
+    ],
+    qr: 'qr-baladi-valid.png'
+  },
+  industrial: {
+    auth: 'المملكة العربية السعودية — وزارة الداخلية',
+    sub: 'الأمن الصناعي',
+    title: 'رخصة الأمن الصناعي — تركيب',
+    no: 'رقم الوثيقة: IND-55120',
+    fields: [
+      ['اسم المنشأة', 'المصعد السعودي'],
+      ['السجل التجاري', '1010778899'],
+      ['نوع الرخصة', 'أمن صناعي — تركيب'],
+      ['رقم الرخصة', 'IND-55120'],
+      ['تاريخ الإصدار', '١١ نوفمبر ٢٠٢٤'],
+      ['تاريخ الانتهاء', '٩ يناير ٢٠٢٧']
+    ],
+    qr: 'qr-industrial-soon.png'
+  },
+  safety: {
+    auth: 'المملكة العربية السعودية — الدفاع المدني',
+    sub: 'السلامة الوقائية',
+    title: 'رخصة سلامة',
+    no: 'رقم الوثيقة: CD-90551',
+    fields: [
+      ['اسم المنشأة', 'الخليج للمصاعد'],
+      ['السجل التجاري', '1010223344'],
+      ['نوع الرخصة', 'سلامة — صيانة'],
+      ['رقم الرخصة', 'CD-90551'],
+      ['تاريخ الإصدار', '٣٠ ديسمبر ٢٠٢٤'],
+      ['تاريخ الانتهاء', '٣٠ يونيو ٢٠٢٦']
+    ],
+    qr: 'qr-safety-expired.png'
+  },
+  registry: {
+    auth: 'المملكة العربية السعودية — وزارة التجارة',
+    sub: 'السجل التجاري — خدمة التحقق',
+    title: 'شهادة السجل التجاري',
+    no: 'رقم الوثيقة: 1010778899',
+    fields: [
+      ['اسم المنشأة', 'المصعد السعودي'],
+      ['السجل التجاري', '1010778899'],
+      ['نوع الرخصة', 'سجل تجاري'],
+      ['رقم الرخصة', '1010778899'],
+      ['تاريخ الإصدار', '٢٠ أغسطس ٢٠٢٢'],
+      ['تاريخ الانتهاء', 'يُقرأ من السجل الرسمي']
+    ],
+    qr: 'qr-cr-registry.png'
+  },
+  hijri: {
+    auth: 'المملكة العربية السعودية — الدفاع المدني',
+    sub: 'السلامة الوقائية',
+    title: 'رخصة سلامة — نسخة هجرية',
+    no: 'رقم الوثيقة: CD-90551',
+    fields: [
+      ['اسم المنشأة', 'الخليج للمصاعد'],
+      ['السجل التجاري', '1010223344'],
+      ['نوع الرخصة', 'سلامة — صيانة'],
+      ['رقم الرخصة', 'CD-90551'],
+      ['تاريخ الإصدار', '١٤٤٦/٠٦/٣٠'],
+      ['تاريخ الانتهاء', '١٤٤٨/٠٧/١٢']
+    ],
+    qr: 'qr-safety-hijri.png'
+  },
+  c2safety: {
+    auth: 'المملكة العربية السعودية — الدفاع المدني',
+    sub: 'السلامة الوقائية',
+    title: 'رخصة سلامة',
+    no: 'رقم الوثيقة: CD-22110',
+    fields: [
+      ['اسم المنشأة', 'المصعد السعودي'],
+      ['السجل التجاري', '1010778899'],
+      ['نوع الرخصة', 'سلامة — تركيب'],
+      ['رقم الرخصة', 'CD-22110'],
+      ['تاريخ الإصدار', '١٤ ديسمبر ٢٠٢٦'],
+      ['تاريخ الانتهاء', '١ مايو ٢٠٢٧']
+    ],
+    qr: 'qr-c2-safety.png'
+  },
+  c6safety: {
+    auth: 'المملكة العربية السعودية — الدفاع المدني',
+    sub: 'السلامة الوقائية',
+    title: 'رخصة سلامة',
+    no: 'رقم الوثيقة: CD-44120',
+    fields: [
+      ['اسم المنشأة', 'شركة الدرج الذهبي'],
+      ['السجل التجاري', '1010887755'],
+      ['نوع الرخصة', 'سلامة — تركيب'],
+      ['رقم الرخصة', 'CD-44120'],
+      ['تاريخ الإصدار', '١٥ يوليو ٢٠٢٦'],
+      ['تاريخ الانتهاء', '١٤ يوليو ٢٠٢٧']
+    ],
+    qr: 'qr-c6-safety.png'
+  },
+  keyvalue: {
+    auth: 'المملكة العربية السعودية — وزارة الداخلية',
+    sub: 'الأمن الصناعي',
+    title: 'رخصة الأمن الصناعي — تركيب',
+    no: 'رقم الوثيقة: IND-99214',
+    fields: [
+      ['اسم المنشأة', 'مصاعد الأفق'],
+      ['السجل التجاري', '1010456789'],
+      ['نوع الرخصة', 'أمن صناعي — تركيب'],
+      ['رقم الرخصة', 'IND-99214'],
+      ['تاريخ الإصدار', '١٥ يونيو ٢٠٢٥'],
+      ['تاريخ الانتهاء', '١٤ يونيو ٢٠٢٧']
+    ],
+    qr: 'qr-ind-keyvalue.png'
+  }
+};
+const key = new URLSearchParams(location.search).get('d') || 'baladi';
+const d = docs[key];
+document.getElementById('doc').innerHTML = `
+  <div class="doc-head">
+    <div><div class="auth">${d.auth}</div><div class="sub">${d.sub}</div></div>
+    <img src="../assets/img/jowda-mark.svg" alt="">
+  </div>
+  <div class="doc-title">${d.title}</div>
+  <div class="doc-no">${d.no}</div>
+  <div class="fields">
+    ${d.fields.map(([k,v]) => `<div class="f"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('')}
+  </div>
+  <div class="bottom">
+    <div class="qrbox"><img src="${d.qr}" alt="QR"><div>امسح الرمز للتحقق من الوثيقة</div></div>
+    <div class="seal">ختم<br>الجهة<br>المُصدرة</div>
+  </div>
+  <div class="fine">هذه الوثيقة نموذج تجريبي للعرض على منصة جودة — لا تُستخدم كوثيقة رسمية.</div>
+`;
+</script>
+</body>
+</html>
