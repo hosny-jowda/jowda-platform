@@ -107,6 +107,8 @@
         <div class="form-err" id="companyErr"></div>
       </form>
 
+      <div id="trialNote" class="note-strip" hidden style="margin-top:14px"></div>
+
       <!-- signed up -->
       <div id="done" hidden>
         <div class="notice notice--ok" id="doneMsg" style="margin-top:22px"></div>
@@ -328,6 +330,25 @@
 
   document.getElementById('coCat').addEventListener('change', fillTypes);
   document.getElementById('coType').addEventListener('change', renderReqs);
+
+  /* a hosted trial is a display demo: say so before anyone fills a form that cannot submit */
+  (async () => {
+    try {
+      const health = await API.get('/api/health');
+      if (health && health.trialLocked) {
+        const note = document.getElementById('trialNote');
+        if (note) {
+          note.hidden = false;
+          note.innerHTML = 'دي <b>نسخة تجربة للعرض</b>: التسجيل ورفع المستندات وإرسال الطلبات مقفولين عليها، والبيانات بترجع لأصلها مع كل تحديث. لو عندك حساب مالك المنصة، سجّل دخولك من تاب «دخول».';
+          ['customerForm', 'companyForm'].forEach((id) => {
+            const form = document.getElementById(id);
+            if (!form) return;
+            form.querySelectorAll('input,select,button').forEach((el) => { el.disabled = true; });
+          });
+        }
+      }
+    } catch (e) { /* the page still works without the flag */ }
+  })();
 
   (async () => {
     try {
