@@ -306,6 +306,50 @@ function client(base) {
     const afterRate = await anon.get(`/api/companies/${companyId}`);
     check('the public company page carries the rating', afterRate.data.company.ratingAvg === 3 && afterRate.data.reviews.length === 1);
 
+    section('hosted trial: no visitor can write');
+    const trialDb = path.join(os.tmpdir(), 'jowda-trial-' + Date.now() + '.db');
+    const trial = await boot({
+      dbPath: trialDb, port: 0, host: '127.0.0.1', dev: false, trial: true, hosted: true,
+      ownerEmail: 'owner@example.com', ownerPassword: 'OwnerPass!2026', lockDemo: true,
+      log: { log() {}, error: console.error },
+    });
+    const tbase = 'http://127.0.0.1:' + trial.server.address().port;
+    const tAnon = client(tbase);
+    const tCustomer = client(tbase);
+    const tCompany = client(tbase);
+    const tAdmin = client(tbase);
+    try {
+      const browse = await tAnon.get('/api/companies');
+      check('the trial stays browsable for visitors', browse.status === 200 && browse.data.total === 12);
+      const trialSignup = await tAnon.post('/api/auth/signup', {
+        role: 'company', name: 'دخيل', email: 'intruder@example.com', password: 'strongpass1',
+        company: { name: 'شركة دخيلة', categoryId: 'elevators', activityType: 'installation', district: 'العليا', cr: '7010111777' },
+      });
+      check('a visitor cannot sign up on the trial', trialSignup.status === 403 && trialSignup.data.error.code === 'trial_locked', trialSignup.data && trialSignup.data.error);
+      const trialCustomerSignup = await tAnon.post('/api/auth/signup', { role: 'customer', name: 'دخيل', email: 'intruder2@example.com', password: 'strongpass1' });
+      check('a visitor cannot create a customer account on the trial', trialCustomerSignup.status === 403);
+      const demoLogin = await tCustomer.post('/api/auth/login', { email: 'customer@jowda.test', password: 'Demo!2026' });
+      check('seeded demo logins are locked on the trial', demoLogin.status === 401);
+      const trialRequest = await tCustomer.post('/api/requests', {
+        categoryId: 'elevators', activity: 'installation', title: 'طلب على التجربة', district: 'العليا', audience: 'all', onMap: true,
+      });
+      check('a signed-in non-owner cannot submit a request on the trial', trialRequest.status === 403, trialRequest.data && trialRequest.data.error);
+      await tCompany.post('/api/auth/login', { email: 'owner@example.com', password: 'OwnerPass!2026' });
+      const trialUpload = await tCompany.post('/api/company/licences', {
+        kind: 'cr', no: 'X1', issuer: 'وزارة التجارة', source: 'manual',
+        docThumb: 'data:image/jpeg;base64,' + 'A'.repeat(120),
+      });
+      check('a non-owner cannot upload documents on the trial', trialUpload.status === 403, trialUpload.data && trialUpload.data.error);
+      const trialAdmin = await tAdmin.post('/api/auth/login', { email: 'owner@example.com', password: 'OwnerPass!2026' });
+      check('the owner can still sign in on the trial', trialAdmin.status === 200 && trialAdmin.data.user.role === 'admin', trialAdmin.data && trialAdmin.data.error);
+      const adminWrite = await tAdmin.post('/api/admin/categories', { ar: 'قسم تجربة', blurb: 'تجربة', types: ['installation'], requirementKeys: ['baladi'] });
+      check('the owner can still manage the trial', adminWrite.status === 200, adminWrite.data && adminWrite.data.error);
+    } finally {
+      await new Promise((r) => trial.server.close(r));
+      try { trial.db.close(); } catch (e) { /* ignore */ }
+      ['', '-wal', '-shm'].forEach((suf) => { try { fs.unlinkSync(trialDb + suf); } catch (e) { /* ignore */ } });
+    }
+
     section('guards and production mode');
     const customerOnCompany = await customer2.get('/api/company');
     check('a customer cannot open the company API', customerOnCompany.status === 403);
