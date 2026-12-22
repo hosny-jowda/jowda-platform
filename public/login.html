@@ -53,6 +53,7 @@
 
   <section class="auth-form-wrap">
     <div class="auth-form">
+      <div id="trialNote" class="note-strip" hidden style="margin-bottom:18px"></div>
       <div class="seg" id="seg" style="margin-bottom:26px">
         <button class="on" data-view="login" type="button">دخول</button>
         <button data-view="customer" type="button">حساب عميل</button>
@@ -106,8 +107,6 @@
         <button class="btn btn--wide" type="submit" id="companyBtn">سجّل الشركة</button>
         <div class="form-err" id="companyErr"></div>
       </form>
-
-      <div id="trialNote" class="note-strip" hidden style="margin-top:14px"></div>
 
       <!-- signed up -->
       <div id="done" hidden>
@@ -340,11 +339,14 @@
         if (note) {
           note.hidden = false;
           note.innerHTML = 'دي <b>نسخة تجربة للعرض</b>: التسجيل ورفع المستندات وإرسال الطلبات مقفولين عليها، والبيانات بترجع لأصلها مع كل تحديث. لو عندك حساب مالك المنصة، سجّل دخولك من تاب «دخول».';
+          /* no point offering a form that cannot submit: keep sign-in only */
           ['customerForm', 'companyForm'].forEach((id) => {
             const form = document.getElementById(id);
             if (!form) return;
             form.querySelectorAll('input,select,button').forEach((el) => { el.disabled = true; });
           });
+          seg.querySelectorAll('button[data-view=customer], button[data-view=company]').forEach((b) => { b.hidden = true; });
+          if (location.hash === '#company' || location.hash === '#customer') show('login');
         }
       }
     } catch (e) { /* the page still works without the flag */ }
