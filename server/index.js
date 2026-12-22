@@ -151,7 +151,13 @@ function districtPoint(name) {
 
 /* ---------- app ---------- */
 
-function createApp({ db, dev = false, trial = false, log = console }) {
+function createApp({ db, dev = false, trial = false, hosted = false, log = console }) {
+  /* A hosted trial is a display demo: its database resets on every deploy, so no
+     visitor may create records in it. Only the owner (role admin) can write, and
+     auth flows stay open so he can sign in. A tester code can open it on request. */
+  const trialLocked = hosted && trial;
+  const trialCode = process.env.JOWDA_TRIAL_CODE || '';
+  const WRITE_EXEMPT = new Set(['/api/auth/login', '/api/auth/logout', '/api/auth/verify', '/api/auth/resend', '/api/owner/setup']);
   const loginAttempts = new Map();   // ip -> {count, resetAt}
 
   function setSessionCookie(res, session) {
@@ -262,7 +268,7 @@ function createApp({ db, dev = false, trial = false, log = console }) {
   /* -- health / categories -- */
 
   route('GET', /^\/api\/health$/, async () => ({
-    ok: true, version: '4.0.0', dev, time: dbm.nowIso(),
+    ok: true, version: '4.0.0', dev, trialLocked, time: dbm.nowIso(),
   }));
 
   route('GET', /^\/api\/categories$/, async () => ({
@@ -936,6 +942,14 @@ function createApp({ db, dev = false, trial = false, log = console }) {
       if (req.method !== 'GET' && req.method !== 'HEAD') checkOrigin(req);
       ctx.user = currentUser(req);
       if (req.method !== 'GET' && req.method !== 'HEAD') ctx.body = await readBody(req);
+      if (trialLocked && req.method !== 'GET' && req.method !== 'HEAD' && !WRITE_EXEMPT.has(pathname)) {
+        const isOwner = ctx.user && ctx.user.role === 'admin';
+        const hasCode = trialCode && String(req.headers['x-trial-code'] || '') === trialCode;
+        if (!isOwner && !hasCode) {
+          throw new HttpError(403, 'trial_locked',
+            'نسخة تجربة للعرض بس: التسجيل ورفع المستندات وإرسال الطلبات مقفولين عليها، وأي بيانات فيها بتترجع لاصلها مع كل تحديث. للدخول كمالك المنصة استخدم حسابك.');
+        }
+      }
       const routeDef = matched[0];
       const m = pathname.match(routeDef.pattern);
       const payload = await routeDef.handler(ctx, m);
@@ -1026,7 +1040,7 @@ function boot({ dbPath, port, host, dev, trial, hosted, ownerEmail, ownerPasswor
     const locked = lockDemoLogins(db);
     log.log(`demo logins locked: ${locked}`);
   }
-  const server = createApp({ db, dev, trial, log });
+  const server = createApp({ db, dev, trial, hosted, log });
   return new Promise((resolve) => {
     server.listen(port, host, () => {
       const addr = server.address();
