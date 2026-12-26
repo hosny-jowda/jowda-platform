@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/img/jowda-appicon-ink-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
 <link rel="stylesheet" href="assets/css/brand.css">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>
   .hero{padding:64px 0 40px}
   .hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:56px; align-items:center}
@@ -117,18 +118,23 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand-lockup" href="index.html"><img src="assets/img/jowda-lockup-horizontal.svg" alt="جودة — JOWDA"></a>
-    <nav class="nav">
+            <nav class="nav">
       <a href="index.html" class="on">الرئيسية</a>
-      <a href="#sections">الأقسام</a>
-      <a href="requests.html" data-need-role="customer">طلباتي</a>
-      <a href="company.html" data-need-role="company">لوحة الشركة</a>
-      <a href="admin.html" data-need-role="admin">اعتماد المستندات</a>
+      <a href="about.html">عن جودة</a>
+      <a href="services.html">خدمات البناء</a>
+      <a href="companies.html">الشركات</a>
+      <a href="register-customer.html">تسجيل العملاء</a>
+      <a href="register-company.html">تسجيل الشركات</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="requests.html" data-need-role="customer,admin" style="display:none">طلباتي</a>
+      <a href="company.html" data-need-role="company,admin" style="display:none">لوحة الشركة</a>
+      <a href="admin.html" data-need-role="admin" style="display:none">اعتماد المستندات</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero">
+<section class="hero">
     <div class="wrap hero-grid">
       <div>
         <div class="eyebrow eyebrow--ar">جودة | منصة البناء المتكاملة</div>
@@ -148,8 +154,8 @@
           </p>
         </div>
         <div class="hero-cta">
-          <a class="btn btn--brass" href="login.html#customer">تسجيل العملاء</a>
-          <a class="btn btn--ghost" href="login.html#company">تسجيل الشركات</a>
+          <a class="btn btn--brass" href="register-customer.html">تسجيل العملاء</a>
+          <a class="btn btn--ghost" href="register-company.html">تسجيل الشركات</a>
         </div>
         <p class="hero-tagline">جودة.. ثقة تبدأ من الاختيار الصحيح.</p>
         <div class="hero-note">
@@ -187,77 +193,79 @@
     </div>
   </div>
 
-  <section class="section" id="sections" style="padding-top:38px">
+  <!-- ١. نبذة عن منصة جودة -->
+  <section class="section" id="about">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow eyebrow--ar">نبذة عن منصة جودة</div>
+        <h2 style="margin-top:12px">حلقة وصل متكاملة بين العميل والشركة</h2>
+        <p class="prose">
+          جودة منصة رقمية متخصصة في قطاع البناء والتشييد، تهدف إلى بناء حلقة وصل متكاملة بين العملاء
+          والشركات ومقدمي الخدمات، من خلال بيئة رقمية تتيح استكشاف الخدمات، وطلب عروض الأسعار،
+          ومقارنتها، والتواصل والتعاقد، بما يسهم في تسهيل الوصول إلى الخدمات وتنظيم رحلة تنفيذ
+          المشاريع.
+        </p>
+        <a class="btn btn--ghost" href="about.html" style="margin-top:22px">اعرف أكثر عن جودة</a>
+      </div>
+      <div class="contact-side">
+        <div class="contact-item"><b>رؤيتنا</b><span>المنصة الرقمية الرائدة في ربط أطراف قطاع البناء والتشييد، وتعزيز الثقة والشفافية فيه.</span></div>
+        <div class="contact-item"><b>رسالتنا</b><span>منصة متكاملة تجمع العملاء بالشركات المرخصة، وتسهّل الوصول للخدمات وطلب العروض ومقارنتها.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٢. كيف تعمل المنصة؟ -->
+  <section class="section section--paper" id="how">
+    <div class="wrap">
+      <div class="row between" style="align-items:flex-end">
+        <div>
+          <div class="eyebrow eyebrow--ar">كيف تعمل المنصة؟</div>
+          <h2 style="margin-top:12px">خمس خطوات من التسجيل لحد بداية المشروع</h2>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="register-customer.html">ابدأ بتسجيل حساب</a>
+      </div>
+      <div class="steps steps--5">
+        <div class="step"><div class="num">١</div><h3>سجّل في المنصة</h3><p>أنشئ حسابك كعميل أو شركة.</p></div>
+        <div class="step"><div class="num">٢</div><h3>حدد احتياجاتك</h3><p>اختر مجال البناء والخدمة المطلوبة.</p></div>
+        <div class="step"><div class="num">٣</div><h3>استقبل عروض الأسعار</h3><p>تواصل مع الشركات المناسبة واستقبل عروضها.</p></div>
+        <div class="step"><div class="num">٤</div><h3>قارن واختر</h3><p>قارن الأسعار والخدمات والمواصفات.</p></div>
+        <div class="step"><div class="num">٥</div><h3>ابدأ مشروعك</h3><p>تواصل مع الشركة التي اخترتها واستكمل إجراءات التعاقد.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٣. تصفح خدمات البناء -->
+  <section class="section" id="sections">
     <div class="wrap">
       <div class="row between" style="align-items:flex-end;gap:16px;flex-wrap:wrap">
         <div>
-          <div class="eyebrow eyebrow--ar">أقسام المنصة</div>
+          <div class="eyebrow eyebrow--ar">تصفح خدمات البناء</div>
           <h2 style="margin-top:12px">أربعة أقسام، وكلها على نفس المستوى</h2>
-          <p class="muted" style="margin-top:10px;max-width:600px">مصاعد، تكييفات، أبواب، ومطابخ. بعد ما تسجّل حساب عميل، بتدخل القسم اللي محتاجه وتشوف الشركات المرخّصة فيه، وبعدها تنشر طلبك وتستلم عروضها. أي قسم جديد بيتضاف من صفحة الإدارة ويظهر هنا على طول.</p>
+          <p class="muted" style="margin-top:10px;max-width:600px">مصاعد، مكيفات، مطابخ، وأبواب. بعد ما تسجّل حساب عميل، بتدخل القسم اللي محتاجه وتشوف الشركات المرخّصة فيه، وبعدها تنشر طلبك وتستلم عروضها. أي قسم جديد بيتضاف من صفحة الإدارة ويظهر هنا على طول.</p>
         </div>
+        <a class="btn btn--ghost btn--sm" href="services.html">كل الخدمات</a>
       </div>
       <div class="cats" id="catCards"></div>
       <p class="tiny muted" style="margin-top:14px">الشركة اللي تراخيصها ناقصة أو منتهية بتظهر بحالتها، وطلبات العملاء ما توصلها.</p>
     </div>
   </section>
 
-  <div class="strip">
-    <div class="wrap strip-in">
-      <div class="strip-item"><span class="n">٠١</span><div><b>تراخيص معتمدة</b><p>كل مستند ترخيص بيراجعه فريق جودة ويتعتمد، وتاريخ انتهائه بيتسجل ويتابع لوحده.</p></div></div>
-      <div class="strip-item"><span class="n">٠٢</span><div><b>عروض في مكان واحد</b><p>تنشر طلبك مرة واحدة وتقارن العروض جنب بعض بدل ما تلف على الشركات.</p></div></div>
-      <div class="strip-item"><span class="n">٠٣</span><div><b>مافيش شركة بدون ترخيص</b><p>الشركة اللي تراخيصها ناقصة أو منتهية تظهر بحالتها وما توصلها طلبات.</p></div></div>
-    </div>
-  </div>
-
-  <section class="wrap" style="padding-top:34px">
+  <section class="wrap" style="padding-top:10px">
     <div class="promo-banner">
       <div class="promo-banner__body">
         <div class="promo-banner__kicker">جودة — منصة البناء المتكاملة</div>
         <h3 class="promo-banner__title">خيارات موثوقة في قطاع البناء</h3>
         <p class="promo-banner__sub">مش أي شركة تنضم. التراخيص بتتراجع واحدة واحدة، وحالتها ظاهرة لك قبل ما تتعامل.</p>
       </div>
-      <a class="btn btn--brass" href="#sections">شوف الأقسام</a>
+      <a class="btn btn--brass" href="services.html">شوف الأقسام</a>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="row between" style="align-items:flex-end">
-        <div>
-          <div class="eyebrow eyebrow--ar">كيف تشتغل</div>
-          <h2 style="margin-top:12px">أربع خطوات، بالترتيب</h2>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="login.html#customer">ابدأ بتسجيل حساب</a>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div class="num">١</div>
-          <h3>سجّل حسابك</h3>
-          <p>حساب عميل لو محتاج شغل، أو حساب شركة لو عندك نشاط مرخّص وعايز توصلك طلبات.</p>
-        </div>
-        <div class="step">
-          <div class="num">٢</div>
-          <h3>اختار القسم</h3>
-          <p>بعد الدخول بتشوف الأقسام كلها: مصاعد، تكييفات، أبواب، مطابخ. ادخل القسم اللي محتاجه.</p>
-        </div>
-        <div class="step">
-          <div class="num">٣</div>
-          <h3>انشر طلبك</h3>
-          <p>اكتب المطلوب والحي، واختار مين يشوف الطلب: كل الشركات المؤهّلة أو شركات تحددها.</p>
-        </div>
-        <div class="step">
-          <div class="num">٤</div>
-          <h3>قارن العروض واختار</h3>
-          <p>تشوف عروض الشركات مع تراخيص كل واحدة، وتقبل العرض اللي يناسبك.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--paper">
+  <!-- ٤. ابحث عن الشركات المعتمدة -->
+  <section class="section section--paper" id="companies">
     <div class="wrap verify-grid">
       <div>
-        <div class="eyebrow eyebrow--ar">حالة التراخيص</div>
+        <div class="eyebrow eyebrow--ar">ابحث عن الشركات المعتمدة</div>
         <h2 style="margin-top:12px">تشوف حالة تراخيص أي شركة قبل ما تتعامل معاها</h2>
         <p class="muted" style="margin-top:16px;max-width:480px">كل شركة على جودة ليها صفحة بتراخيصها: سارية، تنتهي قريبًا، منتهية، أو مستند لسه مستني اعتماد الإدارة. الحالة دي بتتحدّث مع الوقت، ومش كلام الشركة عن نفسها.</p>
         <div class="stack gap12" style="margin-top:24px">
@@ -265,13 +273,16 @@
           <div class="row gap12"><span class="tick">✓</span><span class="small">المستند ما بيتحسبش للشركة غير بعد اعتماد الإدارة</span></div>
           <div class="row gap12"><span class="tick">✓</span><span class="small">تنبيه قبل الانتهاء بـ٣٠ يوم عشان الشركة تجدد في وقتها</span></div>
         </div>
-        <a class="btn" href="map.html" style="margin-top:26px">شوف الشركات على الخريطة</a>
+        <div class="row gap12" style="margin-top:26px;flex-wrap:wrap">
+          <a class="btn" href="companies.html">دليل الشركات</a>
+          <a class="btn btn--ghost" href="map.html">الشركات على الخريطة</a>
+        </div>
       </div>
 
       <div class="qr-card">
         <div class="tiny" style="color:rgba(244,237,224,.6);text-align:center">نموذج صفحة شركة — مصاعد الأفق</div>
         <div class="qr-rows" style="margin-top:16px">
-          <div class="qr-row"><span>السجل التجاري</span><span>ساري</span></div>
+          <div class="qr-row"><span>الرقم الموحد</span><span>ساري</span></div>
           <div class="qr-row"><span>رخصة البلدية</span><span>سارية</span></div>
           <div class="qr-row"><span>رخصة الأمن الصناعي — تركيب</span><span>تنتهي قريبًا</span></div>
           <div class="qr-row"><span>رخصة السلامة</span><span>سارية</span></div>
@@ -283,24 +294,30 @@
     </div>
   </section>
 
-  <section class="section" id="reqs">
+  <!-- ٥. اطلب عروض الأسعار وقارن بينها -->
+  <section class="section" id="quotes">
     <div class="wrap">
-      <div class="eyebrow eyebrow--ar">شروط التسجيل</div>
-      <h2 style="margin-top:12px">التراخيص المطلوبة في كل قسم</h2>
-      <p class="muted" style="margin-top:10px;max-width:620px">الشركة تختار قسمها ونشاطها وقت التسجيل، والمنصة تطلب التراخيص الخاصة بيه.</p>
-      <div class="type-cards" id="reqCards"></div>
-      <p class="tiny muted" style="margin-top:16px;max-width:640px">كل الأقسام ماشية على نفس إطار التراخيص دلوقتي: سجل تجاري، رخصة بلدية، رخصة أمن صناعي، ورخصة سلامة — والفرق بين التركيب والصيانة في صيغة الأمن الصناعي. شروط أي قسم ممكن تتخصّص بعدين من صفحة الإدارة.</p>
+      <div class="eyebrow eyebrow--ar">اطلب عروض الأسعار وقارن بينها</div>
+      <h2 style="margin-top:12px">طلب واحد، عروض كتير، ومقارنة في مكان واحد</h2>
+      <p class="muted" style="margin-top:10px;max-width:640px">تنشر طلبك مرة واحدة، وتحدد مين يشوفه: كل الشركات المؤهّلة في قسمك أو شركات تحددها بنفسك. العروض توصلك في حسابك، وتقارنها جنب بعض وتختار الأنسب.</p>
+      <div class="strip" style="border-bottom:0;margin-top:26px">
+        <div class="wrap strip-in" style="padding:0">
+          <div class="strip-item"><span class="n">٠١</span><div><b>انشر الطلب مرة واحدة</b><p>اكتب المطلوب والحي، والشركات المرخّصة في القسم توصله.</p></div></div>
+          <div class="strip-item"><span class="n">٠٢</span><div><b>العروض في حسابك</b><p>كل عرض بيوصلك باسم الشركة وتراخيصها وحالتها.</p></div></div>
+          <div class="strip-item"><span class="n">٠٣</span><div><b>قارن واختار</b><p>تقبل العرض اللي يناسبك، وتقيّم الشركة بعد التنفيذ.</p></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="wrap promo-pair" style="padding-top:10px;padding-bottom:10px">
-    <a class="promo-card promo-card--cream" href="login.html#customer">
+  <section class="wrap promo-pair" style="padding-top:6px;padding-bottom:10px">
+    <a class="promo-card promo-card--cream" href="register-customer.html">
       <span class="promo-card__num">٠١</span>
       <h3 class="promo-card__title">قارن عروض الأسعار واختر الأنسب</h3>
       <p class="promo-card__sub">انشر طلبك مرة واحدة، واستلم عروض الشركات المرخّصة في قسمك، وقارنها في مكان واحد.</p>
       <span class="promo-card__go">ابدأ طلبك ←</span>
     </a>
-    <a class="promo-card promo-card--outline" href="login.html#company">
+    <a class="promo-card promo-card--outline" href="register-company.html">
       <span class="promo-card__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.2A8 8 0 0 1 13 4a8 8 0 0 1 8 8z"/><path d="M8.5 11h9M8.5 14.5h5"/></svg></span>
       <h3 class="promo-card__title">تواصل مباشر بين العملاء والشركات</h3>
       <p class="promo-card__sub">من غير وسطاء: العميل يتكلم مع الشركة، والشركة ترد بعرضها على الطلب.</p>
@@ -308,15 +325,83 @@
     </a>
   </section>
 
-  <section class="wrap" style="padding-bottom:20px">
-    <div class="cta-band">
-      <div>
-        <h2 style="font-size:26px">جاهز تبدأ؟</h2>
-        <p class="muted" style="margin-top:8px">سجّل شركتك وارفع تراخيصها مرة واحدة، وطلبات العملاء توصلك على الخريطة.</p>
+  <!-- ٦. لماذا تختار جودة؟ -->
+  <section class="section section--paper" id="why">
+    <div class="wrap">
+      <div class="eyebrow eyebrow--ar">لماذا تختار جودة؟</div>
+      <h2 style="margin-top:12px">أربع قيم بتحكم كل حاجة على المنصة</h2>
+      <div class="values">
+        <div class="value"><span class="n">٠١</span><b>الثقة والمصداقية</b><p>التحقق من تراخيص الشركات قبل اعتمادها وظهورها للعملاء.</p></div>
+        <div class="value"><span class="n">٠٢</span><b>الشفافية</b><p>وضوح الخدمات والعروض، وحالة كل ترخيص ظاهرة قبل التعامل.</p></div>
+        <div class="value"><span class="n">٠٣</span><b>الابتكار</b><p>حلول رقمية تسهل رحلة البناء من أول طلب لحد التعاقد.</p></div>
+        <div class="value"><span class="n">٠٤</span><b>الشراكة</b><p>ربط العملاء بمقدمي الخدمات في مكان واحد بدل ما يلف على الشركات.</p></div>
       </div>
-      <div class="row gap12">
-        <a class="btn btn--cream" href="login.html">سجّل شركتك</a>
-        <a class="btn btn--brass" href="company.html">لوحة الشركة</a>
+    </div>
+  </section>
+
+  <!-- ٧. انضم إلى مجتمع جودة -->
+  <section class="section" id="join">
+    <div class="wrap">
+      <div class="eyebrow eyebrow--ar">انضم إلى مجتمع جودة</div>
+      <h2 style="margin-top:12px">حسابين، ونفس المنصة</h2>
+      <div class="type-cards">
+        <div class="type-card">
+          <h3>حساب عميل</h3>
+          <ul>
+            <li><span class="tick">✓</span>إنشاء حساب شخصي وإضافة مشاريعك.</li>
+            <li><span class="tick">✓</span>البحث عن الشركات والخدمات المرخّصة.</li>
+            <li><span class="tick">✓</span>إرسال طلبات عروض الأسعار ومقارنتها.</li>
+            <li><span class="tick">✓</span>التواصل مع الشركات ومتابعة الطلبات.</li>
+          </ul>
+          <a class="btn btn--brass" href="register-customer.html" style="margin-top:20px">تسجيل العملاء</a>
+        </div>
+        <div class="type-card">
+          <h3>حساب شركة</h3>
+          <ul>
+            <li><span class="tick">✓</span>ملف تعريفي يعرض خدماتك وتخصصاتك.</li>
+            <li><span class="tick">✓</span>طلبات عروض الأسعار توصلك من عملاء قسمك.</li>
+            <li><span class="tick">✓</span>تقديم العروض والتواصل المباشر مع العملاء.</li>
+            <li><span class="tick">✓</span>إدارة الطلبات ومتابعتها من لوحة الشركة.</li>
+          </ul>
+          <a class="btn btn--ghost" href="register-company.html" style="margin-top:20px">تسجيل الشركات</a>
+        </div>
+      </div>
+      <p class="tiny muted" style="margin-top:14px">التسجيل مجاني. قبول الشركات مشروط بالتراخيص النظامية المعتمدة.</p>
+    </div>
+  </section>
+
+  <!-- ٨. تواصل معنا -->
+  <section class="section section--paper" id="contact">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow eyebrow--ar">تواصل معنا</div>
+        <h2 style="margin-top:12px">عندك سؤال؟ اكتب لنا</h2>
+        <p class="prose">سؤال عن التسجيل، أو عن ترخيص، أو عن طلب على المنصة — ابعتلنا رسالة وفريق جودة هيرد عليك.</p>
+        <a class="btn btn--brass" href="contact.html" style="margin-top:22px">افتح صفحة تواصل معنا</a>
+      </div>
+      <div class="contact-side">
+        <div class="contact-item"><b>للعملاء</b><span>سجّل حسابك، وانشر طلبك، واستلم عروض الشركات المرخّصة وقارنها.</span></div>
+        <div class="contact-item"><b>للشركات</b><span>سجّل شركتك، وارفع تراخيصها، وفريق جودة بيراجعها قبل ظهورها للعملاء.</span></div>
+        <div class="contact-item"><b>الرياض — jowda.net</b><span>نسخة تجريبية — بيانات العرض.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ٩. تسجيل العملاء -->
+  <section class="section" id="register">
+    <div class="wrap">
+      <div class="cta-band" style="display:block">
+        <div class="eyebrow eyebrow--ar" style="color:var(--brass)">تسجيل العملاء | Customer Registration</div>
+        <h2 style="font-size:27px;margin-top:12px">ابدأ مشروعك مع جودة</h2>
+        <p style="margin-top:12px;max-width:760px;line-height:1.9;color:rgba(244,237,224,.78)">
+          سواء كنت تخطط لبناء منزل أو تنفيذ مشروع تجاري أو تبحث عن خدمة متخصصة في قطاع البناء،
+          توفر لك منصة جودة وسيلة سهلة للوصول إلى الشركات ومقدمي الخدمات المرخصين، وطلب عروض الأسعار
+          ومقارنتها واختيار الأنسب لاحتياجاتك.
+        </p>
+        <div class="row gap12" style="margin-top:20px;flex-wrap:wrap">
+          <a class="btn btn--brass" href="login.html#customer">أنشئ حسابك الآن</a>
+          <a class="btn btn--cream" href="register-customer.html">تفاصيل حساب العميل</a>
+        </div>
       </div>
     </div>
   </section>
@@ -326,30 +411,36 @@
   <div class="wrap footer-in">
     <div>
       <img src="assets/img/jowda-lockup-vertical.svg" alt="جودة — JOWDA" style="height:118px;width:auto">
-      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة البناء المتكاملة — مصاعد، تكييفات، أبواب، ومطابخ، وأي قسم جديد يتضاف بعدين.</p>
+      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة البناء المتكاملة — مصاعد، مكيفات، مطابخ، وأبواب، وأي قسم جديد يتضاف بعدين.</p>
     </div>
     <div class="stack gap8">
       <b class="small" style="font-family:var(--font-head)">المنصة</b>
-      <a class="small" href="login.html#customer">تسجيل العملاء</a>
-      <a class="small" href="#sections">الأقسام</a>
+      <a class="small" href="about.html">عن جودة</a>
+      <a class="small" href="services.html">خدمات البناء</a>
+      <a class="small" href="companies.html">الشركات</a>
       <a class="small" href="map.html">الخريطة</a>
-      <a class="small" href="admin.html">اعتماد المستندات</a>
     </div>
     <div class="stack gap8">
-      <b class="small" style="font-family:var(--font-head)">الشركات</b>
-      <a class="small" href="login.html#company">تسجيل الشركات</a>
-      <a class="small" href="index.html#reqs">التراخيص المطلوبة</a>
+      <b class="small" style="font-family:var(--font-head)">الحساب</b>
+      <a class="small" href="register-customer.html">تسجيل العملاء</a>
+      <a class="small" href="register-company.html">تسجيل الشركات</a>
+      <a class="small" href="login.html">دخول</a>
+      <a class="small" href="requests.html" data-need-role="customer,admin">طلباتي</a>
+      <a class="small" href="company.html" data-need-role="company,admin">لوحة الشركة</a>
+      <a class="small" href="admin.html" data-need-role="admin">اعتماد المستندات</a>
     </div>
     <div class="stack gap8">
-      <b class="small" style="font-family:var(--font-head)">الرياض</b>
+      <b class="small" style="font-family:var(--font-head)">تواصل</b>
+      <a class="small" href="contact.html">تواصل معنا</a>
+      <span class="small muted">الرياض</span>
       <span class="small muted">jowda.net</span>
       <span class="tiny muted">نسخة تجريبية — بيانات العرض</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/ui.js?v=20261226a"></script>
-<script src="assets/js/api.js?v=20261226a"></script>
-<script src="assets/js/pages/index.js?v=20261226a"></script>
+<script src="assets/js/ui.js?v=20261226b"></script>
+<script src="assets/js/api.js?v=20261226b"></script>
+<script src="assets/js/pages/index.js?v=20261226b"></script>
 </body>
 </html>
