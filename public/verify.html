@@ -15,7 +15,18 @@
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand-lockup" href="index.html"><img src="assets/img/jowda-lockup-horizontal.svg" alt="جودة — JOWDA"></a>
-    <nav class="nav"><a href="map.html">الخريطة</a><a href="index.html">الرئيسية</a></nav>
+            <nav class="nav">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن جودة</a>
+      <a href="services.html">خدمات البناء</a>
+      <a href="companies.html">الشركات</a>
+      <a href="register-customer.html">تسجيل العملاء</a>
+      <a href="register-company.html">تسجيل الشركات</a>
+      <a href="contact.html">تواصل معنا</a>
+      <a href="requests.html" data-need-role="customer,admin" style="display:none">طلباتي</a>
+      <a href="company.html" data-need-role="company,admin" style="display:none">لوحة الشركة</a>
+      <a href="admin.html" data-need-role="admin" style="display:none">اعتماد المستندات</a>
+    </nav>
   </div>
 </header>
 <main class="wrap">
@@ -25,8 +36,8 @@
     <div id="actions" style="margin-top:22px"></div>
   </div>
 </main>
-<script src="assets/js/ui.js?v=20261221d"></script>
-<script src="assets/js/api.js?v=20261221d"></script>
+<script src="assets/js/ui.js?v=20261226b"></script>
+<script src="assets/js/api.js?v=20261226b"></script>
 <script>
   (async () => {
     const token = new URLSearchParams(location.search).get('token');
