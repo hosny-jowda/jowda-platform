@@ -30,6 +30,19 @@
       <div class="meta"><span>${counts[c.id] || 0} شركات مسجّلة</span><span>${c.builtin ? 'قسم متاح' : 'قسم مضاف'}</span></div>
     </a>`).join('');
 
+  /* the hero used to feature one company, which read as if the platform were for
+     elevators only: it now offers the four sections and lets the visitor pick */
+  const heroBox = document.getElementById('heroSections');
+  if (heroBox) {
+    heroBox.innerHTML = categories.map((c) =>
+      `<a class="hero-section" href="${sectionHref(c.id)}">
+        <span class="hero-section__ico">${UI.esc(ico(c.ar))}</span>
+        <span class="hero-section__nm">${UI.esc(c.ar)}</span>
+        <span class="hero-section__cnt">${UI.arNum(counts[c.id] || 0)} شركات</span>
+        <span class="hero-section__go">←</span>
+      </a>`).join('');
+  }
+
   document.getElementById('reqCards').innerHTML = categories.map((c) => {
     const set = c.requirements || {};
     const types = (c.types || ['installation']).map((t) => (t === 'installation' ? 'تركيب' : 'صيانة'));
