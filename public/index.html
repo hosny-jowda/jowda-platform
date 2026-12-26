@@ -31,6 +31,7 @@
   .section{padding:66px 0}
   .section--paper{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+  .steps--5{grid-template-columns:repeat(5,1fr)}
   .step{background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);padding:24px}
   .step .num{font-family:var(--font-head);font-size:13px;color:var(--brass);border:1px solid rgba(181,139,78,.45);width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center}
   .step h3{margin-top:16px;font-size:17px}
@@ -109,7 +110,7 @@
   @media (max-width:900px){
     .hero-grid,.verify-grid{grid-template-columns:1fr;gap:34px}
     .hero h1{font-size:34px}
-    .steps,.strip-in,.type-cards{grid-template-columns:1fr}
+    .steps,.steps--5,.strip-in,.type-cards{grid-template-columns:1fr}
   }
 </style>
 </head>
