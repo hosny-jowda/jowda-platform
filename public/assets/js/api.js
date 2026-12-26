@@ -77,7 +77,8 @@ window.API = (function () {
       bar.appendChild(box);
       document.getElementById('logoutBtn').onclick = logout;
     } else {
-      box.innerHTML = '<a href="login.html">دخول</a><a class="btn btn--sm" href="login.html#company">سجّل شركتك</a>';
+      /* the header already has «تسجيل الدخول» and «تسجيل الشركات» for guests */
+      box.innerHTML = '';
       bar.appendChild(box);
     }
   }
