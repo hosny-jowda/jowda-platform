@@ -149,6 +149,19 @@ CREATE TABLE IF NOT EXISTS ratings (
   updated_at TEXT NOT NULL
 );
 
+-- messages sent from the public "تواصل معنا" form. Nothing leaves the machine;
+-- the owner reads them from the admin page.
+CREATE TABLE IF NOT EXISTS contact_messages (
+  id         TEXT PRIMARY KEY,
+  name       TEXT NOT NULL,
+  phone      TEXT,
+  email      TEXT,
+  subject    TEXT,
+  body       TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  handled    INTEGER NOT NULL DEFAULT 0
+);
+
 CREATE TABLE IF NOT EXISTS audit (
   id        INTEGER PRIMARY KEY AUTOINCREMENT,
   at        TEXT NOT NULL,
