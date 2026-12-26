@@ -915,6 +915,8 @@ function createApp({ db, dev = false, trial = false, hosted = false, log = conso
 
   /* ---------- static files ---------- */
 
+  const LOGIN_ONLY_PAGES = new Set(['/companies.html', '/profile.html']);
+
   function serveStatic(req, res, pathname) {
     let rel = decodeURIComponent(pathname);
     if (rel === '/' || rel === '') rel = '/index.html';
@@ -948,6 +950,15 @@ function createApp({ db, dev = false, trial = false, hosted = false, log = conso
 
     if (!pathname.startsWith('/api/')) {
       if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end('method not allowed'); return; }
+      /* دليل الشركات وملف الشركة للعملاء المسجّلين فقط */
+      if (LOGIN_ONLY_PAGES.has(pathname) && !currentUser(req)) {
+        const next = pathname + (url.search || '');
+        res.writeHead(302, {
+          Location: '/login.html?next=' + encodeURIComponent(next),
+          'Cache-Control': 'no-store',
+        }).end();
+        return;
+      }
       serveStatic(req, res, pathname);
       return;
     }
