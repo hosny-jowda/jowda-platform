@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>جودة — منصة خدمات البناء</title>
+<title>جودة — منصة البناء المتكاملة</title>
 <link rel="icon" href="assets/img/jowda-appicon-ink-32.png" sizes="32x32">
 <link rel="icon" href="assets/img/jowda-appicon-ink-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/img/jowda-appicon-cream-180.png">
@@ -59,6 +59,16 @@
   .type-card ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-direction:column;gap:10px}
   .type-card li{display:flex;gap:10px;align-items:center;font-size:14px}
   .tick{width:18px;height:18px;border-radius:5px;background:var(--brass-soft);border:1px solid rgba(181,139,78,.4);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--brass)}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:9px 16px;border-radius:999px;
+    background:var(--brass-soft);border:1px solid rgba(181,139,78,.45);color:var(--ink);font-weight:600;font-size:14px}
+  .hero-badge__tick{width:18px;height:18px;border-radius:50%;background:var(--brass);color:#fff;display:inline-flex;
+    align-items:center;justify-content:center;font-size:11px}
+  .hero-terms{margin-top:18px;padding-top:16px;border-top:1px solid rgba(16,26,43,.10);max-width:620px}
+  .hero-term{display:flex;gap:8px;align-items:flex-start;font-size:14.5px;line-height:1.7}
+  .hero-term__tick{width:18px;height:18px;border-radius:5px;background:var(--brass-soft);border:1px solid rgba(181,139,78,.4);
+    display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--brass);flex:0 0 auto;margin-top:3px}
+  .hero-term__note{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:rgba(16,26,43,.66)}
+  .hero-tagline{margin:18px 0 0;font-family:var(--font-head);font-size:17px;color:var(--ink)}
   .cta-band{background:var(--ink);color:var(--cream);border-radius:var(--r-lg);padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
   @media (max-width:900px){
     .hero-grid,.verify-grid{grid-template-columns:1fr;gap:34px}
@@ -86,18 +96,27 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow eyebrow--ar">منصة خدمات البناء</div>
-        <h1 style="margin-top:14px;max-width:640px">جودة —<br>منصة خدمات البناء</h1>
+        <div class="eyebrow eyebrow--ar">جودة | منصة البناء المتكاملة</div>
+        <h1 style="margin-top:14px;max-width:660px">جودة.. كل ما تحتاجه للبناء، في مكان واحد.</h1>
         <p class="lead">
-          جودة بتجمع عملاء محتاجين شغل في المباني — مصاعد، تكييفات، أبواب، ومطابخ — مع شركات مرخّصة
-          بتقدم الخدمة. العميل يسجّل، يختار القسم اللي محتاجه، وينشر طلبه مرة واحدة؛ والشركات
-          المرخّصة في القسم ده هي اللي توصله وتقدم عروضها. وكل شركة على المنصة ملفها بيبيّن
-          تراخيصها وحالتها: سارية، منتهية، ولا لسه مستنية اعتماد.
+          منصة متكاملة تربط العملاء بالشركات ومقدمي خدمات البناء، وتتيح لهم استكشاف الخدمات وطلب
+          عروض الأسعار ومقارنتها واختيار الأنسب لمشروعاتهم بكل سهولة وثقة.
         </p>
+
+        <div class="hero-badge"><span class="hero-badge__tick">✓</span> شركات مرخصة فقط</div>
+
+        <div class="hero-terms">
+          <div class="hero-term"><span class="hero-term__tick">✓</span><span><b>في جودة، الترخيص شرط أساسي للانضمام.</b></span></div>
+          <p class="hero-term__note">
+            لا تُقبل تسجيل أو اعتماد أي شركة غير مرخصة، لضمان أن التعاملات تتم مع شركات تستوفي
+            متطلبات الترخيص المعمول بها.
+          </p>
+        </div>
         <div class="hero-cta">
           <a class="btn btn--brass" href="login.html#customer">تسجيل العملاء</a>
           <a class="btn btn--ghost" href="login.html#company">تسجيل الشركات</a>
         </div>
+        <p class="hero-tagline">جودة.. ثقة تبدأ من الاختيار الصحيح.</p>
         <div class="hero-note">
           <span style="width:7px;height:7px;border-radius:50%;background:var(--brass);display:inline-block"></span>
           التسجيل مجاني. عندك حساب بالفعل؟ <a href="login.html" style="color:var(--ink);border-bottom:1px solid var(--brass)">سجّل دخولك</a>
@@ -264,7 +283,7 @@
   <div class="wrap footer-in">
     <div>
       <img src="assets/img/jowda-lockup-vertical.svg" alt="جودة — JOWDA" style="height:118px;width:auto">
-      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة خدمات البناء — مصاعد، تكييفات، أبواب، ومطابخ، وأي قسم جديد يتضاف بعدين.</p>
+      <p class="tiny muted" style="margin-top:14px;max-width:260px">منصة البناء المتكاملة — مصاعد، تكييفات، أبواب، ومطابخ، وأي قسم جديد يتضاف بعدين.</p>
     </div>
     <div class="stack gap8">
       <b class="small" style="font-family:var(--font-head)">المنصة</b>
