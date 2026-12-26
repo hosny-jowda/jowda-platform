@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" role="img" aria-label="مدينة قيد البناء">
+  <rect width="1200" height="260" fill="#F4EDE0"/>
+  <circle cx="960" cy="70" r="34" fill="none" stroke="#B58B4E" stroke-width="2"/>
+  <path d="M40 220h1120" stroke="#101A2B" stroke-width="2.4"/>
+  <rect x="90" y="120" width="110" height="100" fill="#FFFFFF" stroke="#101A2B" stroke-width="2.2"/>
+  <rect x="220" y="86" width="130" height="134" fill="#FFFFFF" stroke="#101A2B" stroke-width="2.2"/>
+  <rect x="370" y="140" width="96" height="80" fill="#FFFFFF" stroke="#101A2B" stroke-width="2.2"/>
+  <rect x="486" y="60" width="150" height="160" fill="#FFFFFF" stroke="#101A2B" stroke-width="2.2"/>
+  <rect x="656" y="126" width="118" height="94" fill="#FFFFFF" stroke="#101A2B" stroke-width="2.2"/>
+  <g fill="#B58B4E" opacity=".85">
+    <rect x="108" y="138" width="14" height="14"/><rect x="134" y="138" width="14" height="14"/><rect x="160" y="138" width="14" height="14"/>
+    <rect x="108" y="166" width="14" height="14"/><rect x="134" y="166" width="14" height="14"/><rect x="160" y="166" width="14" height="14"/>
+    <rect x="240" y="106" width="16" height="16"/><rect x="272" y="106" width="16" height="16"/><rect x="304" y="106" width="16" height="16"/>
+    <rect x="240" y="140" width="16" height="16"/><rect x="272" y="140" width="16" height="16"/><rect x="304" y="140" width="16" height="16"/>
+    <rect x="504" y="80" width="18" height="18"/><rect x="540" y="80" width="18" height="18"/><rect x="576" y="80" width="18" height="18"/>
+    <rect x="504" y="118" width="18" height="18"/><rect x="540" y="118" width="18" height="18"/><rect x="576" y="118" width="18" height="18"/>
+    <rect x="504" y="156" width="18" height="18"/><rect x="540" y="156" width="18" height="18"/><rect x="576" y="156" width="18" height="18"/>
+    <rect x="676" y="144" width="14" height="14"/><rect x="702" y="144" width="14" height="14"/><rect x="728" y="144" width="14" height="14"/>
+  </g>
+  <g stroke="#101A2B" stroke-width="2" fill="none">
+    <path d="M840 220V58M840 58h150M990 58v58"/>
+    <path d="M984 116v18M984 134h-14v-14"/>
+  </g>
+  <g stroke="#101A2B" stroke-width="1.4" opacity=".35" fill="none">
+    <path d="M120 60c26-22 60-22 86 0M300 40c22-18 52-18 74 0"/>
+  </g>
+</svg>
