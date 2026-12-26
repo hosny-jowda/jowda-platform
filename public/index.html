@@ -69,6 +69,32 @@
     display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--brass);flex:0 0 auto;margin-top:3px}
   .hero-term__note{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:rgba(16,26,43,.66)}
   .hero-tagline{margin:18px 0 0;font-family:var(--font-head);font-size:17px;color:var(--ink)}
+  .promo-ribbon{background:var(--ink);color:var(--cream);padding:14px 0}
+  .promo-ribbon__in{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .promo-ribbon__mark{width:22px;height:22px;border-radius:50%;background:var(--brass);color:#fff;display:inline-flex;
+    align-items:center;justify-content:center;font-size:12px;flex:0 0 auto}
+  .promo-ribbon__text{font-family:var(--font-head);font-size:16px}
+  .promo-ribbon__sep{width:1px;height:18px;background:rgba(244,237,224,.28)}
+  .promo-ribbon__sub{font-size:13px;color:rgba(244,237,224,.72)}
+
+  .promo-banner{background:var(--ink);color:var(--cream);border-radius:var(--r-lg);padding:34px 38px;
+    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+  .promo-banner__kicker{font-size:12.5px;color:var(--brass);letter-spacing:.2px}
+  .promo-banner__title{font-family:var(--font-head);font-size:26px;margin-top:8px}
+  .promo-banner__sub{font-size:14px;color:rgba(244,237,224,.74);margin-top:10px;max-width:520px;line-height:1.8}
+
+  .promo-pair{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}
+  .promo-card{display:block;border-radius:var(--r-lg);padding:28px 30px;text-decoration:none;color:var(--ink)}
+  .promo-card--cream{background:var(--brass-soft);border:1px solid rgba(181,139,78,.35)}
+  .promo-card--outline{background:transparent;border:1.5px dashed rgba(16,26,43,.28)}
+  .promo-card__num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;
+    background:var(--brass);color:#fff;font-family:var(--font-head);font-size:14px}
+  .promo-card__icon{display:inline-flex;color:var(--brass)}
+  .promo-card__title{font-family:var(--font-head);font-size:19px;margin-top:14px}
+  .promo-card__sub{font-size:13.5px;line-height:1.85;color:rgba(16,26,43,.7);margin-top:8px}
+  .promo-card__go{display:inline-block;margin-top:14px;font-size:13.5px;color:var(--brass);font-weight:600}
+  @media (max-width:900px){.promo-pair{grid-template-columns:1fr}.promo-ribbon__sep{display:none}}
+
   .hero-sections{display:flex;flex-direction:column;gap:10px;margin-top:16px}
   .hero-section{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;background:#fff;
     border:1px solid rgba(16,26,43,.10);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
@@ -152,6 +178,15 @@
     </div>
   </section>
 
+  <div class="promo-ribbon">
+    <div class="wrap promo-ribbon__in">
+      <span class="promo-ribbon__mark">✓</span>
+      <span class="promo-ribbon__text">شركات ومقدمو خدمات مرخصون</span>
+      <span class="promo-ribbon__sep"></span>
+      <span class="promo-ribbon__sub">كل شركة على المنصة تراخيصها معتمدة قبل ما تظهر للعملاء</span>
+    </div>
+  </div>
+
   <section class="section" id="sections" style="padding-top:38px">
     <div class="wrap">
       <div class="row between" style="align-items:flex-end;gap:16px;flex-wrap:wrap">
@@ -173,6 +208,17 @@
       <div class="strip-item"><span class="n">٠٣</span><div><b>مافيش شركة بدون ترخيص</b><p>الشركة اللي تراخيصها ناقصة أو منتهية تظهر بحالتها وما توصلها طلبات.</p></div></div>
     </div>
   </div>
+
+  <section class="wrap" style="padding-top:34px">
+    <div class="promo-banner">
+      <div class="promo-banner__body">
+        <div class="promo-banner__kicker">جودة — منصة البناء المتكاملة</div>
+        <h3 class="promo-banner__title">خيارات موثوقة في قطاع البناء</h3>
+        <p class="promo-banner__sub">مش أي شركة تنضم. التراخيص بتتراجع واحدة واحدة، وحالتها ظاهرة لك قبل ما تتعامل.</p>
+      </div>
+      <a class="btn btn--brass" href="#sections">شوف الأقسام</a>
+    </div>
+  </section>
 
   <section class="section">
     <div class="wrap">
@@ -245,6 +291,21 @@
       <div class="type-cards" id="reqCards"></div>
       <p class="tiny muted" style="margin-top:16px;max-width:640px">كل الأقسام ماشية على نفس إطار التراخيص دلوقتي: سجل تجاري، رخصة بلدية، رخصة أمن صناعي، ورخصة سلامة — والفرق بين التركيب والصيانة في صيغة الأمن الصناعي. شروط أي قسم ممكن تتخصّص بعدين من صفحة الإدارة.</p>
     </div>
+  </section>
+
+  <section class="wrap promo-pair" style="padding-top:10px;padding-bottom:10px">
+    <a class="promo-card promo-card--cream" href="login.html#customer">
+      <span class="promo-card__num">٠١</span>
+      <h3 class="promo-card__title">قارن عروض الأسعار واختر الأنسب</h3>
+      <p class="promo-card__sub">انشر طلبك مرة واحدة، واستلم عروض الشركات المرخّصة في قسمك، وقارنها في مكان واحد.</p>
+      <span class="promo-card__go">ابدأ طلبك ←</span>
+    </a>
+    <a class="promo-card promo-card--outline" href="login.html#company">
+      <span class="promo-card__icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H8l-4 3v-5.2A8 8 0 0 1 13 4a8 8 0 0 1 8 8z"/><path d="M8.5 11h9M8.5 14.5h5"/></svg></span>
+      <h3 class="promo-card__title">تواصل مباشر بين العملاء والشركات</h3>
+      <p class="promo-card__sub">من غير وسطاء: العميل يتكلم مع الشركة، والشركة ترد بعرضها على الطلب.</p>
+      <span class="promo-card__go">سجّل شركتك ←</span>
+    </a>
   </section>
 
   <section class="wrap" style="padding-bottom:20px">
