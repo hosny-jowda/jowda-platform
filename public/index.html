@@ -69,6 +69,15 @@
     display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:var(--brass);flex:0 0 auto;margin-top:3px}
   .hero-term__note{margin:8px 0 0;font-size:13.5px;line-height:1.8;color:rgba(16,26,43,.66)}
   .hero-tagline{margin:18px 0 0;font-family:var(--font-head);font-size:17px;color:var(--ink)}
+  .hero-sections{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .hero-section{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:14px;background:#fff;
+    border:1px solid rgba(16,26,43,.10);text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+  .hero-section:hover{border-color:var(--brass);transform:translateY(-1px)}
+  .hero-section__ico{width:34px;height:34px;border-radius:10px;background:var(--brass-soft);color:var(--brass);
+    display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:15px;flex:0 0 auto}
+  .hero-section__nm{font-family:var(--font-head);font-size:15.5px;flex:1}
+  .hero-section__cnt{font-size:12.5px;color:rgba(16,26,43,.6)}
+  .hero-section__go{color:var(--brass);font-size:14px}
   .cta-band{background:var(--ink);color:var(--cream);border-radius:var(--r-lg);padding:44px;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
   @media (max-width:900px){
     .hero-grid,.verify-grid{grid-template-columns:1fr;gap:34px}
@@ -126,45 +135,18 @@
       <div class="proof">
         <div class="proof-head">
           <div>
-            <div class="tiny muted">شركة معروضة على الخريطة</div>
-            <h3 style="font-size:18px;margin-top:2px">مصاعد الأفق</h3>
-            <div class="tiny muted">العليا — تركيب وصيانة</div>
+            <div class="tiny muted">أقسام المنصة</div>
+            <h3 style="font-size:18px;margin-top:2px">اختار القسم اللي محتاجه</h3>
+            <div class="tiny muted">أربعة أقسام، وكلها على نفس المستوى</div>
           </div>
           <div class="proof-mark"><img src="assets/img/jowda-appicon-cream-1024.png" alt="جودة" style="width:100%;height:100%;object-fit:cover"></div>
         </div>
 
-        <div class="proof-map">
-          <svg viewBox="0 0 520 200" style="width:100%;height:100%">
-            <rect width="520" height="200" fill="#EFE7D7"/>
-            <g stroke="#E2D6BE" stroke-width="14">
-              <path d="M-10 60 L530 40"/><path d="M-10 150 L530 130"/>
-              <path d="M90 -10 L120 210"/><path d="M300 -10 L330 210"/><path d="M430 -10 L455 210"/>
-            </g>
-            <g stroke="#D9CBB0" stroke-width="4">
-              <path d="M-10 100 L530 90"/><path d="M210 -10 L235 210"/>
-            </g>
-            <g font-family="Noto Sans Arabic" font-size="11" fill="#8B8065">
-              <text x="150" y="35">العليا</text><text x="350" y="35">الملقا</text><text x="60" y="175">حطين</text>
-            </g>
-            <g transform="translate(250,105)">
-              <circle r="26" fill="rgba(181,139,78,.18)"/>
-              <circle r="13" fill="#101A2B"/><circle r="5" fill="#F4EDE0"/>
-            </g>
-            <g transform="translate(120,70)"><circle r="9" fill="#2F6B4F" opacity=".85"/></g>
-            <g transform="translate(390,145)"><circle r="9" fill="#2F6B4F" opacity=".85"/></g>
-            <g transform="translate(430,60)"><circle r="9" fill="#8E3A2E" opacity=".85"/></g>
-          </svg>
-        </div>
+        <div class="hero-sections" id="heroSections"></div>
 
-        <div class="proof-rows">
-          <div class="proof-row"><span>السجل التجاري</span><span class="badge badge--ok"><span class="dot"></span>ساري</span></div>
-          <div class="proof-row"><span>رخصة البلدية</span><span class="badge badge--ok"><span class="dot"></span>ساري</span></div>
-          <div class="proof-row"><span>رخصة الأمن الصناعي — تركيب</span><span class="badge badge--warn"><span class="dot"></span>تنتهي قريبًا</span></div>
-          <div class="proof-row"><span>رخصة السلامة</span><span class="badge badge--ok"><span class="dot"></span>ساري</span></div>
-        </div>
-        <div class="row between" style="margin-top:14px">
-          <span class="tiny muted">التراخيص دي معتمدة من إدارة جودة</span>
-          <a class="tiny" href="map.html" style="color:var(--brass)">شوف الصفحة</a>
+        <div class="row between" style="margin-top:16px">
+          <span class="tiny muted">كل شركة في القسم بترخيص معتمد وحالته ظاهرة</span>
+          <a class="tiny" href="map.html" style="color:var(--brass)">شوف الخريطة</a>
         </div>
       </div>
     </div>
@@ -305,8 +287,8 @@
   </div>
 </footer>
 
-<script src="assets/js/ui.js?v=20261221d"></script>
-<script src="assets/js/api.js?v=20261221d"></script>
-<script src="assets/js/pages/index.js?v=20261221d"></script>
+<script src="assets/js/ui.js?v=20261226a"></script>
+<script src="assets/js/api.js?v=20261226a"></script>
+<script src="assets/js/pages/index.js?v=20261226a"></script>
 </body>
 </html>
