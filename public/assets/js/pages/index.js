@@ -27,7 +27,6 @@
 
   document.getElementById('catCards').innerHTML = categories.map((c) =>
     `<a class="cat-card" href="${sectionHref(c.id)}">
-      ${hasArt.has(c.id) ? `<div class="cat-card__img"><img src="${art(c.id)}" alt="${UI.esc(c.ar)}" loading="lazy"></div>` : ''}
       <div class="ico">${UI.esc(ico(c.ar))}</div>
       <h3>${UI.esc(c.ar)}</h3>
       <p>${UI.esc(c.blurb || 'شركات مرخّصة في القسم ده')}</p>
