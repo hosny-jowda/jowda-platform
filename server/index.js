@@ -759,6 +759,29 @@ function createApp({ db, dev = false, trial = false, hosted = false, log = conso
     return { request: summary };
   });
 
+  /* -- public: the contact form -- */
+
+  route('POST', /^\/api\/contact$/, async (ctx) => {
+    const b = ctx.body || {};
+    const name = str(b.name, { field: 'الاسم', max: 80 });
+    const body = str(b.body, { field: 'الرسالة', max: 2000, min: 5 });
+    const phone = str(b.phone, { field: 'الجوال', max: 20, required: false });
+    const mail = str(b.email, { field: 'البريد', max: 120, required: false });
+    const subject = str(b.subject, { field: 'الموضوع', max: 120, required: false });
+    if (!phone && !mail) throw bad('اكتب رقم جوال أو بريد عشان نقدر نرد عليك', { field: 'phone' });
+    const id = dbm.uid('msg');
+    db.prepare('INSERT INTO contact_messages (id, name, phone, email, subject, body, created_at, handled) VALUES (?,?,?,?,?,?,?,0)')
+      .run(id, name, phone, mail, subject, body, dbm.nowIso());
+    dbm.audit(db, { action: 'contact_message', entity: 'contact_message', entityId: id });
+    return { ok: true, id };
+  });
+
+  route('GET', /^\/api\/admin\/contact$/, async (ctx) => {
+    requireUser(ctx, ['admin']);
+    const rows = db.prepare('SELECT * FROM contact_messages ORDER BY created_at DESC LIMIT 100').all();
+    return { messages: rows.map((m) => ({ id: m.id, name: m.name, phone: m.phone, email: m.email, subject: m.subject, body: m.body, createdAt: m.created_at, handled: !!m.handled })) };
+  });
+
   /* -- admin -- */
 
   route('GET', /^\/api\/admin\/summary$/, async (ctx) => {
