@@ -14,6 +14,9 @@
   const counts = {};
   companies.forEach((c) => { counts[c.category] = (counts[c.category] || 0) + 1; });
   const ico = (n) => n.replace(/^ال/, '').charAt(0);
+  /* one drawing per section; a section added later falls back to the plain card */
+  const art = (id) => `assets/img/sections/${encodeURIComponent(id)}.svg`;
+  const hasArt = new Set(['elevators', 'ac', 'kitchens', 'doors']);
 
   /* the flow he set: register first, then the sections, then the request.
      A visitor without an account is sent to registration with the section kept. */
@@ -24,6 +27,7 @@
 
   document.getElementById('catCards').innerHTML = categories.map((c) =>
     `<a class="cat-card" href="${sectionHref(c.id)}">
+      ${hasArt.has(c.id) ? `<div class="cat-card__img"><img src="${art(c.id)}" alt="${UI.esc(c.ar)}" loading="lazy"></div>` : ''}
       <div class="ico">${UI.esc(ico(c.ar))}</div>
       <h3>${UI.esc(c.ar)}</h3>
       <p>${UI.esc(c.blurb || 'شركات مرخّصة في القسم ده')}</p>
