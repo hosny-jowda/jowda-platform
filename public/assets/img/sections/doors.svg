@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" role="img" aria-label="أبواب">
+  <rect width="320" height="200" fill="#F4EDE0"/>
+  <rect x="92" y="22" width="136" height="158" rx="4" fill="#FFFFFF" stroke="#101A2B" stroke-width="2.6"/>
+  <rect x="104" y="34" width="112" height="146" fill="#F7F2E7" stroke="#101A2B" stroke-width="1.8"/>
+  <rect x="118" y="48" width="84" height="48" rx="2" fill="none" stroke="#B58B4E" stroke-width="1.8"/>
+  <rect x="118" y="110" width="84" height="56" rx="2" fill="none" stroke="#B58B4E" stroke-width="1.8"/>
+  <circle cx="196" cy="104" r="4.6" fill="#B58B4E"/>
+  <line x1="60" y1="180" x2="260" y2="180" stroke="#101A2B" stroke-width="2.2"/>
+  <path d="M56 180c0-10 8-18 18-18" fill="none" stroke="#101A2B" stroke-width="1.4" opacity=".3"/>
+  <path d="M264 180c0-10-8-18-18-18" fill="none" stroke="#101A2B" stroke-width="1.4" opacity=".3"/>
+</svg>
