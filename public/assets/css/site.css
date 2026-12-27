@@ -89,3 +89,35 @@
 .type-card li{display:flex;gap:10px;align-items:center;font-size:14px}
 .type-card .chip{font-size:11.5px;color:var(--ink-55);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
 @media (max-width:900px){.type-cards{grid-template-columns:1fr}}
+/* -- كروت الأقسام: ألوان برّه بالِت الموقع (كحلي/كريمي) علشان تبان -- */
+.cats .cat-card{position:relative;overflow:hidden;border-top:5px solid var(--accent,#0E7C86)}
+.cats .cat-card .cat-photo{position:relative;height:150px;border-bottom:0}
+.cats .cat-card .cat-photo__tint{position:absolute;inset:0;display:block;mix-blend-mode:multiply;opacity:.6;
+  background:linear-gradient(180deg,rgba(255,255,255,0) 30%,var(--accent,#0E7C86) 100%)}
+.cats .cat-card h3{margin-top:0;color:var(--ink)}
+.cats .cat-card .meta span:last-child{color:var(--accent,#0E7C86);font-weight:600}
+.cats .cat-card--elevators{--accent:#0E7C86}
+.cats .cat-card--ac{--accent:#C2410C}
+.cats .cat-card--kitchens{--accent:#4D7C0F}
+.cats .cat-card--doors{--accent:#9B2C2C}
+
+/* -- خلفيات الأقسام: ألوان مختلفة بدل ما الصفحة كلها بيج -- */
+.tone-clay{background:#F3E2D2}
+.tone-sage{background:#E8EFE0}
+.tone-mist{background:#E2EAF2}
+.tone-sand{background:#F7E9CF}
+.tone-cream{background:#FBF7EF}
+.tone-navy{background:#101A2B;color:#F4EDE0}
+.tone-navy h2,.tone-navy h3,.tone-navy b{color:#F7F1E6}
+.tone-navy p,.tone-navy li,.tone-navy .muted{color:rgba(244,237,224,.8)}
+.tone-navy .prose{color:rgba(244,237,224,.8)}
+.tone-navy .eyebrow{color:#D8B071}
+.tone-navy .btn--ghost{color:#F4EDE0;border-color:rgba(244,237,224,.4)}
+.tone-navy .btn--ghost:hover{background:rgba(244,237,224,.1)}
+.tone-clay,.tone-sage,.tone-mist,.tone-sand,.tone-cream,.tone-navy{border-top:1px solid rgba(16,26,43,.07);border-bottom:1px solid rgba(16,26,43,.07)}
+.tone-navy{border-color:rgba(255,255,255,.08)}
+.tone-navy .step h3,.tone-navy .step b{color:var(--ink)}
+.tone-navy .step p{color:var(--ink-70)}
+.tone-navy .step .num{color:var(--brass)}
+.tone-navy .contact-item b,.tone-navy .value b,.tone-navy .card b,.tone-navy .step b{color:var(--ink)}
+.tone-navy .contact-item span,.tone-navy .value p,.tone-navy .card p{color:var(--ink-70)}
