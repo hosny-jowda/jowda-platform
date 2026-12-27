@@ -25,13 +25,19 @@
     ? 'map.html?cat=' + encodeURIComponent(id)
     : 'login.html?next=' + encodeURIComponent('map.html?cat=' + id) + (me.user ? '' : '#customer'));
 
-  document.getElementById('catCards').innerHTML = categories.map((c) =>
-    `<a class="cat-card" href="${sectionHref(c.id)}">
-      <div class="ico">${UI.esc(ico(c.ar))}</div>
-      <h3>${UI.esc(c.ar)}</h3>
-      <p>${UI.esc(c.blurb || 'شركات مرخّصة في القسم ده')}</p>
-      <div class="meta"><span>${counts[c.id] || 0} شركات مسجّلة</span><span>${c.builtin ? 'قسم متاح' : 'قسم مضاف'}</span></div>
-    </a>`).join('');
+  /* صورة حقيقية لكل قسم من الأقسام الأربعة؛ أي قسم جديد يتضاف بعدين يظهر بكارت نصي */
+  const sectionPhoto = { elevators: 'elevator', ac: 'ac', kitchens: 'kitchen', doors: 'doors' };
+  document.getElementById('catCards').innerHTML = categories.map((c) => {
+    const ph = sectionPhoto[c.id];
+    return `<a class="cat-card cat-card--${encodeURIComponent(c.id)}" href="${sectionHref(c.id)}">
+      ${ph ? `<div class="cat-photo" style="background-image:url('assets/img/photos/${ph}-800.jpg')"><span class="cat-photo__tint"></span></div>` : ''}
+      <div class="cat-body">
+        <h3>${UI.esc(c.ar)}</h3>
+        <p>${UI.esc(c.blurb || 'شركات مرخّصة في القسم ده')}</p>
+        <div class="meta"><span>${counts[c.id] || 0} شركات مسجّلة</span><span>${c.builtin ? 'قسم متاح' : 'قسم مضاف'}</span></div>
+      </div>
+    </a>`;
+  }).join('');
 
   /* the hero used to feature one company, which read as if the platform were for
      elevators only: it now offers the four sections and lets the visitor pick */
